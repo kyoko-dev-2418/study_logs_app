@@ -1,2 +1,21 @@
 @import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap");
 
+@theme {
+  /* screens */
+  --breakpoint-sm: 480px;
+  --breakpoint-lg: 976px;
+
+  /* colors */
+  --color-textBlack: #333333;
+  --color-customGray: #b8b8b8;
+  --color-customLightGray: #f5f5f5;
+  --color-customBlue: #6366f1;
+  --color-customLightBlue: #62cae6;
+  --color-customDarkBlue: #3178c6;
+  --color-customOrange: #ff9900;
+  --color-customWhite: #fdfdfd;
+
+  /* fontFamily */
+  --font-sans: "Noto Sans JP", sans-serif;
+}

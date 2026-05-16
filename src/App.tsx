@@ -1,19 +1,12 @@
-import './App.css'
+import "./App.css";
+import { Header } from "./component/header";
 
 function App() {
-  
-
   return (
     <>
-      <div className="">
-        <h1>MY STUDY LOGS</h1>
-      </div>
-
-     
-
-      <div className="ticks"></div>
+    <Header/>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
