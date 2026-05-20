@@ -2,7 +2,7 @@ import { SectionTitle } from "./SectionTitle";
 
 export const LearningRecordForm = () => {
   const indexClass =
-    "shrink-0 py-[3px] px-[5px]  border-[1px] border-solid border-lineGray shadow-md rounded-xs w-[86%]";
+    "shrink-0 py-[3px] px-[5px]  border-[1px] border-solid border-lineGray shadow-md rounded-xs grow";
   return (
     <div className="inner min-w-sm">
       <SectionTitle img={"/form.png"} text={"学習の記録をつける"} />
