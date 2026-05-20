@@ -8,3 +8,9 @@
   padding: 0 3%;
 }
 
+.inner{
+  border:1px solid var(--color-lineGray);
+  background-color:  var(--color-customWhite);
+  padding:24px 16px;
+  border-radius:4px;
+}

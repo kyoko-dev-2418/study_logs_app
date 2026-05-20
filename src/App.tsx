@@ -1,6 +1,7 @@
 import "./App.css";
 import { Header } from "./components/header";
 import { LearningRecordForm } from "./form/components/LearningRecordForm";
+import { MySummary } from "./form/components/mySummary";
 
 function App() {
   return (
@@ -9,8 +10,8 @@ function App() {
       <main>
         <div className="container flex gap-3 size-full">
           <LearningRecordForm />
-          <div className="border-solid border-lineGray bg-customWhite ">
-
+          <div className="inner">
+            <MySummary />
           </div>
         </div>
       </main>
