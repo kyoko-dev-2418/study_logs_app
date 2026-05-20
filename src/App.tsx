@@ -1,6 +1,6 @@
 import "./App.css";
 import { Header } from "./components/header";
-import { LearningRecordForm } from "./form/components/learningRecordForm";
+import { LearningRecordForm } from "./form/components/LearningRecordForm";
 
 function App() {
   return (
