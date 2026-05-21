@@ -26,7 +26,7 @@ export const MySummary = () => {
       {
         mySummaryDatas.map((item)=>{
             return(
-                <li className="py-3 px-5 border-[1px] border-solid border-lineGray shadow-md rounded-xs grow w-[200px] text-center" key={item.type}>
+                <li className="py-3 px-5 border-[1px] border-solid border-lineGray shadow-md rounded-xs w-[200px] text-center" key={item.type}>
                     <p>{item.type}</p>
                     <p><span className="font-bold text-[32px] text-customBlue mr-1">{item.value}</span>h</p>
                 </li>
