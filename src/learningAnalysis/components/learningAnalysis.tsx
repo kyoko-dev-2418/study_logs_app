@@ -1,17 +1,17 @@
 import { useState } from "react";
-import { SectionTitle } from "./SectionTitle";
+import { SectionTitle } from "../../components/SectionTitle";
 
 type tabType = "daily" | "monthly" | "category";
 type tabListType = {
-  title: "日別" | "月別" | "カテゴリ別",
-  type: "daily" | "monthly" | "category",
-} ;
+  title: "日別" | "月別" | "カテゴリ別";
+  type: "daily" | "monthly" | "category";
+};
 
 export const LearningAnalysis = () => {
   const [activeTab, setActiveTab] = useState<tabType>("daily");
   const tabClass =
     "py-2 px-5 border-[2px] border-solid border-customBlue shadow-md rounded-md w-[33%]";
-  const tabList:tabListType[] = [
+  const tabList: tabListType[] = [
     {
       title: "日別",
       type: "daily",
