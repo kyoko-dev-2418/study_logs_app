@@ -1,7 +1,8 @@
 import "./App.css";
 import { Header } from "./components/header";
+import { LearningAnalysis } from "./learningAnalysis/components/learningAnalysis";
 import { LearningRecordForm } from "./form/components/learningRecordForm";
-import { MySummary } from "./form/components/mySummary";
+import { MySummary } from "./mySummary/components/mySummary";
 
 function App() {
   return (
@@ -12,6 +13,7 @@ function App() {
           <LearningRecordForm />
           <div className="inner grow">
             <MySummary />
+            <LearningAnalysis />
           </div>
         </div>
       </main>
