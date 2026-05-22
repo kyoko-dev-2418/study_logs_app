@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { SectionTitle } from "../../components/SectionTitle";
+import { DailyAnalysis } from "./dailyAnalysis";
 
 type tabType = "daily" | "monthly" | "category";
 type tabListType = {
@@ -22,7 +23,7 @@ export const LearningAnalysis = () => {
     },
     {
       title: "カテゴリ別",
-      type: "monthly",
+      type: "category",
     },
   ];
 
@@ -45,21 +46,10 @@ export const LearningAnalysis = () => {
           );
         })}
 
-        <button
-          onClick={() => handleTabClick("monthly")}
-          className={`${tabClass} ${activeTab === "monthly" ? "bg-[#D0D1FE]" : "bg-customWhite"}`}
-        >
-          月別
-        </button>
-        <button
-          onClick={() => handleTabClick("category")}
-          className={`${tabClass} ${activeTab === "category" ? "bg-[#D0D1FE]" : "bg-customWhite"}`}
-        >
-          カテゴリ別
-        </button>
+       
       </div>
 
-      {activeTab === "daily" && <div>日別</div>}
+      {activeTab === "daily" && <DailyAnalysis/>}
       {activeTab === "monthly" && <div>月別</div>}
       {activeTab === "category" && <div>カテゴリ別</div>}
     </div>
