@@ -2,6 +2,7 @@ import { useState } from "react";
 import { SectionTitle } from "../../components/SectionTitle";
 import { DailyAnalysis } from "./dailyAnalysis";
 import { MonthlyAnalysis } from "./monthlyAnalysis";
+import { CategoryAnalysis } from "./categoruAnalysis";
 
 type tabType = "daily" | "monthly" | "category";
 type tabListType = {
@@ -52,7 +53,7 @@ export const LearningAnalysis = () => {
 
       {activeTab === "daily" && <DailyAnalysis/>}
       {activeTab === "monthly" && <MonthlyAnalysis/>}
-      {activeTab === "category" && <div>カテゴリ別</div>}
+      {activeTab === "category" && <CategoryAnalysis/>}
     </div>
   );
 };
