@@ -33,7 +33,7 @@ export const LearningAnalysis = () => {
     setActiveTab(tab);
   };
   return (
-    <div className="mt-10 bg-customLightGray p-5 rounded-xs">
+    <div className="mt-8 bg-customLightGray p-5 rounded-xs">
       <SectionTitle img={"/learning_analysis.png"} text={"学習分析"} />
       <div className="flex gap-1 mb-4">
         {tabList.map((item) => {
