@@ -16,7 +16,7 @@ export const LearningRecordForm = () => {
         </div>
         <div className="flex  items-start">
           <label>時間：</label>
-          <input type="text" name="time" className={`${indexClass}`} />
+          <input type="number" name="time" className={`${indexClass}`} />
         </div>
         <div>
           <label>カテゴリ：</label>
