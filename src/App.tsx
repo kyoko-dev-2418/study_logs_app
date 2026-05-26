@@ -1,9 +1,10 @@
 import "./App.css";
 import { Header } from "./components/Header";
-import { LearningRecordForm } from "./form/components/learningRecordForm";
+import { LearningRecordForm } from "./form/components/LearningRecordForm";
 import { LearningAnalysis } from "./learningAnalysis/components/LearningAnalysis";
 import { LearningHistoryList } from "./learningHistoryList/components/LearningHistoryList";
-import { MySummary } from "./mySummary/components/mySummary";
+import { MySummary } from "./mySummary/components/MySummary";
+
 
 
 
