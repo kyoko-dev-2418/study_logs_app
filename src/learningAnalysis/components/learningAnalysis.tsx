@@ -4,17 +4,17 @@ import { DailyAnalysis } from "./dailyAnalysis";
 import { MonthlyAnalysis } from "./monthlyAnalysis";
 import { CategoryAnalysis } from "./categoruAnalysis";
 
-type tabType = "daily" | "monthly" | "category";
-type tabListType = {
+type learningAnalysisTabType = "daily" | "monthly" | "category";
+type learningAnalysisTabListType = {
   title: "日別" | "月別" | "カテゴリ別";
   type: "daily" | "monthly" | "category";
 };
 
 export const LearningAnalysis = () => {
-  const [activeTab, setActiveTab] = useState<tabType>("daily");
+  const [activeTab, setActiveTab] = useState<learningAnalysisTabType>("daily");
   const tabClass =
     "py-2 px-5 border-[2px] border-solid border-customBlue shadow-md rounded-md w-[33%]";
-  const tabList: tabListType[] = [
+  const tabList: learningAnalysisTabListType[] = [
     {
       title: "日別",
       type: "daily",
@@ -29,11 +29,11 @@ export const LearningAnalysis = () => {
     },
   ];
 
-  const handleTabClick = (tab: tabType) => {
+  const handleTabClick = (tab: learningAnalysisTabType) => {
     setActiveTab(tab);
   };
   return (
-    <div className="mt-10 bg-customLightGray p-5 rounded-xs">
+    <div className="mt-8 bg-customLightGray p-5 rounded-xs">
       <SectionTitle img={"/learning_analysis.png"} text={"学習分析"} />
       <div className="flex gap-1 mb-4">
         {tabList.map((item) => {

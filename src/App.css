@@ -5,7 +5,7 @@
 
 
 .container{
-  padding: 0 3%;
+  padding: 0 2%;
   max-width: 1200px;
   margin: 0 auto;
 }
@@ -15,4 +15,15 @@
   background-color:  var(--color-customWhite);
   padding:24px 16px;
   border-radius:4px;
+}
+
+table{
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  border: 1px solid #CECECE;
+}
+table th,td{
+  border: 1px solid #CECECE;
+  padding:8px;
 }
