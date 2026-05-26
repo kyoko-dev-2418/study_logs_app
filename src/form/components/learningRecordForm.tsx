@@ -43,7 +43,7 @@ export const LearningRecordForm = () => {
         <div className="mx-auto">
           <button
             type="submit"
-            className="bg-customBlue text-customWhite p-3 rounded-lg w-50 border-solid border-[1px] border-customBlue hover:duration-300 hover:text-customBlue hover:bg-customWhite"
+            className="bg-customBlue text-customWhite p-3 rounded-lg w-50 border-solid border-[2px] border-customBlue duration-300 hover:text-customBlue hover:bg-customWhite"
           >
             保存する
           </button>

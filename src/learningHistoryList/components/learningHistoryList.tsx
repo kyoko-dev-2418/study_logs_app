@@ -40,7 +40,7 @@ type learningHistoryDataType = {
 const learningHistoryListData: learningHistoryDataType[] = [
   {
     id: 1,
-    date: "2026-5-10",
+    date: "2026/5/10",
     time: 1,
     category: "フロントエンド",
     type: "frontEnd",
@@ -48,7 +48,7 @@ const learningHistoryListData: learningHistoryDataType[] = [
   },
   {
     id: 2,
-    date: "2026-5-10",
+    date: "2026/5/10",
     time: 1,
     category: "インフラ",
     type: "infrastructure",
@@ -56,7 +56,7 @@ const learningHistoryListData: learningHistoryDataType[] = [
   },
   {
     id: 3,
-    date: "2026-5-11",
+    date: "2026/5/11",
     time: 1,
     category: "フロントエンド",
     type: "frontEnd",
@@ -64,7 +64,7 @@ const learningHistoryListData: learningHistoryDataType[] = [
   },
   {
     id: 4,
-    date: "2026-5-12",
+    date: "2026/5/12",
     time: 1,
     category: "バックエンド",
     type: "backEnd",
@@ -75,6 +75,8 @@ const learningHistoryListData: learningHistoryDataType[] = [
 export const LearningHistoryList = () => {
   const [activeTab, setActiveTab] = useState<learningHistoryTabType>("all");
   const tabClass = "p-2 border-[2px] border-solid shadow-md rounded-md w-[25%]";
+  const buttonClass =
+    "p-[6px] border-solid border-[1px] border-customBlue rounded-md duration-300  hover:bg-[#D0D1FE]";
   const learningHistoryTabList: learningHistoryTabListType[] = [
     {
       title: "全て",
@@ -132,11 +134,11 @@ export const LearningHistoryList = () => {
       </div>
       <table>
         <thead>
-          <tr>
-            <th>日付</th>
-            <th>カテゴリ</th>
-            <th>学習時間</th>
-            <th>メモ</th>
+          <tr className="bg-lineGray">
+            <th className="w-[15%]">日付</th>
+            <th className="w-[15%]">カテゴリ</th>
+            <th className="w-[10%]">学習時間</th>
+            <th className="w-[60%]">メモ</th>
           </tr>
         </thead>
 
@@ -145,16 +147,28 @@ export const LearningHistoryList = () => {
             return (
               <tr key={item.id}>
                 <td>{item.date}</td>
-                <td>{item.category}</td>
-                <td>{item.time}</td>
+                <td >{item.category}</td>
+                <td className="text-right ">{item.time}</td>
                 <td>
-                  {item.memo}
-                  <button>
-                    <img src="/edit.png" alt="編集アイコン" />
-                  </button>
-                  <button>
-                    <img src="trash-box.png" alt="ゴミ箱アイコン" />
-                  </button>
+                  <div className="h-full flex gap-1 justify-between">
+                    {item.memo}
+                    <div className="flex gap-1">
+                      <button className={`${buttonClass} bg-customBlue`}>
+                        <img
+                          className="w-[15px] h-[15px]"
+                          src="/edit.png"
+                          alt="編集アイコン"
+                        />
+                      </button>
+                      <button className={`${buttonClass} bg-customWhite`}>
+                        <img
+                          className="w-[15px] h-[15px]"
+                          src="trash-box.png"
+                          alt="ゴミ箱アイコン"
+                        />
+                      </button>
+                    </div>
+                  </div>
                 </td>
               </tr>
             );
