@@ -1,47 +1,13 @@
+import { FormView } from "../../components/FormView";
 import { SectionTitle } from "../../components/SectionTitle";
 
 export const LearningRecordForm = () => {
-  const indexClass =
-    "shrink-0 py-[3px] px-[5px]  border-[1px] border-solid border-lineGray shadow-md rounded-xs grow";
+  
   return (
     <div className="inner min-w-sm">
       <SectionTitle img={"/form.png"} text={"学習の記録をつける"} />
-      <form
-        // onSubmit={}
-        className="flex flex-col gap-6 "
-      >
-        <div className="flex  items-start">
-          <label>日付：</label>
-          <input type="date" name="date" className={`${indexClass}`} />
-        </div>
-        <div className="flex  items-start">
-          <label>時間：</label>
-          <input type="number" name="time" className={`${indexClass}`} />
-        </div>
-        <div>
-          <label>カテゴリ：</label>
-          <div className="flex flex-col gap-1">
-            <label>
-              <input type="radio" name="category" checked />
-              フロントエンド
-            </label>
-
-            <label>
-              <input type="radio" name="category" />
-              バックエンド
-            </label>
-            <label>
-              <input type="radio" name="category" />
-              インフラ
-            </label>
-          </div>
-        </div>
-        <div className="flex items-start">
-          <label>メモ：</label>
-          <input type="textarea" name="memo" className={`${indexClass} h-20`} />
-        </div>
-      </form>
-      <div className="mx-auto">
+      <FormView/>
+      <div className="text-center">
         <button
           type="submit"
           className="bg-customBlue text-customWhite p-3 rounded-lg w-50 border-solid border-[2px] border-customBlue duration-300 hover:text-customBlue hover:bg-customWhite"

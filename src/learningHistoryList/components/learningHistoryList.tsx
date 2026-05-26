@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { SectionTitle } from "../../components/SectionTitle";
+import { EditForm } from "./EditForm";
 
 type learningHistoryTabType = "all" | "frontEnd" | "infrastructure" | "backEnd";
 type learningHistoryTabListType =
@@ -74,6 +75,7 @@ const learningHistoryListData: learningHistoryDataType[] = [
 
 export const LearningHistoryList = () => {
   const [activeTab, setActiveTab] = useState<learningHistoryTabType>("all");
+  const [isModalOpen,setIsModalOpen]=useState(false)
   const tabClass = "p-2 border-[2px] border-solid shadow-md rounded-md w-[25%]";
   const buttonClass =
     "p-[6px] border-solid border-[1px] border-customBlue rounded-md duration-300  hover:bg-[#D0D1FE]";
@@ -175,6 +177,10 @@ export const LearningHistoryList = () => {
           })}
         </tbody>
       </table>
+
+      <div>
+        <EditForm/>
+      </div>
     </div>
   );
 };
