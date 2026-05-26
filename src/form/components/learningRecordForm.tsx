@@ -40,15 +40,15 @@ export const LearningRecordForm = () => {
           <label>メモ：</label>
           <input type="textarea" name="memo" className={`${indexClass} h-20`} />
         </div>
-        <div className="mx-auto">
-          <button
-            type="submit"
-            className="bg-customBlue text-customWhite p-3 rounded-lg w-50 border-solid border-[2px] border-customBlue duration-300 hover:text-customBlue hover:bg-customWhite"
-          >
-            保存する
-          </button>
-        </div>
       </form>
+      <div className="mx-auto">
+        <button
+          type="submit"
+          className="bg-customBlue text-customWhite p-3 rounded-lg w-50 border-solid border-[2px] border-customBlue duration-300 hover:text-customBlue hover:bg-customWhite"
+        >
+          保存する
+        </button>
+      </div>
     </div>
   );
 };
