@@ -1,9 +1,12 @@
 import "./App.css";
-import { Header } from "./components/header";
-import { LearningAnalysis } from "./learningAnalysis/components/learningAnalysis";
-import { LearningRecordForm } from "./form/components/learningRecordForm";
-import { MySummary } from "./mySummary/components/mySummary";
-import { LearningHistoryList } from "./learningHistoryList/components/learningHistoryList";
+import { Header } from "./components/Header";
+import { LearningRecordForm } from "./form/components/LearningRecordForm";
+import { LearningAnalysis } from "./learningAnalysis/components/LearningAnalysis";
+import { LearningHistoryList } from "./learningHistoryList/components/LearningHistoryList";
+import { MySummary } from "./mySummary/components/MySummary";
+
+
+
 
 function App() {
   return (

@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { SectionTitle } from "../../components/SectionTitle";
-import { DailyAnalysis } from "./dailyAnalysis";
-import { MonthlyAnalysis } from "./monthlyAnalysis";
-import { CategoryAnalysis } from "./categoruAnalysis";
+import { DailyAnalysis } from "./DailyAnalysis";
+import { MonthlyAnalysis } from "./MonthlyAnalysis";
+import { CategoryAnalysis } from "./CategoryAnalysis";
 
 type learningAnalysisTabType = "daily" | "monthly" | "category";
 type learningAnalysisTabListType = {

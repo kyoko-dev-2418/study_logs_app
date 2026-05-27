@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { SectionTitle } from "../../components/SectionTitle";
+import { EditForm } from "./EditForm";
 
 type learningHistoryTabType = "all" | "frontEnd" | "infrastructure" | "backEnd";
 type learningHistoryTabListType =
@@ -74,6 +75,7 @@ const learningHistoryListData: learningHistoryDataType[] = [
 
 export const LearningHistoryList = () => {
   const [activeTab, setActiveTab] = useState<learningHistoryTabType>("all");
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const tabClass = "p-2 border-[2px] border-solid shadow-md rounded-md w-[25%]";
   const buttonClass =
     "p-[6px] border-solid border-[1px] border-customBlue rounded-md duration-300  hover:bg-[#D0D1FE]";
@@ -106,6 +108,10 @@ export const LearningHistoryList = () => {
 
   const handleTabClick = (tab: learningHistoryTabType) => {
     setActiveTab(tab);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
   };
 
   const filterLearningHistoryList =
@@ -147,13 +153,16 @@ export const LearningHistoryList = () => {
             return (
               <tr key={item.id}>
                 <td>{item.date}</td>
-                <td >{item.category}</td>
+                <td>{item.category}</td>
                 <td className="text-right ">{item.time}</td>
                 <td>
                   <div className="h-full flex gap-1 justify-between">
                     {item.memo}
                     <div className="flex gap-1">
-                      <button className={`${buttonClass} bg-customBlue`}>
+                      <button
+                        className={`${buttonClass} bg-customBlue`}
+                        onClick={() => setIsModalOpen((prev) => !prev)}
+                      >
                         <img
                           className="w-[15px] h-[15px]"
                           src="/edit.png"
@@ -175,6 +184,8 @@ export const LearningHistoryList = () => {
           })}
         </tbody>
       </table>
+
+      {isModalOpen === true && <EditForm handleCloseModal={handleCloseModal} />}
     </div>
   );
 };
