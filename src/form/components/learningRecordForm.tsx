@@ -10,7 +10,7 @@ export const LearningRecordForm = () => {
       <div className="text-center">
         <button
           type="submit"
-          className="bg-customBlue text-customWhite p-3 rounded-lg w-50 border-solid border-[2px] border-customBlue duration-300 hover:text-customBlue hover:bg-customWhite"
+          className="bg-customBlue text-customWhite p-3 rounded-lg w-50 border-solid border-[2px] border-customBlue duration-300 hover:text-textBlack hover:bg-[#D0D1FE]"
         >
           保存する
         </button>

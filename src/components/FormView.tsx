@@ -34,7 +34,7 @@ export const FormView = () => {
       </div>
       <div className="flex items-start">
         <label>メモ：</label>
-        <input type="textarea" name="memo" className={`${indexClass} h-20`} />
+        <textarea name="memo" className={`${indexClass} h-20`} />
       </div>
     </form>
   );
