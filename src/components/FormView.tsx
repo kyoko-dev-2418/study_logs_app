@@ -3,7 +3,7 @@ import type { RecordFormType } from "../types/appTypes";
 interface FormViewProps {
   learningRecord: RecordFormType;
   setLearningRecordValue: (item: RecordFormType) => void;
-  saveValue:()=>void;
+  saveLearningRecordValue:(e: React.SubmitEvent<HTMLFormElement>)=>void;
 }
 type Radio = {
   label: "フロントエンド" | "バックエンド" | "インフラ";
@@ -13,7 +13,7 @@ type Radio = {
 export const FormView = ({
   learningRecord,
   setLearningRecordValue,
-  saveValue
+  saveLearningRecordValue
 }: FormViewProps) => {
   const indexClass =
     "shrink-0 py-[3px] px-[5px]  border-[1px] border-solid border-lineGray shadow-md rounded-xs grow";
@@ -35,8 +35,9 @@ export const FormView = ({
 
   return (
     <form
-      onSubmit={saveValue}
+      onSubmit={(e)=>saveLearningRecordValue(e)}
       className="flex flex-col gap-6 mb-4"
+      id="learningForm"
     >
       <div className="flex  items-start">
         <label>日付：</label>
@@ -103,6 +104,7 @@ export const FormView = ({
           }
         />
       </div>
+      
     </form>
   );
 };

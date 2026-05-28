@@ -36,9 +36,12 @@ export const LearningRecordForm = () => {
       };
   };
 
-  const saveLearningRecordValue = () => {
+  const saveLearningRecordValue = (e: React.SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
     try {
+      console.log(learningRecord)
       const record = formatLearningRecordForSave(learningRecord);
+      console.log(record)
       setStudyRecord(
         studyRecord === null ? [record] : [...studyRecord, record],
       );
@@ -64,15 +67,15 @@ export const LearningRecordForm = () => {
       <FormView
         learningRecord={learningRecord}
         setLearningRecordValue={setLearningRecordValue}
-        saveValue={saveLearningRecordValue}
+        saveLearningRecordValue={saveLearningRecordValue}
       />
       <div className="text-center">
-        <button
+        <input
           type="submit"
+          form="learningForm"
+          value="保存する"
           className="bg-customBlue text-customWhite p-3 rounded-lg w-50 border-solid border-[2px] border-customBlue duration-300 hover:text-textBlack hover:bg-[#D0D1FE]"
-        >
-          保存する
-        </button>
+        />
       </div>
     </div>
   );
