@@ -1,24 +1,62 @@
 import { useState } from "react";
 
 import { SectionTitle } from "../../components/SectionTitle";
-import type {
-  RecordFormType,
-  // studyRecord
-} from "../../types/appTypes";
+import type { RecordFormType, studyRecord } from "../../types/appTypes";
 import { FormView } from "../../components/FormView";
+
 export const LearningRecordForm = () => {
-  // const [studyRecord, setStudyRecord] = useState<studyRecord[] | null>(null);
+  const [studyRecord, setStudyRecord] = useState<studyRecord[] | null>(null);
   const [learningRecord, setLearningRecord] = useState<RecordFormType>({
-    id: 0,
     date: "",
     studyTime: "",
-    category: "",
+    category: "frontEnd",
     memo: "",
   });
+  const [error, setError] = useState<string[]>([]);
 
   const setLearningRecordValue = (item: RecordFormType) => {
     setLearningRecord(item);
   };
+
+  const formatLearningRecordForSave = (record: RecordFormType):studyRecord => {
+    const num = Number(record.studyTime);
+    if (isNaN(num)) throw new Error("時間：無効な数値です。入力し直してください。");
+
+    if (
+      record.category !== "frontEnd" &&
+      record.category !== "backEnd" &&
+      record.category !== "infrastructure"
+    )throw new Error("カテゴリ：無効な値です。入力し直してください。");
+
+      return {
+        ...record,
+        category:record.category,
+        id: Date.now(),
+        studyTime: num,
+      };
+  };
+
+  const saveLearningRecordValue = () => {
+    try {
+      const record = formatLearningRecordForSave(learningRecord);
+      setStudyRecord(
+        studyRecord === null ? [record] : [...studyRecord, record],
+      );
+      setLearningRecord({
+        date: "",
+        studyTime: "",
+        category: "frontEnd",
+        memo: "",
+      });
+    } catch (err:unknown) {
+     const message=getErrorMessage(err);
+      setError(error.length>0?[...error, message]:[message]);
+    }
+  };
+  const getErrorMessage=(error:unknown)=>{
+    if(error instanceof Error)return error.message;
+    return String(error);
+  }
 
   return (
     <div className="inner min-w-sm">
@@ -26,6 +64,7 @@ export const LearningRecordForm = () => {
       <FormView
         learningRecord={learningRecord}
         setLearningRecordValue={setLearningRecordValue}
+        saveValue={saveLearningRecordValue}
       />
       <div className="text-center">
         <button

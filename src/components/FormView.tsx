@@ -3,6 +3,7 @@ import type { RecordFormType } from "../types/appTypes";
 interface FormViewProps {
   learningRecord: RecordFormType;
   setLearningRecordValue: (item: RecordFormType) => void;
+  saveValue:()=>void;
 }
 type Radio = {
   label: "フロントエンド" | "バックエンド" | "インフラ";
@@ -12,8 +13,8 @@ type Radio = {
 export const FormView = ({
   learningRecord,
   setLearningRecordValue,
+  saveValue
 }: FormViewProps) => {
-  console.log("FormViewに届いたデータ:", learningRecord);
   const indexClass =
     "shrink-0 py-[3px] px-[5px]  border-[1px] border-solid border-lineGray shadow-md rounded-xs grow";
 
@@ -34,7 +35,7 @@ export const FormView = ({
 
   return (
     <form
-      // onSubmit={()=>}
+      onSubmit={saveValue}
       className="flex flex-col gap-6 mb-4"
     >
       <div className="flex  items-start">
@@ -53,6 +54,9 @@ export const FormView = ({
         <label>時間：</label>
         <input
           type="number"
+          min="0"
+          max="24"
+          step="0.5"
           value={learningRecord.studyTime}
           name="time"
           className={`${indexClass}`}
@@ -69,11 +73,10 @@ export const FormView = ({
         <div className="flex flex-col gap-1">
           {radioButtons.map((button) => {
             return (
-              <div>
+              <div key={button.value}>
                 <input
-                  key={button.value}
                   type="radio"
-                  value={learningRecord.category}
+                  value={button.value}
                   name="category"
                   checked={button.value === learningRecord.category}
                   onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
@@ -95,7 +98,7 @@ export const FormView = ({
           name="memo"
           value={learningRecord.memo}
           className={`${indexClass} h-20`}
-          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+          onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) =>
             setLearningRecordValue({ ...learningRecord, memo: e.target.value })
           }
         />

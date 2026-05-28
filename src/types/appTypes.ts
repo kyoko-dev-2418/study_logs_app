@@ -2,12 +2,12 @@ export type studyRecord={
     id:number;
     date:string;
     studyTime:number;
-    category:"frontEnd"|"backEnd"|"infrastructure";
+    category:categoryRecord;
     memo:string;
 }
+export type categoryRecord="frontEnd"|"backEnd"|"infrastructure";
 
 export interface RecordFormType{
-    id:number;
     date:string;
     studyTime:string;
     category:string;
