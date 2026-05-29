@@ -5,7 +5,7 @@ import type { RecordFormType, studyRecord } from "../../types/appTypes";
 import { FormView } from "../../components/FormView";
 
 export const LearningRecordForm = () => {
-  const [studyRecord, setStudyRecord] = useState<studyRecord[] | null>(null);
+  const [studyRecords, setStudyRecords] = useState<studyRecord[]>([]);
   const [learningRecord, setLearningRecord] = useState<RecordFormType>({
     date: "",
     studyTime: "",
@@ -19,13 +19,13 @@ export const LearningRecordForm = () => {
   };
 
   const validateLearningRecord = (item: RecordFormType) => {
-    const newError = [];
+    const newError: string[] = [];
     if (!item.date.trim()) newError.push("日付を入力してください。");
     if (!item.studyTime.trim()) newError.push("学習時間を入力してください。");
     if (!item.category.trim()) newError.push("カテゴリを入力してください。");
     if (!item.memo.trim()) newError.push("メモを入力してください。");
-    if (newError.length > 0) setErrors([...newError]);
-    return item;
+
+    return newError;
   };
   const formatLearningRecordForSave = (record: RecordFormType): studyRecord => {
     const num = Number(record.studyTime);
@@ -51,10 +51,15 @@ export const LearningRecordForm = () => {
     e.preventDefault();
     try {
       const validateRecord = validateLearningRecord(learningRecord);
-      const record = formatLearningRecordForSave(validateRecord);
-      setStudyRecord(
-        studyRecord === null ? [record] : [...studyRecord, record],
+      if (validateRecord.length > 0) {
+        setErrors([...validateRecord]);
+        return;
+      }
+      const record = formatLearningRecordForSave(learningRecord);
+      setStudyRecords(
+        studyRecords.length === 0 ? [record] : [...studyRecords, record],
       );
+      setErrors([]);
       setLearningRecord({
         date: "",
         studyTime: "",
@@ -62,7 +67,6 @@ export const LearningRecordForm = () => {
         memo: "",
       });
     } catch (err: unknown) {
-      setErrors([]);
       const message = getErrorMessage(err);
       setErrors([message]);
     }
