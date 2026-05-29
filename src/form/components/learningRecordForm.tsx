@@ -1,11 +1,12 @@
 import { useState } from "react";
 
 import { SectionTitle } from "../../components/SectionTitle";
-import type { RecordFormType, studyRecord } from "../../types/appTypes";
+import type { RecordFormType, StudyRecord } from "../../types/appTypes";
 import { FormView } from "../../components/FormView";
+import { useRecord } from "../../context/StudyRecordContext";
 
 export const LearningRecordForm = () => {
-  const [studyRecords, setStudyRecords] = useState<studyRecord[]>([]);
+   const {studyRecords, setStudyRecords} = useRecord();
   const [learningRecord, setLearningRecord] = useState<RecordFormType>({
     date: "",
     studyTime: "",
@@ -27,7 +28,7 @@ export const LearningRecordForm = () => {
 
     return newError;
   };
-  const formatLearningRecordForSave = (record: RecordFormType): studyRecord => {
+  const formatLearningRecordForSave = (record: RecordFormType): StudyRecord => {
     const num = Number(record.studyTime);
     if (isNaN(num))
       throw new Error("時間：無効な数値です。入力し直してください。");
