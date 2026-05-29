@@ -12,36 +12,46 @@ export const LearningRecordForm = () => {
     category: "frontEnd",
     memo: "",
   });
-  const [error, setError] = useState<string[]>([]);
+  const [errors, setErrors] = useState<string[]>([]);
 
   const setLearningRecordValue = (item: RecordFormType) => {
     setLearningRecord(item);
   };
 
-  const formatLearningRecordForSave = (record: RecordFormType):studyRecord => {
+  const validateLearningRecord = (item: RecordFormType) => {
+    const newError = [];
+    if (!item.date.trim()) newError.push("日付を入力してください。");
+    if (!item.studyTime.trim()) newError.push("学習時間を入力してください。");
+    if (!item.category.trim()) newError.push("カテゴリを入力してください。");
+    if (!item.memo.trim()) newError.push("メモを入力してください。");
+    if (newError.length > 0) setErrors([...newError]);
+    return item;
+  };
+  const formatLearningRecordForSave = (record: RecordFormType): studyRecord => {
     const num = Number(record.studyTime);
-    if (isNaN(num)) throw new Error("時間：無効な数値です。入力し直してください。");
+    if (isNaN(num))
+      throw new Error("時間：無効な数値です。入力し直してください。");
 
     if (
       record.category !== "frontEnd" &&
       record.category !== "backEnd" &&
       record.category !== "infrastructure"
-    )throw new Error("カテゴリ：無効な値です。入力し直してください。");
+    )
+      throw new Error("カテゴリ：無効な値です。入力し直してください。");
 
-      return {
-        ...record,
-        category:record.category,
-        id: Date.now(),
-        studyTime: num,
-      };
+    return {
+      ...record,
+      category: record.category,
+      id: Date.now(),
+      studyTime: num,
+    };
   };
 
   const saveLearningRecordValue = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     try {
-      console.log(learningRecord)
-      const record = formatLearningRecordForSave(learningRecord);
-      console.log(record)
+      const validateRecord = validateLearningRecord(learningRecord);
+      const record = formatLearningRecordForSave(validateRecord);
       setStudyRecord(
         studyRecord === null ? [record] : [...studyRecord, record],
       );
@@ -51,15 +61,16 @@ export const LearningRecordForm = () => {
         category: "frontEnd",
         memo: "",
       });
-    } catch (err:unknown) {
-     const message=getErrorMessage(err);
-      setError(error.length>0?[...error, message]:[message]);
+    } catch (err: unknown) {
+      setErrors([]);
+      const message = getErrorMessage(err);
+      setErrors([message]);
     }
   };
-  const getErrorMessage=(error:unknown)=>{
-    if(error instanceof Error)return error.message;
+  const getErrorMessage = (error: unknown) => {
+    if (error instanceof Error) return error.message;
     return String(error);
-  }
+  };
 
   return (
     <div className="inner min-w-sm">
@@ -69,6 +80,14 @@ export const LearningRecordForm = () => {
         setLearningRecordValue={setLearningRecordValue}
         saveLearningRecordValue={saveLearningRecordValue}
       />
+      {errors.length > 0 &&
+        errors.map((error) => {
+          return (
+            <p key={error} className="text-[#F16365] font-bold text-sm mb-2">
+              {error}
+            </p>
+          );
+        })}
       <div className="text-center">
         <input
           type="submit"
