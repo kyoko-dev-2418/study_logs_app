@@ -1,85 +1,97 @@
 import { useState } from "react";
 import { SectionTitle } from "../../components/SectionTitle";
 import { EditForm } from "./EditForm";
+import { useRecord } from "../../context/StudyRecordContext";
+import type { CategoryRecord } from "../../types/appTypes";
 
 type learningHistoryTabType = "all" | "frontEnd" | "infrastructure" | "backEnd";
-type learningHistoryTabListType =
-  | {
-      title: "全て";
-      type: "all";
-      border: "border-customBlue";
-      color: "bg-customBlue";
-    }
-  | {
-      title: "フロントエンド";
-      type: "frontEnd";
-      border: "border-customLightBlue";
-      color: "bg-customLightBlue";
-    }
-  | {
-      title: "インフラ";
-      type: "infrastructure";
-      border: "border-customOrange";
-      color: "bg-customOrange";
-    }
-  | {
-      title: "バックエンド";
-      type: "backEnd";
-      border: "border-customDarkBlue";
-      color: "bg-customDarkBlue";
-    };
 
 type learningHistoryDataType = {
   id: number;
   date: string;
-  time: number;
-  category: "フロントエンド" | "インフラ" | "バックエンド";
-  type: "frontEnd" | "infrastructure" | "backEnd";
+  studyTime: string;
+  category: CategoryRecord;
+  type: "フロントエンド" | "インフラ" | "バックエンド";
   memo: string;
 };
 
-const learningHistoryListData: learningHistoryDataType[] = [
-  {
-    id: 1,
-    date: "2026/5/10",
-    time: 1,
-    category: "フロントエンド",
-    type: "frontEnd",
-    memo: "今日は基本構文を頑張った",
-  },
-  {
-    id: 2,
-    date: "2026/5/10",
-    time: 1,
-    category: "インフラ",
-    type: "infrastructure",
-    memo: "今日はテスト勉強を頑張った",
-  },
-  {
-    id: 3,
-    date: "2026/5/11",
-    time: 1,
-    category: "フロントエンド",
-    type: "frontEnd",
-    memo: "今日は基本構文を頑張った",
-  },
-  {
-    id: 4,
-    date: "2026/5/12",
-    time: 1,
-    category: "バックエンド",
-    type: "backEnd",
-    memo: "今日は基本構文を頑張った",
-  },
-];
+const CATEGORY_MAP = {
+  frontEnd: "フロントエンド",
+  backEnd: "バックエンド",
+  infrastructure: "インフラ",
+} as const;
+
+export const useLearningHistoryList = (): learningHistoryDataType[] => {
+  const { studyRecords } = useRecord();
+  const studyRecordsList =
+    studyRecords.length === 0
+      ? []
+      : studyRecords.map((record) => {
+          const time = String(record.studyTime);
+          const date = dateFormat(record.date);
+          const categoryType = CATEGORY_MAP[record.category];
+          return {
+            ...record,
+            studyTime: time,
+            date: date,
+            type: categoryType,
+          };
+        });
+
+  return studyRecordsList;
+};
+
+const dateFormat = (date: string) => {
+  const newDate = new Date(date);
+  const year = newDate.getFullYear();
+  const month = newDate.getMonth() + 1;
+  const day = newDate.getDate();
+  return `${year}/${month}/${day}`;
+};
+
+// const learningHistoryListData: learningHistoryDataType[] = [
+//   {
+//     id: 1,
+//     date: "2026/5/10",
+//     time: 1,
+//     category: "フロントエンド",
+//     type: "frontEnd",
+//     memo: "今日は基本構文を頑張った",
+//   },
+//   {
+//     id: 2,
+//     date: "2026/5/10",
+//     time: 1,
+//     category: "インフラ",
+//     type: "infrastructure",
+//     memo: "今日はテスト勉強を頑張った",
+//   },
+//   {
+//     id: 3,
+//     date: "2026/5/11",
+//     time: 1,
+//     category: "フロントエンド",
+//     type: "frontEnd",
+//     memo: "今日は基本構文を頑張った",
+//   },
+//   {
+//     id: 4,
+//     date: "2026/5/12",
+//     time: 1,
+//     category: "バックエンド",
+//     type: "backEnd",
+//     memo: "今日は基本構文を頑張った",
+//   },
+// ];
 
 export const LearningHistoryList = () => {
+  const studyRecordsList = useLearningHistoryList();
   const [activeTab, setActiveTab] = useState<learningHistoryTabType>("all");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const tabClass = "p-2 border-[2px] border-solid shadow-md rounded-md w-[25%]";
   const buttonClass =
     "p-[6px] border-solid border-[1px] border-customBlue rounded-md duration-300  hover:bg-[#D0D1FE]";
-  const learningHistoryTabList: learningHistoryTabListType[] = [
+  const learningHistoryTabList = [
     {
       title: "全て",
       type: "all",
@@ -104,7 +116,7 @@ export const LearningHistoryList = () => {
       border: "border-customDarkBlue",
       color: "bg-customDarkBlue",
     },
-  ];
+  ] as const;
 
   const handleTabClick = (tab: learningHistoryTabType) => {
     setActiveTab(tab);
@@ -116,10 +128,10 @@ export const LearningHistoryList = () => {
 
   const filterLearningHistoryList =
     activeTab !== "all"
-      ? learningHistoryListData.filter((data) => {
-          return data.type === activeTab;
+      ? studyRecordsList.filter((data) => {
+          return data.category === activeTab;
         })
-      : learningHistoryListData;
+      : studyRecordsList;
 
   return (
     <div className="mt-8">
@@ -138,7 +150,12 @@ export const LearningHistoryList = () => {
           );
         })}
       </div>
-      <table>
+      {filterLearningHistoryList.length === 0 && (
+          <p>保存された項目はありません。</p>
+        )}
+        {
+          filterLearningHistoryList.length>0&&(
+            <table>
         <thead>
           <tr className="bg-lineGray">
             <th className="w-[15%]">日付</th>
@@ -147,14 +164,14 @@ export const LearningHistoryList = () => {
             <th className="w-[60%]">メモ</th>
           </tr>
         </thead>
-
+        
         <tbody>
           {filterLearningHistoryList.map((item) => {
             return (
               <tr key={item.id}>
                 <td>{item.date}</td>
                 <td>{item.category}</td>
-                <td className="text-right ">{item.time}</td>
+                <td className="text-right ">{item.studyTime}</td>
                 <td>
                   <div className="h-full flex gap-1 justify-between">
                     {item.memo}
@@ -184,6 +201,9 @@ export const LearningHistoryList = () => {
           })}
         </tbody>
       </table>
+          )
+        }
+      
 
       {isModalOpen === true && <EditForm handleCloseModal={handleCloseModal} />}
     </div>

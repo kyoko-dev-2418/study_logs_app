@@ -6,7 +6,7 @@ import { FormView } from "../../components/FormView";
 import { useRecord } from "../../context/StudyRecordContext";
 
 export const LearningRecordForm = () => {
-   const {studyRecords, setStudyRecords} = useRecord();
+  const { studyRecords, setStudyRecords } = useRecord();
   const [learningRecord, setLearningRecord] = useState<RecordFormType>({
     date: "",
     studyTime: "",
