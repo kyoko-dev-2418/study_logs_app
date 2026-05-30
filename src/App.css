@@ -1,13 +1,14 @@
 #root{
   background-color: var(--color-customLightGray);
   font-family: var(--font-sans);
+  padding-bottom: 24px;
 }
 
 
 .container{
   padding: 0 2%;
   max-width: 1200px;
-  margin: 0 auto;
+  margin-inline: auto;
 }
 
 .inner{

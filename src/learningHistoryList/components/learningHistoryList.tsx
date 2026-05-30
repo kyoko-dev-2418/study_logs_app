@@ -2,7 +2,7 @@ import { useState } from "react";
 import { SectionTitle } from "../../components/SectionTitle";
 import { EditForm } from "./EditForm";
 import { useRecord } from "../../context/StudyRecordContext";
-import type { CategoryRecord } from "../../types/appTypes";
+import type { CategoryRecord, StudyRecord } from "../../types/appTypes";
 
 type learningHistoryTabType = "all" | "frontEnd" | "infrastructure" | "backEnd";
 
@@ -21,9 +21,9 @@ const CATEGORY_MAP = {
   infrastructure: "インフラ",
 } as const;
 
-export const useLearningHistoryList = (): learningHistoryDataType[] => {
-  const { studyRecords } = useRecord();
-  const studyRecordsList =
+export const useLearningHistoryList = () => {
+  const { studyRecords,setStudyRecords } = useRecord();
+  const studyRecordsList:learningHistoryDataType[] =
     studyRecords.length === 0
       ? []
       : studyRecords.map((record) => {
@@ -38,7 +38,12 @@ export const useLearningHistoryList = (): learningHistoryDataType[] => {
           };
         });
 
-  return studyRecordsList;
+        const deleteRecordList=(id:number)=>{
+          const newList:StudyRecord[]=studyRecords.filter((record)=> record.id!==id)
+          setStudyRecords(newList)
+        }
+        console.log(studyRecordsList)
+  return {studyRecordsList,deleteRecordList};
 };
 
 const dateFormat = (date: string) => {
@@ -85,7 +90,7 @@ const dateFormat = (date: string) => {
 // ];
 
 export const LearningHistoryList = () => {
-  const studyRecordsList = useLearningHistoryList();
+  const {studyRecordsList,deleteRecordList} = useLearningHistoryList();
   const [activeTab, setActiveTab] = useState<learningHistoryTabType>("all");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const tabClass = "p-2 border-[2px] border-solid shadow-md rounded-md w-[25%]";
@@ -151,7 +156,7 @@ export const LearningHistoryList = () => {
         })}
       </div>
       {filterLearningHistoryList.length === 0 && (
-          <p>保存された項目はありません。</p>
+          <p className="text-center">保存された項目はありません。</p>
         )}
         {
           filterLearningHistoryList.length>0&&(
@@ -186,7 +191,7 @@ export const LearningHistoryList = () => {
                           alt="編集アイコン"
                         />
                       </button>
-                      <button className={`${buttonClass} bg-customWhite`}>
+                      <button onClick={()=>deleteRecordList(item.id)} className={`${buttonClass} bg-customWhite`}>
                         <img
                           className="w-[15px] h-[15px]"
                           src="trash-box.png"
