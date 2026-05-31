@@ -1,11 +1,11 @@
-export type studyRecord={
+export type StudyRecord={
     id:number;
     date:string;
     studyTime:number;
-    category:categoryRecord;
+    category:CategoryRecord;
     memo:string;
 }
-export type categoryRecord="frontEnd"|"backEnd"|"infrastructure";
+export type CategoryRecord="frontEnd"|"backEnd"|"infrastructure";
 
 export interface RecordFormType{
     date:string;

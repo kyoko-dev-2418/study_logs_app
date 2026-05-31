@@ -1,0 +1,42 @@
+import { useRecord } from "../../context/StudyRecordContext";
+import type { StudyRecord } from "../../types/appTypes";
+import type { LearningHistoryDataType } from "../types/learningHistoryListType";
+
+const CATEGORY_MAP = {
+  frontEnd: "フロントエンド",
+  backEnd: "バックエンド",
+  infrastructure: "インフラ",
+} as const;
+
+export const useLearningHistoryList = () => {
+  const { studyRecords,setStudyRecords } = useRecord();
+  const studyRecordsList:LearningHistoryDataType[] =
+    studyRecords.length === 0
+      ? []
+      : studyRecords.map((record) => {
+          const time = String(record.studyTime);
+          const date = dateFormat(record.date);
+          const categoryType = CATEGORY_MAP[record.category];
+          return {
+            ...record,
+            studyTime: time,
+            date: date,
+            type: categoryType,
+          };
+        });
+
+        const deleteRecordList=(id:number)=>{
+          const newList:StudyRecord[]=studyRecords.filter((record)=> record.id!==id)
+          setStudyRecords(newList)
+        }
+        console.log(studyRecordsList)
+  return {studyRecordsList,deleteRecordList};
+};
+
+const dateFormat = (date: string) => {
+  const newDate = new Date(date);
+  const year = newDate.getFullYear();
+  const month = newDate.getMonth() + 1;
+  const day = newDate.getDate();
+  return `${year}/${month}/${day}`;
+};
