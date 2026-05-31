@@ -2,9 +2,9 @@ import "./App.css";
 import { Header } from "./components/Header";
 import { LearningRecordForm } from "./form/components/learningRecordForm";
 import { LearningAnalysis } from "./learningAnalysis/components/learningAnalysis";
-import { LearningHistoryList } from "./learningHistoryList/components/learningHistoryList";
 import { MySummary } from "./mySummary/components/MySummary";
 import {RecordProvider} from "./context/StudyRecordContext"
+import { LearningHistoryList } from "./learningHistoryList/components/learningHistoryList";
 
 
 
