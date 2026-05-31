@@ -10,7 +10,7 @@ import { useLearningHistoryList } from "../hooks/useLearningHistoryList";
 export const LearningHistoryList = () => {
   const {studyRecordsList,deleteRecordList} = useLearningHistoryList();
   const [activeTab, setActiveTab] = useState<LearningHistoryTabType>("all");
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [editRecord, setEditRecord] = useState<number|null>(null);
   const tabClass = "p-2 border-[2px] border-solid shadow-md rounded-md w-[25%]";
   const buttonClass =
     "p-[6px] border-solid border-[1px] border-customBlue rounded-md duration-300  hover:bg-[#D0D1FE]";
@@ -46,7 +46,7 @@ export const LearningHistoryList = () => {
   };
 
   const handleCloseModal = () => {
-    setIsModalOpen(false);
+    setEditRecord(null);
   };
 
   const filterLearningHistoryList =
@@ -101,7 +101,7 @@ export const LearningHistoryList = () => {
                     <div className="flex gap-1">
                       <button
                         className={`${buttonClass} bg-customBlue`}
-                        onClick={() => setIsModalOpen((prev) => !prev)}
+                        onClick={() => setEditRecord(item.id)}
                       >
                         <img
                           className="w-[15px] h-[15px]"
@@ -128,7 +128,7 @@ export const LearningHistoryList = () => {
         }
       
 
-      {isModalOpen === true && <EditForm handleCloseModal={handleCloseModal} />}
+      {editRecord!==null  && <EditForm handleCloseModal={handleCloseModal} />}
     </div>
   );
 };
