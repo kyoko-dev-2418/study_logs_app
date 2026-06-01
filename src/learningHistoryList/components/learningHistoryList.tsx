@@ -3,14 +3,12 @@ import { SectionTitle } from "../../components/SectionTitle";
 import { EditForm } from "./EditForm";
 import type { LearningHistoryTabType } from "../types/learningHistoryListType";
 import { useLearningHistoryList } from "../hooks/useLearningHistoryList";
-
-
-
+import { useRecord } from "../../context/StudyRecordContext";
 
 export const LearningHistoryList = () => {
-  const {studyRecordsList,deleteRecordList} = useLearningHistoryList();
+  const { studyRecordsList, deleteRecordList } = useLearningHistoryList();
   const [activeTab, setActiveTab] = useState<LearningHistoryTabType>("all");
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const { editRecord,setEditRecord } = useRecord();
   const tabClass = "p-2 border-[2px] border-solid shadow-md rounded-md w-[25%]";
   const buttonClass =
     "p-[6px] border-solid border-[1px] border-customBlue rounded-md duration-300  hover:bg-[#D0D1FE]";
@@ -46,7 +44,7 @@ export const LearningHistoryList = () => {
   };
 
   const handleCloseModal = () => {
-    setIsModalOpen(false);
+    setEditRecord(null);
   };
 
   const filterLearningHistoryList =
@@ -74,61 +72,63 @@ export const LearningHistoryList = () => {
         })}
       </div>
       {filterLearningHistoryList.length === 0 && (
-          <p className="text-center">保存された項目はありません。</p>
-        )}
-        {
-          filterLearningHistoryList.length>0&&(
-            <table>
-        <thead>
-          <tr className="bg-lineGray">
-            <th className="w-[15%]">日付</th>
-            <th className="w-[15%]">カテゴリ</th>
-            <th className="w-[10%]">学習時間</th>
-            <th className="w-[60%]">メモ</th>
-          </tr>
-        </thead>
-        
-        <tbody>
-          {filterLearningHistoryList.map((item) => {
-            return (
-              <tr key={item.id}>
-                <td>{item.date}</td>
-                <td>{item.category}</td>
-                <td className="text-right ">{item.studyTime}</td>
-                <td>
-                  <div className="h-full flex gap-1 justify-between">
-                    {item.memo}
-                    <div className="flex gap-1">
-                      <button
-                        className={`${buttonClass} bg-customBlue`}
-                        onClick={() => setIsModalOpen((prev) => !prev)}
-                      >
-                        <img
-                          className="w-[15px] h-[15px]"
-                          src="/edit.png"
-                          alt="編集アイコン"
-                        />
-                      </button>
-                      <button onClick={()=>deleteRecordList(item.id)} className={`${buttonClass} bg-customWhite`}>
-                        <img
-                          className="w-[15px] h-[15px]"
-                          src="trash-box.png"
-                          alt="ゴミ箱アイコン"
-                        />
-                      </button>
-                    </div>
-                  </div>
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-          )
-        }
-      
+        <p className="text-center">保存された項目はありません。</p>
+      )}
+      {filterLearningHistoryList.length > 0 && (
+        <table>
+          <thead>
+            <tr className="bg-lineGray">
+              <th className="w-[15%]">日付</th>
+              <th className="w-[15%]">カテゴリ</th>
+              <th className="w-[10%]">学習時間</th>
+              <th className="w-[60%]">メモ</th>
+            </tr>
+          </thead>
 
-      {isModalOpen === true && <EditForm handleCloseModal={handleCloseModal} />}
+          <tbody>
+            {filterLearningHistoryList.map((item) => {
+              return (
+                <tr key={item.id}>
+                  <td>{item.date}</td>
+                  <td>{item.category}</td>
+                  <td className="text-right ">{item.studyTime}</td>
+                  <td>
+                    <div className="h-full flex gap-1 justify-between">
+                      {item.memo}
+                      <div className="flex gap-1">
+                        <button
+                          className={`${buttonClass} bg-customBlue`}
+                          onClick={() => setEditRecord(item.id)}
+                        >
+                          <img
+                            className="w-[15px] h-[15px]"
+                            src="/edit.png"
+                            alt="編集アイコン"
+                          />
+                        </button>
+                        <button
+                          onClick={() => deleteRecordList(item.id)}
+                          className={`${buttonClass} bg-customWhite`}
+                        >
+                          <img
+                            className="w-[15px] h-[15px]"
+                            src="trash-box.png"
+                            alt="ゴミ箱アイコン"
+                          />
+                        </button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      )}
+
+      {editRecord !== null && (
+        <EditForm handleCloseModal={handleCloseModal} editRecord={editRecord} />
+      )}
     </div>
   );
 };

@@ -1,30 +1,55 @@
 import { FormView } from "../../components/FormView";
 import { SectionTitle } from "../../components/SectionTitle";
+import { useRecordForm } from "../../form/hooks/useRecordForm";
 
-interface editFormProps{
-handleCloseModal:()=>void;
+
+interface editFormProps {
+  handleCloseModal: () => void;
+  editRecord:number|null;
 }
 
-export const EditForm = ({handleCloseModal}:editFormProps) => {
+export const EditForm = ({ handleCloseModal,editRecord }: editFormProps) => {
+  const {
+    errors,
+    learningRecord,
+    setLearningRecordValue,
+    saveLearningRecordValue,
+  } = useRecordForm();
+
   return (
     <div className="fixed bg-black/80 inset-0">
       <div className="absolute bg-customLightGray p-5 h-[70%] w-[70%] inset-0 m-auto rounded-sm">
         <SectionTitle img={"/edit-b.png"} text={"編集"} />
-        <FormView />
-        <div className="flex justify-center gap-1">
-          <button
+        <FormView
+          learningRecord={learningRecord}
+          setLearningRecordValue={setLearningRecordValue}
+          saveLearningRecordValue={saveLearningRecordValue}
+          editRecord={editRecord}
+        />
+        <div className="flex gap-1">
+        {errors.length > 0 &&
+          errors.map((error) => {
+            return (
+              <p key={error} className="text-[#F16365] font-bold text-xs ">
+                {error}
+              </p>
+            );
+          })}
+          </div>
+        <div className="flex justify-center gap-1 mt-2">
+          <input
             type="submit"
+            form="editForm"
+            value={"保存する"}
             className="bg-customBlue text-customWhite p-3 rounded-lg w-50 border-solid border-[2px] border-customBlue duration-300 hover:text-textBlack hover:bg-[#D0D1FE]"
-          >
-            保存する
-          </button>
+          />
           <button
-          onClick={handleCloseModal}
-          type="submit"
-          className="bg-customWhite text-customBlue p-3 rounded-lg w-50 border-solid border-[2px] border-customBlue duration-300 hover:text-textBlack hover:bg-[#D0D1FE]"
-        >
-          キャンセル
-        </button>
+            onClick={handleCloseModal}
+            type="submit"
+            className="bg-customWhite text-customBlue p-3 rounded-lg w-50 border-solid border-[2px] border-customBlue duration-300 hover:text-textBlack hover:bg-[#D0D1FE]"
+          >
+            キャンセル
+          </button>
         </div>
       </div>
     </div>
