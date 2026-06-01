@@ -1,17 +1,9 @@
 import { useState } from "react";
 import { useRecord } from "../../context/StudyRecordContext";
-import type { RecordFormType, StudyRecord } from "../../types/appTypes";
-
-const dateEditFormat = (date: string) => {
-  const newDate = new Date(date);
-  const year = newDate.getFullYear();
-  const month = String(newDate.getMonth() + 1).padStart(2,'0');
-  const day = String(newDate.getDate()).padStart(2,'0');
-  return `${year}-${month}-${day}`;
-};
+import type { RecordFormType } from "../../types/appTypes";
 
 export const useRecordForm = () => {
-  const { studyRecords, setStudyRecords,editRecord } = useRecord();
+  const { studyRecords, setStudyRecords, editRecord,setEditRecord } = useRecord();
   const [learningRecord, setLearningRecord] = useState<RecordFormType>(() => {
     if (editRecord === null) {
       return {
@@ -50,6 +42,25 @@ export const useRecordForm = () => {
     setLearningRecord(item);
   };
 
+  const formatLearningRecordForSave = (record: RecordFormType) => {
+    const num = Number(record.studyTime);
+    if (isNaN(num))
+      throw new Error("時間：無効な数値です。入力し直してください。");
+
+    if (
+      record.category !== "frontEnd" &&
+      record.category !== "backEnd" &&
+      record.category !== "infrastructure"
+    )
+      throw new Error("カテゴリ：無効な値です。入力し直してください。");
+
+    return {
+      ...record,
+      category: record.category,
+      studyTime: num,
+    } as const;
+  };
+
   const saveLearningRecordValue = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     try {
@@ -58,10 +69,20 @@ export const useRecordForm = () => {
         setErrors([...validateRecord]);
         return;
       }
-      const record = formatLearningRecordForSave(learningRecord);
+      const base = formatLearningRecordForSave(learningRecord);
+      if (editRecord !== null) {
+        setStudyRecords((prev) =>
+          prev.map((item) =>
+            editRecord === item.id ? { ...base, id: editRecord } : item,
+          ),
+        );
+        return;
+      }
+      const newRecord = { ...base, id: Date.now() };
       setStudyRecords(
-        studyRecords.length === 0 ? [record] : [...studyRecords, record],
+        studyRecords.length === 0 ? [newRecord] : [...studyRecords, newRecord],
       );
+
       setErrors([]);
       setLearningRecord({
         date: "",
@@ -69,9 +90,12 @@ export const useRecordForm = () => {
         category: "frontEnd",
         memo: "",
       });
+      
     } catch (err: unknown) {
       const message = getErrorMessage(err);
       setErrors([message]);
+    }finally{
+      setEditRecord(null);
     }
   };
 
@@ -92,28 +116,16 @@ const validateLearningRecord = (item: RecordFormType) => {
 
   return newError;
 };
-const formatLearningRecordForSave = (record: RecordFormType): StudyRecord => {
-  const num = Number(record.studyTime);
-  if (isNaN(num))
-    throw new Error("時間：無効な数値です。入力し直してください。");
-
-  if (
-    record.category !== "frontEnd" &&
-    record.category !== "backEnd" &&
-    record.category !== "infrastructure"
-  )
-    throw new Error("カテゴリ：無効な値です。入力し直してください。");
-
-  return {
-    ...record,
-    category: record.category,
-    id: Date.now(),
-    studyTime: num,
-  };
-};
 
 const getErrorMessage = (error: unknown) => {
   if (error instanceof Error) return error.message;
   return String(error);
 };
 
+const dateEditFormat = (date: string) => {
+  const newDate = new Date(date);
+  const year = newDate.getFullYear();
+  const month = String(newDate.getMonth() + 1).padStart(2, "0");
+  const day = String(newDate.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+};
