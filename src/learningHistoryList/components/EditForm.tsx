@@ -15,7 +15,7 @@ export const EditForm = ({ handleCloseModal,editRecord }: editFormProps) => {
     setLearningRecordValue,
     saveLearningRecordValue,
   } = useRecordForm();
-  console.log(errors);
+
   return (
     <div className="fixed bg-black/80 inset-0">
       <div className="absolute bg-customLightGray p-5 h-[70%] w-[70%] inset-0 m-auto rounded-sm">
