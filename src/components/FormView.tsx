@@ -4,6 +4,7 @@ interface FormViewProps {
   learningRecord: RecordFormType;
   setLearningRecordValue: (item: RecordFormType) => void;
   saveLearningRecordValue:(e: React.SubmitEvent<HTMLFormElement>)=>void;
+  editRecord?:number|null;
 }
 type Radio = {
   label: "フロントエンド" | "バックエンド" | "インフラ";
@@ -13,7 +14,8 @@ type Radio = {
 export const FormView = ({
   learningRecord,
   setLearningRecordValue,
-  saveLearningRecordValue
+  saveLearningRecordValue,
+  editRecord
 }: FormViewProps) => {
   const indexClass =
     "shrink-0 py-[3px] px-[5px]  border-[1px] border-solid border-lineGray shadow-md rounded-xs grow";
@@ -37,7 +39,7 @@ export const FormView = ({
     <form
       onSubmit={(e)=>saveLearningRecordValue(e)}
       className="flex flex-col gap-6 mb-4"
-      id="learningForm"
+      id={editRecord==null?"learningForm":"editForm"}
     >
       <div className="flex  items-start">
         <label>日付：</label>
