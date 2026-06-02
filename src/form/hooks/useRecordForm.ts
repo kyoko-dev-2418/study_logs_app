@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { useRecord } from "../../context/StudyRecordContext";
 import type { RecordFormType } from "../../types/appTypes";
+import { postStudyRecords, putStudyRecords } from "../../api/FetchApi";
 
 export const useRecordForm = () => {
-  const { studyRecords, setStudyRecords, editRecord,setEditRecord } = useRecord();
+  const { studyRecords, setStudyRecords, editRecord, setEditRecord } =
+    useRecord();
   const [learningRecord, setLearningRecord] = useState<RecordFormType>(() => {
     if (editRecord === null) {
       return {
@@ -61,7 +63,9 @@ export const useRecordForm = () => {
     } as const;
   };
 
-  const saveLearningRecordValue = (e: React.SubmitEvent<HTMLFormElement>) => {
+  const saveLearningRecordValue = async (
+    e: React.SubmitEvent<HTMLFormElement>,
+  ) => {
     e.preventDefault();
     try {
       const validateRecord = validateLearningRecord(learningRecord);
@@ -71,16 +75,22 @@ export const useRecordForm = () => {
       }
       const base = formatLearningRecordForSave(learningRecord);
       if (editRecord !== null) {
-        setStudyRecords((prev) =>
-          prev.map((item) =>
-            editRecord === item.id ? { ...base, id: editRecord } : item,
+        const putReq = { ...base, id: editRecord };
+        const putResult = await putStudyRecords(putReq,editRecord);
+        setStudyRecords(
+          studyRecords.map((item) =>
+            putResult.id === item.id ? { ...base, id: editRecord } : item,
           ),
         );
         return;
       }
-      const newRecord = { ...base, id: Date.now() };
+
+      const postReq = { ...base, id: Date.now() };
+      const postResult = await postStudyRecords(postReq);
       setStudyRecords(
-        studyRecords.length === 0 ? [newRecord] : [...studyRecords, newRecord],
+        studyRecords.length === 0
+          ? [postResult]
+          : [...studyRecords, postResult],
       );
 
       setErrors([]);
@@ -90,11 +100,10 @@ export const useRecordForm = () => {
         category: "frontEnd",
         memo: "",
       });
-      
     } catch (err: unknown) {
       const message = getErrorMessage(err);
       setErrors([message]);
-    }finally{
+    } finally {
       setEditRecord(null);
     }
   };

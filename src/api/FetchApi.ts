@@ -1,0 +1,55 @@
+import type { StudyRecord } from "../types/appTypes";
+
+// GET
+export const getStudyRecords = async (): Promise<StudyRecord[]> => {
+  try {
+    const response = await fetch("http://localhost:5000/studyRecords");
+    if (!response.ok) {
+      throw new Error("データの取得に失敗しました。");
+    }
+    const data = await response.json();
+    console.log(data);
+    return data;
+  } catch (error) {
+    console.error(error);
+    throw new Error("データの取得に失敗しました。");
+  }
+};
+
+// POST
+export const postStudyRecords=async(records:StudyRecord):Promise<StudyRecord>=>{
+try{
+const Request = await fetch("http://localhost:5000/studyRecords",{
+  method: "POST",
+  body:JSON.stringify(records)
+});
+    if (!Request.ok) {
+      throw new Error("データの取得に失敗しました。");
+    }
+    const data = await Request.json();
+    console.log(data);
+    return data;
+  } catch (error) {
+    console.error(error);
+    throw new Error("データの取得に失敗しました。");
+  }
+};
+
+// PUT
+export const putStudyRecords=async(records:StudyRecord,id:number):Promise<StudyRecord>=>{
+try{
+const Request = await fetch(`http://localhost:5000/studyRecords/${id}`,{
+  method: "PUT",
+  body:JSON.stringify(records)
+});
+    if (!Request.ok) {
+      throw new Error("データの取得に失敗しました。");
+    }
+    const data = await Request.json();
+    console.log(data);
+    return data;
+  } catch (error) {
+    console.error(error);
+    throw new Error("データの取得に失敗しました。");
+  }
+};

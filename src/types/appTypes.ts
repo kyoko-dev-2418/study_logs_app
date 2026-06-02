@@ -5,6 +5,9 @@ export type StudyRecord={
     category:CategoryRecord;
     memo:string;
 }
+
+
+
 export type CategoryRecord="frontEnd"|"backEnd"|"infrastructure";
 
 export interface RecordFormType{
