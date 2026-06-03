@@ -1,3 +1,4 @@
+import { deleteStudyRecord } from "../../api/FetchApi";
 import { useRecord } from "../../context/StudyRecordContext";
 import type { StudyRecord } from "../../types/appTypes";
 import type { LearningHistoryDataType } from "../types/learningHistoryListType";
@@ -25,8 +26,9 @@ export const useLearningHistoryList = () => {
           };
         });
 
-        const deleteRecordList=(id:number)=>{
-          const newList:StudyRecord[]=studyRecords.filter((record)=> record.id!==id)
+        const deleteRecordList=async(id:number)=>{
+          const deleteResult=await deleteStudyRecord(id);
+          const newList:StudyRecord[]=studyRecords.filter((record)=> record.id!==deleteResult.id)
           setStudyRecords(newList)
         }
 

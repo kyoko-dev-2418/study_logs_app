@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useRecord } from "../../context/StudyRecordContext";
 import type { RecordFormType } from "../../types/appTypes";
-import { postStudyRecords, putStudyRecords } from "../../api/FetchApi";
+import { postStudyRecords, putStudyRecord } from "../../api/FetchApi";
 
 export const useRecordForm = () => {
   const { studyRecords, setStudyRecords, editRecord, setEditRecord } =
@@ -76,7 +76,7 @@ export const useRecordForm = () => {
       const base = formatLearningRecordForSave(learningRecord);
       if (editRecord !== null) {
         const putReq = { ...base, id: editRecord };
-        const putResult = await putStudyRecords(putReq,editRecord);
+        const putResult = await putStudyRecord(putReq,editRecord);
         setStudyRecords(
           studyRecords.map((item) =>
             putResult.id === item.id ? { ...base, id: editRecord } : item,

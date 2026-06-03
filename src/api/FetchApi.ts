@@ -36,11 +36,29 @@ const Request = await fetch("http://localhost:5000/studyRecords",{
 };
 
 // PUT
-export const putStudyRecords=async(records:StudyRecord,id:number):Promise<StudyRecord>=>{
+export const putStudyRecord=async(record:StudyRecord,id:number):Promise<StudyRecord>=>{
 try{
 const Request = await fetch(`http://localhost:5000/studyRecords/${id}`,{
   method: "PUT",
-  body:JSON.stringify(records)
+  body:JSON.stringify(record)
+});
+    if (!Request.ok) {
+      throw new Error("データの取得に失敗しました。");
+    }
+    const data = await Request.json();
+    console.log(data);
+    return data;
+  } catch (error) {
+    console.error(error);
+    throw new Error("データの取得に失敗しました。");
+  }
+};
+
+// DELETE
+export const deleteStudyRecord=async(id:number):Promise<StudyRecord>=>{
+try{
+const Request = await fetch(`http://localhost:5000/studyRecords/${id}`,{
+  method: "DELETE",
 });
     if (!Request.ok) {
       throw new Error("データの取得に失敗しました。");

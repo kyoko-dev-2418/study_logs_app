@@ -1,13 +1,6 @@
 {
   "studyRecords": [
     {
-      "id": "1",
-      "date": "2026-05-01",
-      "studyTime": 1,
-      "category": "frontEnd",
-      "memo": "今日は基本構文を学習した"
-    },
-    {
       "id": "2",
       "date": "2026-05-02",
       "studyTime": 1.5,
