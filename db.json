@@ -1,25 +1,11 @@
 {
   "studyRecords": [
     {
-      "id": "2",
-      "date": "2026-05-02",
-      "studyTime": 1.5,
-      "category": "backEnd",
-      "memo": "今日は基本構文を学習した"
-    },
-    {
-      "id": "3",
-      "date": "2026-05-03",
-      "studyTime": 0.5,
-      "category": "infrastructure",
-      "memo": "今日は基本構文を学習した"
-    },
-    {
       "date": "2026-06-01",
-      "studyTime": 9,
-      "category": "frontEnd",
-      "memo": "がんばった",
-      "id": "34CwjNS-CJE"
+      "studyTime": 2,
+      "category": "backEnd",
+      "memo": "基本構文を学んだ\n",
+      "id": "8IiNEW4W_m8"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

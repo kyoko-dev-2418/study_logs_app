@@ -27,9 +27,14 @@ export const useLearningHistoryList = () => {
         });
 
         const deleteRecordList=async(id:number)=>{
-          const deleteResult=await deleteStudyRecord(id);
+          try{
+            const deleteResult=await deleteStudyRecord(id);
           const newList:StudyRecord[]=studyRecords.filter((record)=> record.id!==deleteResult.id)
           setStudyRecords(newList)
+          }catch(error){
+            console.error("削除処理中にエラーが発生しました",error)
+          }
+          
         }
 
         

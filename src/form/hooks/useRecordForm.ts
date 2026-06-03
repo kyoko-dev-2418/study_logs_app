@@ -63,10 +63,7 @@ export const useRecordForm = () => {
     } as const;
   };
 
-  const saveLearningRecordValue = async (
-    e: React.SubmitEvent<HTMLFormElement>,
-  ) => {
-    e.preventDefault();
+  const saveLearningRecordValue = async () => {
     try {
       const validateRecord = validateLearningRecord(learningRecord);
       if (validateRecord.length > 0) {
