@@ -97,6 +97,7 @@ export const LearningHistoryList = () => {
                       {item.memo}
                       <div className="flex gap-1">
                         <button
+                          type="button"
                           className={`${buttonClass} bg-customBlue`}
                           onClick={() => setEditRecord(item.id)}
                         >
@@ -108,10 +109,11 @@ export const LearningHistoryList = () => {
                         </button>
                         <button
                           type="button"
-                          onClick={(e: React.MouseEvent) => {
+                          onClick={(e: React.MouseEvent<HTMLButtonElement>) => {
                             e.preventDefault();
                             deleteRecordList(item.id);
                           }}
+              
                           className={`${buttonClass} bg-customWhite`}
                         >
                           <img

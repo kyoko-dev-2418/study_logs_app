@@ -65,7 +65,7 @@ const Request = await fetch(`http://localhost:5000/studyRecords/${id}`,{
       throw new Error("データの削除に失敗しました。");
     }
     const data = await Request.json();
-    console.log(data);
+    console.log("delete");
     return data;
   } catch (error) {
     console.error(error);
