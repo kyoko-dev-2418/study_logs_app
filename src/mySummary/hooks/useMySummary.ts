@@ -25,6 +25,7 @@ export const useMySummary = (): MySummaryType[] | null => {
 
   // 1日の平均学習時間
   const average = total / totalCount;
+  const averageFormat = average.toFixed(1); ;
 
   // 月ごとにまとめる
   const groupedByMonth = Object.groupBy(studyRecords, (record: StudyRecord) => {
@@ -72,7 +73,7 @@ export const useMySummary = (): MySummaryType[] | null => {
     },
     {
       type: "1日の平均学習時間",
-      value: `${average}`,
+      value: `${averageFormat}`,
     },
     {
       type: "今月学習時間",
