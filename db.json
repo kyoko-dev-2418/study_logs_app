@@ -1,4 +1,19 @@
 {
-  "studyRecords": [],
+  "studyRecords": [
+    {
+      "date": "2026-05-31",
+      "studyTime": 1,
+      "category": "infrastructure",
+      "memo": "AWS",
+      "id": "LOrPkC0_WRo"
+    },
+    {
+      "date": "2026-06-01",
+      "studyTime": 2,
+      "category": "frontEnd",
+      "memo": "progete",
+      "id": "H7SXg7wN_Yg"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }
