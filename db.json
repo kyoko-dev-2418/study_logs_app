@@ -13,6 +13,62 @@
       "category": "frontEnd",
       "memo": "progete",
       "id": "H7SXg7wN_Yg"
+    },
+    {
+      "date": "2025-07-05",
+      "studyTime": 5,
+      "category": "frontEnd",
+      "memo": "5",
+      "id": "oWVFkQ_RiG0"
+    },
+    {
+      "date": "2025-08-06",
+      "studyTime": 1,
+      "category": "frontEnd",
+      "memo": "1",
+      "id": "vAasT_ZAZo0"
+    },
+    {
+      "date": "2025-11-12",
+      "studyTime": 1,
+      "category": "frontEnd",
+      "memo": "1",
+      "id": "GjuK2h3DAdI"
+    },
+    {
+      "date": "2026-03-10",
+      "studyTime": 10.5,
+      "category": "frontEnd",
+      "memo": "1",
+      "id": "CvtGpZOh7oQ"
+    },
+    {
+      "date": "2026-04-15",
+      "studyTime": 0.5,
+      "category": "frontEnd",
+      "memo": "ss",
+      "id": "e0e1fckMGvc"
+    },
+    {
+      "date": "2026-05-13",
+      "studyTime": 2.5,
+      "category": "backEnd",
+      "memo": "qq",
+      "id": "wcToSIkTXnw"
+    },
+    {
+      "date": "2026-05-14",
+      "studyTime": 3,
+      "category": "infrastructure",
+      "memo": "aws",
+      "id": "gm__WUWIycY"
+    },
+    {
+      "date": "2026-06-06",
+      "studyTime": 1,
+      "category": "frontEnd",
+      "memo": "1",
+      "id": "iuJGf5Q4I5M"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
