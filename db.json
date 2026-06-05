@@ -1,4 +1,61 @@
 {
-  "studyRecords": [],
+  "studyRecords": [
+    {
+      "date": "2026-05-01",
+      "studyTime": 1,
+      "category": "frontEnd",
+      "memo": "基礎構文",
+      "id": "45AVc47DAIo"
+    },
+    {
+      "date": "2026-05-02",
+      "studyTime": 1,
+      "category": "frontEnd",
+      "memo": "基礎構文",
+      "id": "HyVaQsbbrtE"
+    },
+    {
+      "date": "2026-05-03",
+      "studyTime": 1.5,
+      "category": "backEnd",
+      "memo": "基礎構文",
+      "id": "NfwduoXQxG4"
+    },
+    {
+      "date": "2026-05-04",
+      "studyTime": 0.5,
+      "category": "infrastructure",
+      "memo": "AWS",
+      "id": "Bn_nBs-KDRk"
+    },
+    {
+      "date": "2026-05-07",
+      "studyTime": 1,
+      "category": "frontEnd",
+      "memo": "基礎構文",
+      "id": "fMsdoCO2uRY"
+    },
+    {
+      "date": "2026-05-20",
+      "studyTime": 10,
+      "category": "frontEnd",
+      "memo": "app制作",
+      "id": "4dVaG47YJMA"
+    },
+    {
+      "date": "2026-06-01",
+      "studyTime": 2,
+      "category": "frontEnd",
+      "memo": "基礎構文",
+      "id": "oin8ncgdxQU"
+    },
+    {
+      "date": "2026-06-02",
+      "studyTime": 1,
+      "category": "infrastructure",
+      "memo": "AWS",
+      "id": "sMgireK4sp0"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }
