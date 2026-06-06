@@ -22,7 +22,9 @@ interface newMonthlyDataType {
 
 const useMonthAnalysis = () => {
   const { studyRecords } = useRecord();
-
+  if (studyRecords.length === 0) {
+    return null;
+  }
   const monthArray = Array.from({ length: 13 }, (_, i) => {
     const d = new Date();
     d.setMonth(d.getMonth() - (12 - i));
@@ -55,57 +57,6 @@ const useMonthAnalysis = () => {
 return newMonthlyData
 };
 
-// const monthlyData: monthlyDataType[] = [
-//   {
-//     date: "2025-6",
-//     value: 10,
-//   },
-//   {
-//     date: "2025-7",
-//     value: 20,
-//   },
-//   {
-//     date: "2025-8",
-//     value: 15,
-//   },
-//   {
-//     date: "2025-9",
-//     value: 10,
-//   },
-//   {
-//     date: "2025-10",
-//     value: 25,
-//   },
-//   {
-//     date: "2025-11",
-//     value: 10,
-//   },
-//   {
-//     date: "2025-12",
-//     value: 20.5,
-//   },
-//   {
-//     date: "2026-01",
-//     value: 20,
-//   },
-//   {
-//     date: "2026-02",
-//     value: 24,
-//   },
-//   {
-//     date: "2026-03",
-//     value: 30,
-//   },
-//   {
-//     date: "2026-04",
-//     value: 20,
-//   },
-//   {
-//     date: "2026-05",
-//     value: 40,
-//   },
-// ];
-
 const dateFormat = (date: string) => {
   const parts = date.split("-");
   const year = Number(parts[0]);
@@ -117,6 +68,9 @@ const dateFormat = (date: string) => {
 
 export const MonthlyAnalysis = () => {
   const newMonthlyData=useMonthAnalysis();
+  if (newMonthlyData === null) {
+    return <p>過去１年の学習データがありません。早速記録を残しましょう。</p>;
+  }
   return (
     <div className="p-5 bg-customWhite border-solid border-[1px] border-borderGray">
       <ResponsiveContainer width="100%" height={300}>
