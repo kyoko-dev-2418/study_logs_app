@@ -8,7 +8,7 @@ import {
   YAxis,
 } from "recharts";
 import { useRecord } from "../../context/StudyRecordContext";
-import type { StudyRecord } from "../../types/appTypes";
+
 
 interface dailyDataType {
   date: string;
@@ -27,139 +27,25 @@ export const useDailyAnalysis = () => {
     return null;
   }
 
-  // 月ごとにまとめる
-  const groupedByMonth = Object.groupBy(studyRecords, (record: StudyRecord) => {
-    return record.date.slice(0, 7);
+
+  const weekArray = Array.from({ length: 8 }, (_, i) => {
+    const d = new Date();
+    d.setDate(d.getDate() - (7 - i));
+    return d.toISOString().split("T")[0];
   });
-
-  // 月の計算
-  const nowDate = new Date();
-
-  // 今月
-  const currentYear = nowDate.getFullYear();
-  const currentMonth = String(nowDate.getMonth() + 1).padStart(2, "0");
-
-  const formattedMonth = `${currentYear}-${currentMonth}`;
-
-  // 今月のデータ
-  const thisMonthRecords: StudyRecord[] | undefined =
-    groupedByMonth[formattedMonth];
-
-  if (thisMonthRecords === undefined) {
-    return null;
+  const resultArray:dailyDataType[] = weekArray.map((dateStr) => {
+    const foundObj = studyRecords.find((record) => dateStr === record.date);
+    return { date: dateStr, value: foundObj ? foundObj.studyTime : 0 };
   }
-  const dailyData: dailyDataType[] = thisMonthRecords.map((record) => {
-    return {
-      date: record.date,
-      value: record.studyTime,
-    };
+);
+ 
+    const newDailyData: newDailyDataType[] = resultArray.map((data) => {
+    return { ...data, label: dateFormat(data.date) };
   });
-  
-  const newDailyData: newDailyDataType[] = dailyData.map((data) => {
-  return { ...data, label: dateFormat(data.date) };
-});
 
-return newDailyData;
+  return newDailyData 
 };
 
-// const dailyData: dailyDataType[] = [
-//   {
-//     date: "2026-05-01",
-//     value: 1,
-//   },
-//   {
-//     date: "2026-05-02",
-//     value: 2,
-//   },
-//   {
-//     date: "2026-05-03",
-//     value: 1,
-//   },
-//   {
-//     date: "2026-05-04",
-//     value: 1,
-//   },
-//   {
-//     date: "2026-05-05",
-//     value: 1,
-//   },
-//   {
-//     date: "2026-05-07",
-//     value: 1.5,
-//   },
-//   {
-//     date: "2026-05-08",
-//     value: 1,
-//   },
-//   {
-//     date: "2026-05-10",
-//     value: 1,
-//   },
-//   {
-//     date: "2026-05-11",
-//     value: 1,
-//   },
-//   {
-//     date: "2026-05-12",
-//     value: 1,
-//   },
-//   {
-//     date: "2026-05-14",
-//     value: 2,
-//   },
-//   {
-//     date: "2026-05-15",
-//     value: 1,
-//   },
-//   {
-//     date: "2026-05-16",
-//     value: 5,
-//   },
-//   {
-//     date: "2026-05-17",
-//     value: 1,
-//   },
-//   {
-//     date: "2026-05-19",
-//     value: 1,
-//   },
-//   {
-//     date: "2026-05-20",
-//     value: 2,
-//   },
-//   {
-//     date: "2026-05-21",
-//     value: 1,
-//   },
-//   {
-//     date: "2026-05-22",
-//     value: 1.5,
-//   },
-//   {
-//     date: "2026-05-24",
-//     value: 2,
-//   },
-//   {
-//     date: "2026-05-25",
-//     value: 1,
-//   },
-//   {
-//     date: "2026-05-26",
-//     value: 1,
-//   },
-//   {
-//     date: "2026-05-27",
-//     value: 1,
-//   },
-//   {
-//     date: "2026-05-29",
-//     value: 1,
-//   },
-//   {
-//     date: "2026-05-31",
-//     value: 1,
-//   },
-// ];
 
 const dateFormat = (date: string) => {
   const parts = date.split("-");
@@ -168,14 +54,10 @@ const dateFormat = (date: string) => {
   return `${month}/${day}`;
 };
 
-
-
 export const DailyAnalysis = () => {
-  const newDailyData=useDailyAnalysis();
-  if(newDailyData===null){
-    return(
-      <p>今月の学習データがありません。早速記録を残しましょう。</p>
-    )
+  const newDailyData = useDailyAnalysis();
+  if (newDailyData === null) {
+    return <p>今月の学習データがありません。早速記録を残しましょう。</p>;
   }
   return (
     <div className="p-5 bg-customWhite border-solid border-[1px] border-borderGray">
@@ -190,6 +72,8 @@ export const DailyAnalysis = () => {
           <XAxis dataKey="label" />
           <YAxis dataKey="value" unit="h" />
           <Tooltip />
+
+     
         </LineChart>
       </ResponsiveContainer>
     </div>
