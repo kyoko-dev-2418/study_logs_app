@@ -55,20 +55,7 @@ const useCategoryAnalysis = () => {
   return categoryData;
 };
 
-// const categoryData: categoryDataType[] = [
-//   {
-//     label: "フロントエンド",
-//     value: 170,
-//   },
-//   {
-//     label: "インフラ",
-//     value: 80,
-//   },
-//   {
-//     label: "バックエンド",
-//     value: 10,
-//   },
-// ];
+
 const COLORS = ["#62CAE6", "#FF9900", "#3178C6"];
 
 const RenderCustomBar = (props) => {
