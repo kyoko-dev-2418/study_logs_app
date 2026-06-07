@@ -11,7 +11,21 @@ export interface dailyDataType {
   date: string;
   value: number;
 }
+
 export interface newDailyDataType {
+  date: string;
+  label: string;
+  value: number;
+}
+
+
+// MonthAnalysis
+export interface monthlyDataType {
+  date: string;
+  value: number;
+}
+
+export interface newMonthlyDataType {
   date: string;
   label: string;
   value: number;
