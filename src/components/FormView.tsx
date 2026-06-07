@@ -25,13 +25,14 @@ export const FormView = ({
       label: "フロントエンド",
       value: "frontEnd",
     },
-    {
-      label: "バックエンド",
-      value: "backEnd",
-    },
+
     {
       label: "インフラ",
       value: "infrastructure",
+    },
+    {
+      label: "バックエンド",
+      value: "backEnd",
     },
   ];
 
