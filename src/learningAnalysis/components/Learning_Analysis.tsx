@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { SectionTitle } from "../../components/SectionTitle";
-import { DailyAnalysis } from "./DailyAnalysis";
-import { MonthlyAnalysis } from "./MonthlyAnalysis";
+import { DailyAnalysis } from "./Daily_Analysis";
+import { MonthlyAnalysis } from "./Monthly_Analysis";
 import { CategoryAnalysis } from "./CategoryAnalysis";
 import type {
   learningAnalysisTabListType,
