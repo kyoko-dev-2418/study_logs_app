@@ -30,3 +30,10 @@ export interface newMonthlyDataType {
   label: string;
   value: number;
 }
+
+
+export interface categoryDataType {
+  displayName: string;
+  label: string;
+  value: number;
+}
