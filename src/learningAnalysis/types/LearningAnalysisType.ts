@@ -1,18 +1,18 @@
-export type learningAnalysisTabType = "daily" | "monthly" | "category";
+export type LearningAnalysisTabType = "daily" | "monthly" | "category";
 
-export type learningAnalysisTabListType = {
+export type LearningAnalysisTabListType = {
   title: "日別" | "月別" | "カテゴリ別";
   type: "daily" | "monthly" | "category";
 };
 
 
 // DailyAnalysis
-export interface dailyDataType {
+export interface DailyDataType {
   date: string;
   value: number;
 }
 
-export interface newDailyDataType {
+export interface NewDailyDataType {
   date: string;
   label: string;
   value: number;
@@ -20,19 +20,19 @@ export interface newDailyDataType {
 
 
 // MonthAnalysis
-export interface monthlyDataType {
+export interface MonthlyDataType {
   date: string;
   value: number;
 }
 
-export interface newMonthlyDataType {
+export interface NewMonthlyDataType {
   date: string;
   label: string;
   value: number;
 }
 
 
-export interface categoryDataType {
+export interface CategoryDataType {
   displayName: string;
   label: string;
   value: number;

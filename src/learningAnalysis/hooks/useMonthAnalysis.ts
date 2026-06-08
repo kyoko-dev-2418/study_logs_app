@@ -1,8 +1,8 @@
 import { useRecord } from "../../context/StudyRecordContext";
 import type { StudyRecord } from "../../types/appTypes";
 import type {
-  monthlyDataType,
-  newMonthlyDataType,
+  MonthlyDataType,
+  NewMonthlyDataType,
 } from "../types/LearningAnalysisType";
 
 export const useMonthAnalysis = () => {
@@ -20,7 +20,7 @@ export const useMonthAnalysis = () => {
     return record.date.slice(0, 7);
   });
 
-  const resultArray: monthlyDataType[] = monthArray.map((monthStr) => {
+  const resultArray: MonthlyDataType[] = monthArray.map((monthStr) => {
     const recordsInMonth = groupedByMonth[monthStr];
     if (recordsInMonth && recordsInMonth.length > 0) {
       const totalTime = recordsInMonth.reduce(
@@ -38,7 +38,7 @@ export const useMonthAnalysis = () => {
       };
     }
   });
-  const newMonthlyData: newMonthlyDataType[] = resultArray.map((data) => {
+  const newMonthlyData: NewMonthlyDataType[] = resultArray.map((data) => {
     return { ...data, label: dateFormat(data.date) };
   });
 

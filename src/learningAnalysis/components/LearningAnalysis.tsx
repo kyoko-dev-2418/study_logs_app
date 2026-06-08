@@ -3,12 +3,9 @@ import { SectionTitle } from "../../components/SectionTitle";
 import { DailyAnalysis } from "./DailyAnalysis";
 import { MonthlyAnalysis } from "./MonthlyAnalysis";
 import { CategoryAnalysis } from "./CategoryAnalysis";
-import type {
-  learningAnalysisTabListType,
-  learningAnalysisTabType,
-} from "../types/LearningAnalysisType";
+import type { LearningAnalysisTabListType, LearningAnalysisTabType } from "../types/LearningAnalysisType";
 
-const TAB_LIST: learningAnalysisTabListType[] = [
+const TAB_LIST: LearningAnalysisTabListType[] = [
   {
     title: "日別",
     type: "daily",
@@ -24,7 +21,7 @@ const TAB_LIST: learningAnalysisTabListType[] = [
 ];
 
 export const LearningAnalysis = () => {
-  const [activeTab, setActiveTab] = useState<learningAnalysisTabType>("daily");
+  const [activeTab, setActiveTab] = useState<LearningAnalysisTabType>("daily");
   const tabClass =
     "py-2 px-5 border-[2px] border-solid border-customBlue shadow-md rounded-md w-[33%]";
 
