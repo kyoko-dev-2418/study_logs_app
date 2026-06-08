@@ -1,5 +1,5 @@
 import { useRecord } from "../../context/StudyRecordContext";
-import type { categoryDataType } from "../types/LearningAnalysisType";
+import type { CategoryDataType } from "../types/LearningAnalysisType";
 
 
 
@@ -15,7 +15,7 @@ export const useCategoryAnalysis = () => {
   if (studyRecords.length === 0) {
     return null;
   }
-  const categoryData: categoryDataType[] = CATEGORY_LIST.map((category) => {
+  const categoryData: CategoryDataType[] = CATEGORY_LIST.map((category) => {
     const recordsInCategory = studyRecords.filter(
       (record) => record.category === category,
     );
