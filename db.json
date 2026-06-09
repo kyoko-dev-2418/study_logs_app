@@ -64,11 +64,11 @@
       "id": "gm__WUWIycY"
     },
     {
-      "date": "2026-06-06",
-      "studyTime": 1,
-      "category": "frontEnd",
-      "memo": "1",
-      "id": "iuJGf5Q4I5M"
+      "date": "2026-06-02",
+      "studyTime": 1.5,
+      "category": "backEnd",
+      "memo": "基礎",
+      "id": "qaTNi9Tw87M"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

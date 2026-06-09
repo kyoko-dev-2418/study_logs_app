@@ -3,6 +3,7 @@ import { useRecord } from "../../context/StudyRecordContext";
 import type { RecordFormType } from "../../types/appTypes";
 import { postStudyRecords, putStudyRecord } from "../../api/FetchApi";
 
+
 export const useRecordForm = () => {
   const { studyRecords, setStudyRecords, editRecord, setEditRecord } =
     useRecord();
@@ -28,12 +29,23 @@ export const useRecordForm = () => {
       };
     }
 
-    return {
-      date: dateEditFormat(targetRecord.date),
-      studyTime: String(targetRecord.studyTime),
-      category: targetRecord.category,
-      memo: targetRecord.memo,
-    };
+    try {
+      const date = dateEditFormat(targetRecord.date);
+      return {
+        date: date,
+        studyTime: String(targetRecord.studyTime),
+        category: targetRecord.category,
+        memo: targetRecord.memo,
+      };
+    } catch (err) {
+      console.error("日付が不正な値であったため、日付をリセットします", err);
+      return {
+        date: "",
+        studyTime: String(targetRecord.studyTime),
+        category: targetRecord.category,
+        memo: targetRecord.memo,
+      };
+    }
   });
 
   const [errors, setErrors] = useState<string[]>([]);
@@ -53,20 +65,17 @@ export const useRecordForm = () => {
       if (editRecord !== null) {
         const putReq = { ...base, id: editRecord };
         const putResult = await putStudyRecord(putReq, editRecord);
-        setStudyRecords(
-          studyRecords.map((item) =>
-            putResult.id === item.id ? putResult : item,
-          ),
+        setStudyRecords((prev) =>
+          prev.map((item) => (putResult.id === item.id ? putResult : item)),
         );
+        setEditRecord(null);
         return;
       }
 
       const postReq = { ...base, id: Date.now() };
       const postResult = await postStudyRecords(postReq);
-      setStudyRecords(
-        studyRecords.length === 0
-          ? [postResult]
-          : [...studyRecords, postResult],
+      setStudyRecords((prev) =>
+        prev.length === 0 ? [postResult] : [...prev, postResult],
       );
 
       setErrors([]);
@@ -76,11 +85,10 @@ export const useRecordForm = () => {
         category: "frontEnd",
         memo: "",
       });
+      setEditRecord(null);
     } catch (err: unknown) {
       const message = getErrorMessage(err);
       setErrors([message]);
-    } finally {
-      setEditRecord(null);
     }
   };
 
@@ -128,6 +136,8 @@ const getErrorMessage = (error: unknown) => {
 
 const dateEditFormat = (date: string) => {
   const newDate = new Date(date);
+  if (isNaN(newDate.getTime()))
+    throw new Error("日付が不正な値です。入力し直してください。");
   const year = newDate.getFullYear();
   const month = String(newDate.getMonth() + 1).padStart(2, "0");
   const day = String(newDate.getDate()).padStart(2, "0");
