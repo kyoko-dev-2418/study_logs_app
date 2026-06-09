@@ -28,10 +28,8 @@ export const useRecordForm = () => {
       };
     }
 
-    const date = dateEditFormat(targetRecord.date);
-
     return {
-      date: date,
+      date: dateEditFormat(targetRecord.date),
       studyTime: String(targetRecord.studyTime),
       category: targetRecord.category,
       memo: targetRecord.memo,
@@ -44,25 +42,6 @@ export const useRecordForm = () => {
     setLearningRecord(item);
   };
 
-  const formatLearningRecordForSave = (record: RecordFormType) => {
-    const num = Number(record.studyTime);
-    if (isNaN(num))
-      throw new Error("時間：無効な数値です。入力し直してください。");
-
-    if (
-      record.category !== "frontEnd" &&
-      record.category !== "backEnd" &&
-      record.category !== "infrastructure"
-    )
-      throw new Error("カテゴリ：無効な値です。入力し直してください。");
-
-    return {
-      ...record,
-      category: record.category,
-      studyTime: num,
-    } as const;
-  };
-
   const saveLearningRecordValue = async () => {
     try {
       const validateRecord = validateLearningRecord(learningRecord);
@@ -73,10 +52,10 @@ export const useRecordForm = () => {
       const base = formatLearningRecordForSave(learningRecord);
       if (editRecord !== null) {
         const putReq = { ...base, id: editRecord };
-        const putResult = await putStudyRecord(putReq,editRecord);
+        const putResult = await putStudyRecord(putReq, editRecord);
         setStudyRecords(
           studyRecords.map((item) =>
-            putResult.id === item.id ? { ...base, id: editRecord } : item,
+            putResult.id === item.id ? putResult : item,
           ),
         );
         return;
@@ -121,6 +100,25 @@ const validateLearningRecord = (item: RecordFormType) => {
   if (!item.memo.trim()) newError.push("メモを入力してください。");
 
   return newError;
+};
+
+const formatLearningRecordForSave = (record: RecordFormType) => {
+  const num = Number(record.studyTime);
+  if (isNaN(num))
+    throw new Error("時間：無効な数値です。入力し直してください。");
+
+  if (
+    record.category !== "frontEnd" &&
+    record.category !== "backEnd" &&
+    record.category !== "infrastructure"
+  )
+    throw new Error("カテゴリ：無効な値です。入力し直してください。");
+
+  return {
+    ...record,
+    category: record.category,
+    studyTime: num,
+  } as const;
 };
 
 const getErrorMessage = (error: unknown) => {

@@ -11,6 +11,23 @@ type Radio = {
   value: "frontEnd" | "backEnd" | "infrastructure";
 };
 
+const radioButtons: Radio[] = [
+  {
+    label: "フロントエンド",
+    value: "frontEnd",
+  },
+
+  {
+    label: "インフラ",
+    value: "infrastructure",
+  },
+  {
+    label: "バックエンド",
+    value: "backEnd",
+  },
+];
+
+
 export const FormView = ({
   learningRecord,
   setLearningRecordValue,
@@ -20,28 +37,11 @@ export const FormView = ({
   const indexClass =
     "shrink-0 py-[3px] px-[5px]  border-[1px] border-solid border-lineGray shadow-md rounded-xs grow";
 
-  const radioButtons: Radio[] = [
-    {
-      label: "フロントエンド",
-      value: "frontEnd",
-    },
-
-    {
-      label: "インフラ",
-      value: "infrastructure",
-    },
-    {
-      label: "バックエンド",
-      value: "backEnd",
-    },
-  ];
-
   return (
     <form
       onSubmit={(e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
         saveLearningRecordValue();
-        // console.log("フォーム送信イベントはここで止まっています");
       }}
       className="flex flex-col gap-6 mb-4"
       id={editRecord == null ? "learningForm" : "editForm"}
