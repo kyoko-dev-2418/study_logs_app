@@ -69,6 +69,13 @@
       "category": "infrastructure",
       "memo": "基礎",
       "id": "qaTNi9Tw87M"
+    },
+    {
+      "date": "2026-06-10",
+      "studyTime": 1,
+      "category": "backEnd",
+      "memo": "基礎",
+      "id": "Ve9oVDrGTQ4"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

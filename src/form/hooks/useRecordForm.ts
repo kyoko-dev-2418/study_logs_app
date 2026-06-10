@@ -10,27 +10,19 @@ export const useRecordForm = () => {
   const [errors, setErrors] = useState<string[]>([]);
 
   const getInitialFormData = () => {
-    if (editRecord === null) {
-      return {
-        date: "",
+    const defaultRecord={
+      date: "",
         studyTime: "",
         category: "frontEnd",
         memo: "",
-      };
     }
-
+    if (editRecord === null) return defaultRecord;
+ 
     const targetRecord = studyRecords.find(
       (record) => record.id === editRecord,
     );
-    if (!targetRecord) {
-      return {
-        date: "",
-        studyTime: "",
-        category: "frontEnd",
-        memo: "",
-      };
-    }
-
+    if (!targetRecord) return defaultRecord;
+   
     return createInitialFormData(targetRecord);
   };
 
