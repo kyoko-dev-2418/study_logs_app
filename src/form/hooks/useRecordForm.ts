@@ -1,13 +1,15 @@
 import { useState } from "react";
 import { useRecord } from "../../context/StudyRecordContext";
-import type { RecordFormType } from "../../types/appTypes";
+import type { RecordFormType, StudyRecord } from "../../types/appTypes";
 import { postStudyRecords, putStudyRecord } from "../../api/FetchApi";
 
 
 export const useRecordForm = () => {
   const { studyRecords, setStudyRecords, editRecord, setEditRecord } =
     useRecord();
-  const [learningRecord, setLearningRecord] = useState<RecordFormType>(() => {
+  const [errors, setErrors] = useState<string[]>([]);
+
+  const getInitialFormData = () => {
     if (editRecord === null) {
       return {
         date: "",
@@ -29,26 +31,13 @@ export const useRecordForm = () => {
       };
     }
 
-    try {
-      const date = dateEditFormat(targetRecord.date);
-      return {
-        date: date,
-        studyTime: String(targetRecord.studyTime),
-        category: targetRecord.category,
-        memo: targetRecord.memo,
-      };
-    } catch (err) {
-      console.error("日付が不正な値であったため、日付をリセットします", err);
-      return {
-        date: "",
-        studyTime: String(targetRecord.studyTime),
-        category: targetRecord.category,
-        memo: targetRecord.memo,
-      };
-    }
-  });
+    return createInitialFormData(targetRecord);
+  };
 
-  const [errors, setErrors] = useState<string[]>([]);
+  const [learningRecord, setLearningRecord] = useState<RecordFormType>(() =>
+    getInitialFormData()
+  );
+  
 
   const setLearningRecordValue = (item: RecordFormType) => {
     setLearningRecord(item);
@@ -142,4 +131,24 @@ const dateEditFormat = (date: string) => {
   const month = String(newDate.getMonth() + 1).padStart(2, "0");
   const day = String(newDate.getDate()).padStart(2, "0");
   return `${year}-${month}-${day}`;
+};
+
+const createInitialFormData = (targetRecord: StudyRecord) => {
+  try {
+    const date = dateEditFormat(targetRecord.date);
+    return {
+      date: date,
+      studyTime: String(targetRecord.studyTime),
+      category: targetRecord.category,
+      memo: targetRecord.memo,
+    };
+  } catch (err) {
+    console.error("日付が不正な値です", err);
+    return {
+      date: "",
+      studyTime: String(targetRecord.studyTime),
+      category: targetRecord.category,
+      memo: targetRecord.memo,
+    };
+  }
 };
