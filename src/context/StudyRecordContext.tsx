@@ -32,10 +32,11 @@ const RecordProvider = ({ children }: RecordProviderProps) => {
   useEffect(() => {
     const fetchStudyRecords = async () => {
       try {
-        const res=await getStudyRecords();
-        console.log(res)
-        setStudyRecords(res);
-      } catch(error) {
+        const res = await getStudyRecords();
+        const validatedData=getValidatedRecords(res)
+        console.log(validatedData);
+        setStudyRecords(validatedData);
+      } catch (error) {
         console.error(error);
       }
     };
@@ -60,3 +61,71 @@ const useRecord = () => {
 };
 
 export { RecordProvider, useRecord };
+
+
+
+
+
+const validateRecord  = (item:unknown):item is StudyRecord => {
+  if (typeof item !== "object" || item === null) {
+    console.error("型が壊れています", item);
+    return false;
+  }
+
+  // 必須項目が存在するかどうか
+  if (!("id" in item)) {
+    console.error("idが保存されていません");
+    return false;
+  }
+  if (!("date" in item)) {
+    console.error("日付が保存されていません");
+    return false;
+  }
+  if (!("studyTime" in item)) {
+    console.error("学習時間が保存されていません");
+    return false;
+  }
+  if (!("category" in item)) {
+    console.error("カテゴリが保存されていません");
+    return false;
+  }
+  if (!("memo" in item)) {
+    console.error("メモが保存されていません");
+    return false;
+  }
+
+  // 型チェック
+  if (typeof item.id !== "number") {
+    console.error("idはnumberである必要があります");
+    return false;
+  }
+  if (typeof item.date !== "string" || isNaN(new Date(item.date).getTime())) {
+    console.error("日付の型が不正です");
+    return false;
+  }
+  if (typeof item.studyTime !== "number") {
+    console.error("学習時間はnumberである必要があります");
+    return false;
+  }
+  if (
+    item.category !== "frontEnd" &&
+    item.category !== "backEnd" &&
+    item.category !== "infrastructure"
+  ) {
+    console.error("カテゴリの型が不正です");
+    return false;
+  }
+  if (typeof item.memo !== "string") {
+    console.error("メモはstringである必要があります");
+    return false;
+  }
+
+  // すべてのチェックを通過したら有効
+  return true;
+};
+
+const getValidatedRecords  = (res:unknown) => {
+  if (!Array.isArray(res))
+    throw new Error("レスポンスは配列である必要があります");
+  return res.filter(validateRecord );
+};
