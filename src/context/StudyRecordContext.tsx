@@ -72,24 +72,25 @@ const validateRecord  = (item:unknown):item is StudyRecord => {
     return false;
   }
 
+  
   // 必須項目が存在するかどうか
-  if (!("id" in item)) {
+  if (!("id" in item)||item.id ==null) {
     console.error("idが保存されていません");
     return false;
   }
-  if (!("date" in item)) {
+  if (!("date" in item)||item.date==null) {
     console.error("日付が保存されていません");
     return false;
   }
-  if (!("studyTime" in item)) {
+  if (!("studyTime" in item)||item.studyTime==null) {
     console.error("学習時間が保存されていません");
     return false;
   }
-  if (!("category" in item)) {
+  if (!("category" in item)||item.category==null) {
     console.error("カテゴリが保存されていません");
     return false;
   }
-  if (!("memo" in item)) {
+  if (!("memo" in item)||item.memo==null) {
     console.error("メモが保存されていません");
     return false;
   }
