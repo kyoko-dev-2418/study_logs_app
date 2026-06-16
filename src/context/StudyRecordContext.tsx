@@ -15,6 +15,7 @@ interface StudyRecordContextType {
   setStudyRecords: Dispatch<SetStateAction<StudyRecord[]>>;
   editRecord: number | null;
   setEditRecord: Dispatch<SetStateAction<number | null>>;
+  loading:boolean;
 }
 
 interface RecordProviderProps {
@@ -28,16 +29,20 @@ const StudyRecordContext = createContext<StudyRecordContextType | undefined>(
 const RecordProvider = ({ children }: RecordProviderProps) => {
   const [studyRecords, setStudyRecords] = useState<StudyRecord[]>([]);
   const [editRecord, setEditRecord] = useState<number | null>(null);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     const fetchStudyRecords = async () => {
+      setLoading(true);
       try {
         const res = await getStudyRecords();
-        const validatedData=getValidatedRecords(res)
+        const validatedData = getValidatedRecords(res);
         console.log(validatedData);
         setStudyRecords(validatedData);
       } catch (error) {
         console.error(error);
+      }finally{
+        setLoading(false);
       }
     };
     fetchStudyRecords();
@@ -45,7 +50,7 @@ const RecordProvider = ({ children }: RecordProviderProps) => {
 
   return (
     <StudyRecordContext.Provider
-      value={{ studyRecords, setStudyRecords, editRecord, setEditRecord }}
+      value={{ studyRecords, setStudyRecords, editRecord, setEditRecord,loading }}
     >
       {children}
     </StudyRecordContext.Provider>
@@ -62,35 +67,30 @@ const useRecord = () => {
 
 export { RecordProvider, useRecord };
 
-
-
-
-
-const validateRecord  = (item:unknown):item is StudyRecord => {
+const validateRecord = (item: unknown): item is StudyRecord => {
   if (typeof item !== "object" || item === null) {
     console.error("型が壊れています", item);
     return false;
   }
 
-  
   // 必須項目が存在するかどうか
-  if (!("id" in item)||item.id ==null) {
+  if (!("id" in item) || item.id == null) {
     console.error("idが保存されていません");
     return false;
   }
-  if (!("date" in item)||item.date==null) {
+  if (!("date" in item) || item.date == null) {
     console.error("日付が保存されていません");
     return false;
   }
-  if (!("studyTime" in item)||item.studyTime==null) {
+  if (!("studyTime" in item) || item.studyTime == null) {
     console.error("学習時間が保存されていません");
     return false;
   }
-  if (!("category" in item)||item.category==null) {
+  if (!("category" in item) || item.category == null) {
     console.error("カテゴリが保存されていません");
     return false;
   }
-  if (!("memo" in item)||item.memo==null) {
+  if (!("memo" in item) || item.memo == null) {
     console.error("メモが保存されていません");
     return false;
   }
@@ -125,8 +125,8 @@ const validateRecord  = (item:unknown):item is StudyRecord => {
   return true;
 };
 
-const getValidatedRecords  = (res:unknown) => {
+const getValidatedRecords = (res: unknown) => {
   if (!Array.isArray(res))
     throw new Error("レスポンスは配列である必要があります");
-  return res.filter(validateRecord );
+  return res.filter(validateRecord);
 };

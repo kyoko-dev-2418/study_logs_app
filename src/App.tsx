@@ -5,12 +5,14 @@ import { MySummary } from "./mySummary/components/MySummary";
 import {RecordProvider} from "./context/StudyRecordContext"
 import { LearningRecordForm } from "./form/components/LearningRecordForm";
 import { LearningHistoryList } from "./learningHistoryList/components/LearningHistoryList";
+import { LoadingOverlay } from "./components/LoadingOverlay";
 
 
 
 function App() {
   return (
     <RecordProvider>
+      <LoadingOverlay />
       <Header />
       <main>
         <div className="container flex items-start gap-3 w-[100%]">
