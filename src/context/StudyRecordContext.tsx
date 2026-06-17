@@ -13,9 +13,9 @@ import { getStudyRecords } from "../api/FetchApi";
 interface StudyRecordContextType {
   studyRecords: StudyRecord[];
   setStudyRecords: Dispatch<SetStateAction<StudyRecord[]>>;
-  editRecord: number | null;
-  setEditRecord: Dispatch<SetStateAction<number | null>>;
-  loading:boolean;
+  editRecord: string | null;
+  setEditRecord: Dispatch<SetStateAction<string | null>>;
+  loading: boolean;
 }
 
 interface RecordProviderProps {
@@ -28,7 +28,7 @@ const StudyRecordContext = createContext<StudyRecordContextType | undefined>(
 
 const RecordProvider = ({ children }: RecordProviderProps) => {
   const [studyRecords, setStudyRecords] = useState<StudyRecord[]>([]);
-  const [editRecord, setEditRecord] = useState<number | null>(null);
+  const [editRecord, setEditRecord] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -41,7 +41,7 @@ const RecordProvider = ({ children }: RecordProviderProps) => {
         setStudyRecords(validatedData);
       } catch (error) {
         console.error(error);
-      }finally{
+      } finally {
         setLoading(false);
       }
     };
@@ -50,7 +50,13 @@ const RecordProvider = ({ children }: RecordProviderProps) => {
 
   return (
     <StudyRecordContext.Provider
-      value={{ studyRecords, setStudyRecords, editRecord, setEditRecord,loading }}
+      value={{
+        studyRecords,
+        setStudyRecords,
+        editRecord,
+        setEditRecord,
+        loading,
+      }}
     >
       {children}
     </StudyRecordContext.Provider>
@@ -96,8 +102,8 @@ const validateRecord = (item: unknown): item is StudyRecord => {
   }
 
   // 型チェック
-  if (typeof item.id !== "number") {
-    console.error("idはnumberである必要があります");
+  if (typeof item.id !== "string") {
+    console.error("idはstringである必要があります");
     return false;
   }
   if (typeof item.date !== "string" || isNaN(new Date(item.date).getTime())) {

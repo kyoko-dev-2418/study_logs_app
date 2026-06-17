@@ -28,7 +28,7 @@ export const useLearningHistoryList = () => {
           };
         });
 
-        const deleteRecordList=async(id:number)=>{
+        const deleteRecordList=async(id:string)=>{
           setListLoading(true);
           try{
             const deleteResult=await deleteStudyRecord(id);

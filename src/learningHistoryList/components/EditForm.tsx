@@ -5,7 +5,7 @@ import { useRecordForm } from "../../form/hooks/useRecordForm";
 
 interface editFormProps {
   handleCloseModal: () => void;
-  editRecord:number|null;
+  editRecord:string|null;
 }
 
 export const EditForm = ({ handleCloseModal,editRecord }: editFormProps) => {

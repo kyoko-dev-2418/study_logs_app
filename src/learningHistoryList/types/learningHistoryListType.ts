@@ -3,7 +3,7 @@ import type { CategoryRecord } from "../../types/appTypes";
 export type LearningHistoryTabType = "all" | "frontEnd" | "infrastructure" | "backEnd";
 
 export type LearningHistoryDataType = {
-  id: number;
+  id: string;
   date: string;
   studyTime: string;
   category: CategoryRecord;

@@ -53,7 +53,7 @@ export const useRecordForm = () => {
         return;
       }
 
-      const postReq = { ...base, id: Date.now() };
+      const postReq = { ...base};
       const postResult = await postStudyRecords(postReq);
       setStudyRecords((prev) =>
         prev.length === 0 ? [postResult] : [...prev, postResult],

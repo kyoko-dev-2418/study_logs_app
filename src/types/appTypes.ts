@@ -1,12 +1,17 @@
 export type StudyRecord={
-    id:number;
+    id:string;
     date:string;
     studyTime:number;
     category:CategoryRecord;
     memo:string;
 }
 
-
+export type StudyRecordRequest={
+    date:string;
+    studyTime:number;
+    category:CategoryRecord;
+    memo:string;
+}
 
 export type CategoryRecord="frontEnd"|"backEnd"|"infrastructure";
 
