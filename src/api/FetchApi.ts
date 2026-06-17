@@ -1,4 +1,4 @@
-import type { StudyRecord } from "../types/appTypes";
+import type { StudyRecord, StudyRecordRequest } from "../types/appTypes";
 
 // GET
 export const getStudyRecords = async (): Promise<StudyRecord[]> => {
@@ -18,7 +18,7 @@ export const getStudyRecords = async (): Promise<StudyRecord[]> => {
 };
 
 // POST
-export const postStudyRecords=async(records:StudyRecord):Promise<StudyRecord>=>{
+export const postStudyRecords=async(records:StudyRecordRequest):Promise<StudyRecord>=>{
 try{
 const Request = await fetch("http://localhost:5000/studyRecords",{
   method: "POST",
@@ -37,7 +37,7 @@ const Request = await fetch("http://localhost:5000/studyRecords",{
 };
 
 // PUT
-export const putStudyRecord=async(record:StudyRecord,id:number):Promise<StudyRecord>=>{
+export const putStudyRecord=async(record:StudyRecord,id:string):Promise<StudyRecord>=>{
 try{
 const Request = await fetch(`http://localhost:5000/studyRecords/${id}`,{
   method: "PUT",
@@ -56,7 +56,7 @@ const Request = await fetch(`http://localhost:5000/studyRecords/${id}`,{
 };
 
 // DELETE
-export const deleteStudyRecord=async(id:number):Promise<StudyRecord>=>{
+export const deleteStudyRecord=async(id:string):Promise<StudyRecord>=>{
 try{
 const Request = await fetch(`http://localhost:5000/studyRecords/${id}`,{
   method: "DELETE",

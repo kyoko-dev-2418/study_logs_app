@@ -3,43 +3,43 @@ import { useRecord } from "../../context/StudyRecordContext";
 import type { RecordFormType, StudyRecord } from "../../types/appTypes";
 import { postStudyRecords, putStudyRecord } from "../../api/FetchApi";
 
-
 export const useRecordForm = () => {
   const { studyRecords, setStudyRecords, editRecord, setEditRecord } =
     useRecord();
-  const [errors, setErrors] = useState<string[]>([]);
+  const [formErrors, setFormErrors] = useState<string[]>([]);
 
   const getInitialFormData = () => {
-    const defaultRecord={
+    const defaultRecord = {
       date: "",
-        studyTime: "",
-        category: "frontEnd",
-        memo: "",
-    }
+      studyTime: "",
+      category: "frontEnd",
+      memo: "",
+    };
     if (editRecord === null) return defaultRecord;
- 
+
     const targetRecord = studyRecords.find(
       (record) => record.id === editRecord,
     );
     if (!targetRecord) return defaultRecord;
-   
+
     return createInitialFormData(targetRecord);
   };
 
   const [learningRecord, setLearningRecord] = useState<RecordFormType>(() =>
-    getInitialFormData()
+    getInitialFormData(),
   );
-  
+  const [formLoading, setFormLoading] = useState(false);
 
   const setLearningRecordValue = (item: RecordFormType) => {
     setLearningRecord(item);
   };
 
   const saveLearningRecordValue = async () => {
+    setFormLoading(true);
     try {
       const validateRecord = validateLearningRecord(learningRecord);
       if (validateRecord.length > 0) {
-        setErrors([...validateRecord]);
+        setFormErrors([...validateRecord]);
         return;
       }
       const base = formatLearningRecordForSave(learningRecord);
@@ -53,13 +53,13 @@ export const useRecordForm = () => {
         return;
       }
 
-      const postReq = { ...base, id: Date.now() };
+      const postReq = { ...base};
       const postResult = await postStudyRecords(postReq);
       setStudyRecords((prev) =>
         prev.length === 0 ? [postResult] : [...prev, postResult],
       );
 
-      setErrors([]);
+      setFormErrors([]);
       setLearningRecord({
         date: "",
         studyTime: "",
@@ -69,15 +69,18 @@ export const useRecordForm = () => {
       setEditRecord(null);
     } catch (err: unknown) {
       const message = getErrorMessage(err);
-      setErrors([message]);
+      setFormErrors([message]);
+    } finally {
+      setFormLoading(false);
     }
   };
 
   return {
     learningRecord,
-    errors,
+    formErrors,
     setLearningRecordValue,
     saveLearningRecordValue,
+    formLoading
   };
 };
 

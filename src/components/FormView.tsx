@@ -4,7 +4,7 @@ interface FormViewProps {
   learningRecord: RecordFormType;
   setLearningRecordValue: (item: RecordFormType) => void;
   saveLearningRecordValue: () => void;
-  editRecord?: number | null;
+  editRecord?: string | null;
 }
 type Radio = {
   label: "フロントエンド" | "バックエンド" | "インフラ";

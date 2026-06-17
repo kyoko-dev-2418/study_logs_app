@@ -6,7 +6,7 @@ import { useLearningHistoryList } from "../hooks/useLearningHistoryList";
 import { useRecord } from "../../context/StudyRecordContext";
 
 export const LearningHistoryList = () => {
-  const { studyRecordsList, deleteRecordList } = useLearningHistoryList();
+  const { studyRecordsList, deleteRecordList,listLoading } = useLearningHistoryList();
   const [activeTab, setActiveTab] = useState<LearningHistoryTabType>("all");
   const { editRecord, setEditRecord } = useRecord();
   const tabClass = "p-2 border-[2px] border-solid shadow-md rounded-md w-[25%]";
@@ -57,7 +57,12 @@ export const LearningHistoryList = () => {
   return (
     <div className="mt-8">
       <SectionTitle img={"/learning_history.png"} text={"学習履歴"} />
-
+{listLoading && (
+        <div className="section-loading-overlay">
+          <p className="text-center mb-2">削除中...</p>
+          <div className="spinner"></div>
+        </div>
+      )}
       <div className="flex gap-1 mb-4">
         {learningHistoryTabList.map((item) => {
           return (

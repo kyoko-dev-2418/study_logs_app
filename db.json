@@ -1,25 +1,11 @@
 {
   "studyRecords": [
     {
-      "date": "2026-05-31",
-      "studyTime": 1,
-      "category": "infrastructure",
-      "memo": "AWS",
-      "id": "LOrPkC0_WRo"
-    },
-    {
       "date": "2026-06-01",
       "studyTime": 2,
       "category": "frontEnd",
       "memo": "progete",
       "id": "H7SXg7wN_Yg"
-    },
-    {
-      "date": "2025-07-05",
-      "studyTime": 5,
-      "category": "frontEnd",
-      "memo": "5",
-      "id": "oWVFkQ_RiG0"
     },
     {
       "date": "2025-08-06",
@@ -76,6 +62,20 @@
       "category": "backEnd",
       "memo": "基礎",
       "id": "Ve9oVDrGTQ4"
+    },
+    {
+      "date": "2026-06-10",
+      "studyTime": 1,
+      "category": "frontEnd",
+      "memo": "1",
+      "id": "HKo9LupArJM"
+    },
+    {
+      "date": "2026-06-24",
+      "studyTime": 2,
+      "category": "frontEnd",
+      "memo": "1",
+      "id": "MY348fiseWg"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

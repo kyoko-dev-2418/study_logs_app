@@ -13,8 +13,10 @@ import { getStudyRecords } from "../api/FetchApi";
 interface StudyRecordContextType {
   studyRecords: StudyRecord[];
   setStudyRecords: Dispatch<SetStateAction<StudyRecord[]>>;
-  editRecord: number | null;
-  setEditRecord: Dispatch<SetStateAction<number | null>>;
+  editRecord: string | null;
+  setEditRecord: Dispatch<SetStateAction<string | null>>;
+  loading: boolean;
+  error:string|null;
 }
 
 interface RecordProviderProps {
@@ -27,16 +29,23 @@ const StudyRecordContext = createContext<StudyRecordContextType | undefined>(
 
 const RecordProvider = ({ children }: RecordProviderProps) => {
   const [studyRecords, setStudyRecords] = useState<StudyRecord[]>([]);
-  const [editRecord, setEditRecord] = useState<number | null>(null);
+  const [editRecord, setEditRecord] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error,setError]=useState<string|null>(null);
 
   useEffect(() => {
     const fetchStudyRecords = async () => {
+      setLoading(true);
+      setError(null);
       try {
-        const res=await getStudyRecords();
-        console.log(res)
-        setStudyRecords(res);
-      } catch(error) {
+        const res = await getStudyRecords();
+        const validatedData = getValidatedRecords(res);
+        setStudyRecords(validatedData);
+      } catch (error) {
         console.error(error);
+        setError("学習履歴の取得に失敗しました")
+      } finally {
+        setLoading(false);
       }
     };
     fetchStudyRecords();
@@ -44,7 +53,14 @@ const RecordProvider = ({ children }: RecordProviderProps) => {
 
   return (
     <StudyRecordContext.Provider
-      value={{ studyRecords, setStudyRecords, editRecord, setEditRecord }}
+      value={{
+        studyRecords,
+        setStudyRecords,
+        editRecord,
+        setEditRecord,
+        loading,
+        error
+      }}
     >
       {children}
     </StudyRecordContext.Provider>
@@ -60,3 +76,71 @@ const useRecord = () => {
 };
 
 export { RecordProvider, useRecord };
+
+
+
+
+
+const validateRecord = (item: unknown): item is StudyRecord => {
+  if (typeof item !== "object" || item === null) {
+    console.error("型が壊れています", item);
+    return false;
+  }
+
+  // 必須項目が存在するかどうか
+  if (!("id" in item) || item.id == null) {
+    console.error("idが保存されていません");
+    return false;
+  }
+  if (!("date" in item) || item.date == null) {
+    console.error("日付が保存されていません");
+    return false;
+  }
+  if (!("studyTime" in item) || item.studyTime == null) {
+    console.error("学習時間が保存されていません");
+    return false;
+  }
+  if (!("category" in item) || item.category == null) {
+    console.error("カテゴリが保存されていません");
+    return false;
+  }
+  if (!("memo" in item) || item.memo == null) {
+    console.error("メモが保存されていません");
+    return false;
+  }
+
+  // 型チェック
+  if (typeof item.id !== "string") {
+    console.error("idはstringである必要があります");
+    return false;
+  }
+  if (typeof item.date !== "string" || isNaN(new Date(item.date).getTime())) {
+    console.error("日付の型が不正です");
+    return false;
+  }
+  if (typeof item.studyTime !== "number") {
+    console.error("学習時間はnumberである必要があります");
+    return false;
+  }
+  if (
+    item.category !== "frontEnd" &&
+    item.category !== "backEnd" &&
+    item.category !== "infrastructure"
+  ) {
+    console.error("カテゴリの型が不正です");
+    return false;
+  }
+  if (typeof item.memo !== "string") {
+    console.error("メモはstringである必要があります");
+    return false;
+  }
+
+  // すべてのチェックを通過したら有効
+  return true;
+};
+
+const getValidatedRecords = (res: unknown) => {
+  if (!Array.isArray(res))
+    throw new Error("レスポンスは配列である必要があります");
+  return res.filter(validateRecord);
+};
