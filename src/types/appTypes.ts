@@ -1,3 +1,5 @@
+import type { CATEGORY_LIST } from "../constants/appConstants";
+
 export type StudyRecord={
     id:string;
     date:string;
@@ -13,7 +15,8 @@ export type StudyRecordRequest={
     memo:string;
 }
 
-export type CategoryRecord="frontEnd"|"backEnd"|"infrastructure";
+// export type CategoryRecord="frontEnd"|"backEnd"|"infrastructure";
+export type CategoryRecord=typeof CATEGORY_LIST[number];
 
 export interface RecordFormType{
     date:string;
