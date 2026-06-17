@@ -4,7 +4,7 @@ import { useRecordForm } from "../hooks/useRecordForm";
 
 export const LearningRecordForm = () => {
   const {
-    errors,
+    formErrors,
     learningRecord,
     setLearningRecordValue,
     saveLearningRecordValue,
@@ -25,8 +25,8 @@ export const LearningRecordForm = () => {
             setLearningRecordValue={setLearningRecordValue}
             saveLearningRecordValue={saveLearningRecordValue}
           />
-          {errors.length > 0 &&
-            errors.map((error) => {
+          {formErrors.length > 0 &&
+            formErrors.map((error) => {
               return (
                 <p
                   key={error}

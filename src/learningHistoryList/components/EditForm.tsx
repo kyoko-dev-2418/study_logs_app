@@ -10,7 +10,7 @@ interface editFormProps {
 
 export const EditForm = ({ handleCloseModal,editRecord }: editFormProps) => {
   const {
-    errors,
+    formErrors,
     learningRecord,
     setLearningRecordValue,
     saveLearningRecordValue,
@@ -34,8 +34,8 @@ export const EditForm = ({ handleCloseModal,editRecord }: editFormProps) => {
           editRecord={editRecord}
         />
         <div className="flex gap-1">
-        {errors.length > 0 &&
-          errors.map((error) => {
+        {formErrors.length > 0 &&
+          formErrors.map((error) => {
             return (
               <p key={error} className="text-[#F16365] font-bold text-xs ">
                 {error}

@@ -6,7 +6,7 @@ import { postStudyRecords, putStudyRecord } from "../../api/FetchApi";
 export const useRecordForm = () => {
   const { studyRecords, setStudyRecords, editRecord, setEditRecord } =
     useRecord();
-  const [errors, setErrors] = useState<string[]>([]);
+  const [formErrors, setFormErrors] = useState<string[]>([]);
 
   const getInitialFormData = () => {
     const defaultRecord = {
@@ -39,7 +39,7 @@ export const useRecordForm = () => {
     try {
       const validateRecord = validateLearningRecord(learningRecord);
       if (validateRecord.length > 0) {
-        setErrors([...validateRecord]);
+        setFormErrors([...validateRecord]);
         return;
       }
       const base = formatLearningRecordForSave(learningRecord);
@@ -59,7 +59,7 @@ export const useRecordForm = () => {
         prev.length === 0 ? [postResult] : [...prev, postResult],
       );
 
-      setErrors([]);
+      setFormErrors([]);
       setLearningRecord({
         date: "",
         studyTime: "",
@@ -69,7 +69,7 @@ export const useRecordForm = () => {
       setEditRecord(null);
     } catch (err: unknown) {
       const message = getErrorMessage(err);
-      setErrors([message]);
+      setFormErrors([message]);
     } finally {
       setFormLoading(false);
     }
@@ -77,7 +77,7 @@ export const useRecordForm = () => {
 
   return {
     learningRecord,
-    errors,
+    formErrors,
     setLearningRecordValue,
     saveLearningRecordValue,
     formLoading

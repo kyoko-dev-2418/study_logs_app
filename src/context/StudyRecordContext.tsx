@@ -16,6 +16,7 @@ interface StudyRecordContextType {
   editRecord: string | null;
   setEditRecord: Dispatch<SetStateAction<string | null>>;
   loading: boolean;
+  error:string|null;
 }
 
 interface RecordProviderProps {
@@ -30,6 +31,7 @@ const RecordProvider = ({ children }: RecordProviderProps) => {
   const [studyRecords, setStudyRecords] = useState<StudyRecord[]>([]);
   const [editRecord, setEditRecord] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [error,setError]=useState<string|null>(null);
 
   useEffect(() => {
     const fetchStudyRecords = async () => {
@@ -41,6 +43,7 @@ const RecordProvider = ({ children }: RecordProviderProps) => {
         setStudyRecords(validatedData);
       } catch (error) {
         console.error(error);
+        setError("学習履歴の取得に失敗しました")
       } finally {
         setLoading(false);
       }
@@ -56,6 +59,7 @@ const RecordProvider = ({ children }: RecordProviderProps) => {
         editRecord,
         setEditRecord,
         loading,
+        error
       }}
     >
       {children}
