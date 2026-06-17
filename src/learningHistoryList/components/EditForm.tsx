@@ -14,12 +14,19 @@ export const EditForm = ({ handleCloseModal,editRecord }: editFormProps) => {
     learningRecord,
     setLearningRecordValue,
     saveLearningRecordValue,
+    formLoading
   } = useRecordForm();
 
   return (
     <div className="fixed bg-black/80 inset-0">
       <div className="absolute bg-customLightGray p-5 h-[70%] w-[70%] inset-0 m-auto rounded-sm">
         <SectionTitle img={"/edit-b.png"} text={"編集"} />
+        {formLoading && (
+        <div className="section-loading-overlay">
+          <p className="text-center mb-2">更新中...</p>
+          <div className="spinner"></div>
+        </div>
+      )}
         <FormView
           learningRecord={learningRecord}
           setLearningRecordValue={setLearningRecordValue}
