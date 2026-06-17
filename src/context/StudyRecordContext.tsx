@@ -36,10 +36,10 @@ const RecordProvider = ({ children }: RecordProviderProps) => {
   useEffect(() => {
     const fetchStudyRecords = async () => {
       setLoading(true);
+      setError(null);
       try {
         const res = await getStudyRecords();
         const validatedData = getValidatedRecords(res);
-        console.log(validatedData);
         setStudyRecords(validatedData);
       } catch (error) {
         console.error(error);
@@ -76,6 +76,10 @@ const useRecord = () => {
 };
 
 export { RecordProvider, useRecord };
+
+
+
+
 
 const validateRecord = (item: unknown): item is StudyRecord => {
   if (typeof item !== "object" || item === null) {
