@@ -1,23 +1,25 @@
-export type StudyRecord={
-    id:string;
-    date:string;
-    studyTime:number;
-    category:CategoryRecord;
-    memo:string;
-}
+import type {  CategoryRecord } from "../constants/category";
 
-export type StudyRecordRequest={
-    date:string;
-    studyTime:number;
-    category:CategoryRecord;
-    memo:string;
-}
-
-export type CategoryRecord="frontEnd"|"backEnd"|"infrastructure";
-
-export interface RecordFormType{
-    date:string;
-    studyTime:string;
-    category:string;
-    memo:string;
+export type StudyRecord = {
+  id: string;
+  date: string;
+  studyTime: number;
+  category: CategoryRecord;
+  memo: string;
 };
+
+export type StudyRecordRequest = {
+  date: string;
+  studyTime: number;
+  category: CategoryRecord;
+  memo: string;
+};
+
+
+
+export interface RecordFormType {
+  date: string;
+  studyTime: string;
+  category: string;
+  memo: string;
+}

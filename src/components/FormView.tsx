@@ -1,3 +1,8 @@
+import {
+  CATEGORY_LIST,
+  CATEGORY_MAP,
+  type CategoryRecord,
+} from "../constants/category";
 import type { RecordFormType } from "../types/appTypes";
 
 interface FormViewProps {
@@ -7,25 +12,17 @@ interface FormViewProps {
   editRecord?: string | null;
 }
 type Radio = {
-  label: "フロントエンド" | "バックエンド" | "インフラ";
-  value: "frontEnd" | "backEnd" | "infrastructure";
+  label: string;
+  value: CategoryRecord;
 };
 
-const radioButtons: Radio[] = [
-  {
-    label: "フロントエンド",
-    value: "frontEnd",
-  },
+const radioButtons: Radio[] = CATEGORY_LIST.map((item) => {
+  return {
+    label: CATEGORY_MAP[item],
+    value: item,
+  };
+});
 
-  {
-    label: "インフラ",
-    value: "infrastructure",
-  },
-  {
-    label: "バックエンド",
-    value: "backEnd",
-  },
-];
 
 
 export const FormView = ({

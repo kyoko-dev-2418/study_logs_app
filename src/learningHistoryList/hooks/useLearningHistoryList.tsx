@@ -3,12 +3,8 @@ import { deleteStudyRecord } from "../../api/FetchApi";
 import { useRecord } from "../../context/StudyRecordContext";
 import type { StudyRecord } from "../../types/appTypes";
 import type { LearningHistoryDataType } from "../types/learningHistoryListType";
+import { CATEGORY_MAP } from "../../constants/category";
 
-const CATEGORY_MAP = {
-  frontEnd: "フロントエンド",
-  backEnd: "バックエンド",
-  infrastructure: "インフラ",
-} as const;
 
 export const useLearningHistoryList = () => {
   const { studyRecords,setStudyRecords } = useRecord();
