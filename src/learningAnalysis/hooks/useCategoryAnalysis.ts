@@ -1,12 +1,7 @@
-import { CATEGORY_LIST } from "../../constants/category";
+import { CATEGORY_LIST, CATEGORY_MAP } from "../../constants/category";
 import { useRecord } from "../../context/StudyRecordContext";
 import type { CategoryDataType } from "../types/LearningAnalysisType";
 
-const CATEGORY_MAP = {
-  frontEnd: "フロントエンド",
-  infrastructure: "インフラ",
-  backEnd: "バックエンド",
-};
 
 export const useCategoryAnalysis = () => {
   const { studyRecords } = useRecord();
