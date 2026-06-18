@@ -4,9 +4,11 @@ import { EditForm } from "./EditForm";
 import type { LearningHistoryTabType } from "../types/learningHistoryListType";
 import { useLearningHistoryList } from "../hooks/useLearningHistoryList";
 import { useRecord } from "../../context/StudyRecordContext";
+import { CATEGORY_MAP } from "../../constants/category";
 
 export const LearningHistoryList = () => {
-  const { studyRecordsList, deleteRecordList,listLoading } = useLearningHistoryList();
+  const { studyRecordsList, deleteRecordList, listLoading } =
+    useLearningHistoryList();
   const [activeTab, setActiveTab] = useState<LearningHistoryTabType>("all");
   const { editRecord, setEditRecord } = useRecord();
   const tabClass = "p-2 border-[2px] border-solid shadow-md rounded-md w-[25%]";
@@ -20,19 +22,19 @@ export const LearningHistoryList = () => {
       color: "bg-customBlue",
     },
     {
-      title: "フロントエンド",
+      title: CATEGORY_MAP["frontEnd"],
       type: "frontEnd",
       border: "border-customLightBlue",
       color: "bg-customLightBlue",
     },
     {
-      title: "インフラ",
+      title: CATEGORY_MAP["infrastructure"],
       type: "infrastructure",
       border: "border-customOrange",
       color: "bg-customOrange",
     },
     {
-      title: "バックエンド",
+      title: CATEGORY_MAP["backEnd"],
       type: "backEnd",
       border: "border-customDarkBlue",
       color: "bg-customDarkBlue",
@@ -57,7 +59,7 @@ export const LearningHistoryList = () => {
   return (
     <div className="mt-8">
       <SectionTitle img={"/learning_history.png"} text={"学習履歴"} />
-{listLoading && (
+      {listLoading && (
         <div className="section-loading-overlay">
           <p className="text-center mb-2">削除中...</p>
           <div className="spinner"></div>
@@ -118,7 +120,6 @@ export const LearningHistoryList = () => {
                             e.preventDefault();
                             deleteRecordList(item.id);
                           }}
-              
                           className={`${buttonClass} bg-customWhite`}
                         >
                           <img
