@@ -1,7 +1,6 @@
-import type { CATEGORY_LIST, CategoryRecord } from "../../constants/category";
+import type { CategoryRecord } from "../../constants/category";
 
-
-export type LearningHistoryTabType = (typeof CATEGORY_LIST)[number] | "all";
+export type LearningHistoryTabType = CategoryRecord | "all";
 
 export type LearningHistoryDataType = {
   id: string;
