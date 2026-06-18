@@ -12,7 +12,6 @@ interface FormViewProps {
   editRecord?: string | null;
 }
 type Radio = {
-  // label: "フロントエンド" | "バックエンド" | "インフラ";
   label: string;
   value: CategoryRecord;
 };

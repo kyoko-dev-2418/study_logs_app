@@ -9,6 +9,7 @@ import {
 } from "react";
 import type { StudyRecord } from "../types/appTypes";
 import { getStudyRecords } from "../api/FetchApi";
+import { CATEGORY_LIST, type CategoryRecord } from "../constants/category";
 
 interface StudyRecordContextType {
   studyRecords: StudyRecord[];
@@ -122,10 +123,9 @@ const validateRecord = (item: unknown): item is StudyRecord => {
     console.error("学習時間はnumberである必要があります");
     return false;
   }
+  
   if (
-    item.category !== "frontEnd" &&
-    item.category !== "backEnd" &&
-    item.category !== "infrastructure"
+    !CATEGORY_LIST.includes(item.category as CategoryRecord)
   ) {
     console.error("カテゴリの型が不正です");
     return false;

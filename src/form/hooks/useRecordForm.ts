@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useRecord } from "../../context/StudyRecordContext";
 import type { RecordFormType, StudyRecord } from "../../types/appTypes";
 import { postStudyRecords, putStudyRecord } from "../../api/FetchApi";
+import { CATEGORY_LIST, type CategoryRecord } from "../../constants/category";
 
 export const useRecordForm = () => {
   const { studyRecords, setStudyRecords, editRecord, setEditRecord } =
@@ -99,13 +100,13 @@ const formatLearningRecordForSave = (record: RecordFormType) => {
   if (isNaN(num))
     throw new Error("時間：無効な数値です。入力し直してください。");
 
-  if (
-    record.category !== "frontEnd" &&
-    record.category !== "backEnd" &&
-    record.category !== "infrastructure"
-  )
+  function assertCategory(category:string):asserts category is CategoryRecord{
+    if (
+      !CATEGORY_LIST.includes(category as CategoryRecord)
+    ) 
     throw new Error("カテゴリ：無効な値です。入力し直してください。");
-
+  }
+  assertCategory(record.category);
   return {
     ...record,
     category: record.category,
