@@ -1,4 +1,4 @@
-import type { CategoryRecord } from "../../constants/category";
+import type { CategoryLabel, CategoryRecord } from "../../constants/category";
 
 export type LearningHistoryTabType = CategoryRecord | "all";
 
@@ -7,6 +7,6 @@ export type LearningHistoryDataType = {
   date: string;
   studyTime: string;
   category: CategoryRecord;
-  type: "フロントエンド" | "インフラ" | "バックエンド";
+  type: CategoryLabel;
   memo: string;
 };

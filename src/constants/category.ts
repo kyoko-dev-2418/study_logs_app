@@ -7,3 +7,5 @@ export const CATEGORY_MAP= {
   backEnd: "バックエンド",
   infrastructure: "インフラ",
 } as const;
+
+export type CategoryLabel=(typeof CATEGORY_MAP)[CategoryRecord]
