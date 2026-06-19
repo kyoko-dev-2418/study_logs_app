@@ -9,9 +9,7 @@ export const useLearningHistoryList = () => {
   const { studyRecords, setStudyRecords } = useRecord();
   const [listLoading, setListLoading] = useState(false);
   const studyRecordsList: LearningHistoryDataType[] =
-    studyRecords.length === 0
-      ? []
-      : studyRecords.map((record) => {
+    studyRecords.map((record) => {
           const time = String(record.studyTime);
           const date = dateFormat(record.date);
           const categoryType = CATEGORY_MAP[record.category];

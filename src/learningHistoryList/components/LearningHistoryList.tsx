@@ -72,7 +72,7 @@ export const LearningHistoryList = () => {
           return (
             <button
               key={item.type}
-              onClick={() => handleTabClick(`${item.type}`)}
+              onClick={() => handleTabClick(item.type)}
               className={`${tabClass}  ${item.border}  ${activeTab === `${item.type}` ? "bg-customWhite text-textBlack" : `${item.color} text-customWhite`} `}
             >
               {item.title}
