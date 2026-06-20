@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { deleteStudyRecord } from "../../api/FetchApi";
 import { useRecord } from "../../context/StudyRecordContext";
 import type { StudyRecord } from "../../types/appTypes";
@@ -8,8 +8,9 @@ import { CATEGORY_MAP } from "../../constants/category";
 export const useLearningHistoryList = () => {
   const { studyRecords, setStudyRecords } = useRecord();
   const [listLoading, setListLoading] = useState(false);
-  const studyRecordsList: LearningHistoryDataType[] =
-    studyRecords.map((record) => {
+ 
+  const studyRecordsList:LearningHistoryDataType[] =useMemo(()=>{
+    return studyRecords.map((record) => {
           const time = String(record.studyTime);
           const date = dateFormat(record.date);
           const categoryType = CATEGORY_MAP[record.category];
@@ -20,6 +21,8 @@ export const useLearningHistoryList = () => {
             type: categoryType,
           };
         });
+  },[studyRecords])
+    
 
   const deleteRecordList = async (id: string) => {
     setListLoading(true);

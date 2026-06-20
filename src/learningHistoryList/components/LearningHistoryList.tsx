@@ -99,7 +99,7 @@ export const LearningHistoryList = () => {
               return (
                 <tr key={item.id}>
                   <td>{item.date}</td>
-                  <td>{item.category}</td>
+                  <td>{item.type}</td>
                   <td className="text-right ">{item.studyTime}</td>
                   <td>
                     <div className="h-full flex gap-1 justify-between">
