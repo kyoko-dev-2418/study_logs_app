@@ -6,15 +6,7 @@ import { useLearningHistoryList } from "../hooks/useLearningHistoryList";
 import { useRecord } from "../../context/StudyRecordContext";
 import { CATEGORY_MAP } from "../../constants/category";
 
-export const LearningHistoryList = () => {
-  const { studyRecordsList, deleteRecordList, listLoading } =
-    useLearningHistoryList();
-  const [activeTab, setActiveTab] = useState<LearningHistoryTabType>("all");
-  const { editRecord, setEditRecord } = useRecord();
-  const tabClass = "p-2 border-[2px] border-solid shadow-md rounded-md w-[25%]";
-  const buttonClass =
-    "p-[6px] border-solid border-[1px] border-customBlue rounded-md duration-300  hover:bg-[#D0D1FE]";
-  const learningHistoryTabList = [
+const learningHistoryTabList = [
     {
       title: "全て",
       type: "all",
@@ -41,6 +33,16 @@ export const LearningHistoryList = () => {
     },
   ] as const;
 
+
+export const LearningHistoryList = () => {
+  const { studyRecordsList, deleteRecordList, listLoading } =
+    useLearningHistoryList();
+  const [activeTab, setActiveTab] = useState<LearningHistoryTabType>("all");
+  const { editRecord, setEditRecord } = useRecord();
+  const tabClass = "p-2 border-[2px] border-solid shadow-md rounded-md w-[25%]";
+  const buttonClass =
+    "p-[6px] border-solid border-[1px] border-customBlue rounded-md duration-300  hover:bg-[#D0D1FE]";
+  
   const handleTabClick = (tab: LearningHistoryTabType) => {
     setActiveTab(tab);
   };
@@ -70,7 +72,7 @@ export const LearningHistoryList = () => {
           return (
             <button
               key={item.type}
-              onClick={() => handleTabClick(`${item.type}`)}
+              onClick={() => handleTabClick(item.type)}
               className={`${tabClass}  ${item.border}  ${activeTab === `${item.type}` ? "bg-customWhite text-textBlack" : `${item.color} text-customWhite`} `}
             >
               {item.title}
@@ -97,7 +99,7 @@ export const LearningHistoryList = () => {
               return (
                 <tr key={item.id}>
                   <td>{item.date}</td>
-                  <td>{item.category}</td>
+                  <td>{item.type}</td>
                   <td className="text-right ">{item.studyTime}</td>
                   <td>
                     <div className="h-full flex gap-1 justify-between">
