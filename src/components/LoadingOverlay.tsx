@@ -1,7 +1,7 @@
-import { useRecord } from "../context/StudyRecordContext";
+import { useRecordsUiState } from "../context/useRecords";
 
 export const LoadingOverlay = () => {
-  const { loading } = useRecord();
+  const { loading } = useRecordsUiState();
 
   if (loading) {
     return (
