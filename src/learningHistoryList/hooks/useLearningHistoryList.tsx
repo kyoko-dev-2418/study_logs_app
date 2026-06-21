@@ -1,12 +1,12 @@
 import { useMemo, useState } from "react";
 import { deleteStudyRecord } from "../../api/FetchApi";
-import { useRecord } from "../../context/StudyRecordContext";
 import type { StudyRecord } from "../../types/appTypes";
 import type { LearningHistoryDataType } from "../types/learningHistoryListType";
 import { CATEGORY_MAP } from "../../constants/category";
+import { useStudyRecords } from "../../context/useRecords";
 
 export const useLearningHistoryList = () => {
-  const { studyRecords, setStudyRecords } = useRecord();
+  const { studyRecords, setStudyRecords } = useStudyRecords();
   const [listLoading, setListLoading] = useState(false);
  
   const studyRecordsList:LearningHistoryDataType[] =useMemo(()=>{
