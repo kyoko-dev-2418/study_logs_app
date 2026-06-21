@@ -1,4 +1,4 @@
-import { useRecord } from "../../context/StudyRecordContext";
+import { useStudyRecords } from "../../context/useRecords";
 import type { StudyRecord } from "../../types/appTypes";
 import type {
   MonthlyDataType,
@@ -6,7 +6,7 @@ import type {
 } from "../types/LearningAnalysisType";
 
 export const useMonthAnalysis = () => {
-  const { studyRecords } = useRecord();
+  const { studyRecords } = useStudyRecords();
   if (studyRecords.length === 0) {
     return null;
   }
