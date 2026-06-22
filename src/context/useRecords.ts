@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import{StudyRecordContext,StudyUiStateContext}from "./StudyRecordContext";
+import{StudyRecordContext,StudyStateContext}from "./StudyRecordContext";
 
 export const useStudyRecords = () => {
   const context = useContext(StudyRecordContext);
@@ -9,8 +9,8 @@ export const useStudyRecords = () => {
   return context;
 };
 
-export const useRecordsUiState = () => {
-  const context = useContext(StudyUiStateContext);
+export const useRecordsState = () => {
+  const context = useContext(StudyStateContext);
   if (context === undefined) {
     throw new Error("useRecordsUiState must be used within a StudyUiStateProvider");
   }

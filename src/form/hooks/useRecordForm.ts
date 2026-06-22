@@ -2,11 +2,11 @@ import { useState } from "react";
 import type { RecordFormType, StudyRecord } from "../../types/appTypes";
 import { postStudyRecords, putStudyRecord } from "../../api/FetchApi";
 import { CATEGORY_LIST, type CategoryRecord } from "../../constants/category";
-import { useRecordsUiState, useStudyRecords } from "../../context/useRecords";
+import { useRecordsState, useStudyRecords } from "../../context/useRecords";
 
 export const useRecordForm = () => {
   const { studyRecords, setStudyRecords,} =useStudyRecords();
-  const { editRecord, setEditRecord } =useRecordsUiState();
+  const { editRecord, setEditRecord } =useRecordsState();
   const [formErrors, setFormErrors] = useState<string[]>([]);
 
   const getInitialFormData = () => {

@@ -6,7 +6,7 @@ import {
   type ReactNode,
 } from "react";
 import type { StudyRecord } from "../types/appTypes";
-import{StudyRecordContext,StudyUiStateContext}from "./StudyRecordContext";
+import{StudyRecordContext,StudyStateContext}from "./StudyRecordContext";
 
 interface RecordProviderProps {
   children: ReactNode;
@@ -43,7 +43,7 @@ export const RecordProvider = ({ children }: RecordProviderProps) => {
         setStudyRecords,
       }}
     >
-      <StudyUiStateContext.Provider
+      <StudyStateContext.Provider
         value={{
           editRecord,
           setEditRecord,
@@ -52,7 +52,7 @@ export const RecordProvider = ({ children }: RecordProviderProps) => {
         }}
       >
         {children}
-      </StudyUiStateContext.Provider>
+      </StudyStateContext.Provider>
     </StudyRecordContext.Provider>
   );
 };

@@ -9,7 +9,7 @@ interface StudyRecordContextType {
   studyRecords: StudyRecord[];
   setStudyRecords: Dispatch<SetStateAction<StudyRecord[]>>;
 }
-type StudyUiStateContextType = {
+type StudyStateContextType = {
   editRecord: string | null;
   setEditRecord: Dispatch<SetStateAction<string | null>>;
   loading: boolean;
@@ -19,7 +19,7 @@ type StudyUiStateContextType = {
 export const StudyRecordContext = createContext<StudyRecordContextType | undefined>(
   undefined,
 );
-export const StudyUiStateContext = createContext<StudyUiStateContextType | undefined>(
+export const StudyStateContext = createContext<StudyStateContextType | undefined>(
   undefined,
 );
 
