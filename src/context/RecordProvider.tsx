@@ -1,38 +1,22 @@
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useState,
-  type Dispatch,
-  type ReactNode,
-  type SetStateAction,
-} from "react";
-import type { StudyRecord } from "../types/appTypes";
 import { getStudyRecords } from "../api/FetchApi";
 import { CATEGORY_LIST, type CategoryRecord } from "../constants/category";
-
-interface StudyRecordContextType {
-  studyRecords: StudyRecord[];
-  setStudyRecords: Dispatch<SetStateAction<StudyRecord[]>>;
-  editRecord: string | null;
-  setEditRecord: Dispatch<SetStateAction<string | null>>;
-  loading: boolean;
-  error:string|null;
-}
+import {
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
+import type { StudyRecord } from "../types/appTypes";
+import{StudyRecordContext,StudyStateContext}from "./StudyRecordContext";
 
 interface RecordProviderProps {
   children: ReactNode;
 }
 
-const StudyRecordContext = createContext<StudyRecordContextType | undefined>(
-  undefined,
-);
-
-const RecordProvider = ({ children }: RecordProviderProps) => {
+export const RecordProvider = ({ children }: RecordProviderProps) => {
   const [studyRecords, setStudyRecords] = useState<StudyRecord[]>([]);
   const [editRecord, setEditRecord] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const [error,setError]=useState<string|null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchStudyRecords = async () => {
@@ -44,7 +28,7 @@ const RecordProvider = ({ children }: RecordProviderProps) => {
         setStudyRecords(validatedData);
       } catch (error) {
         console.error(error);
-        setError("学習履歴の取得に失敗しました")
+        setError("学習履歴の取得に失敗しました");
       } finally {
         setLoading(false);
       }
@@ -57,27 +41,21 @@ const RecordProvider = ({ children }: RecordProviderProps) => {
       value={{
         studyRecords,
         setStudyRecords,
-        editRecord,
-        setEditRecord,
-        loading,
-        error
       }}
     >
-      {children}
+      <StudyStateContext.Provider
+        value={{
+          editRecord,
+          setEditRecord,
+          loading,
+          error,
+        }}
+      >
+        {children}
+      </StudyStateContext.Provider>
     </StudyRecordContext.Provider>
   );
 };
-
-const useRecord = () => {
-  const context = useContext(StudyRecordContext);
-  if (context === undefined) {
-    throw new Error("useRecord must be used within a RecordProvider");
-  }
-  return context;
-};
-
-export { RecordProvider, useRecord };
-
 
 
 
@@ -123,10 +101,8 @@ const validateRecord = (item: unknown): item is StudyRecord => {
     console.error("学習時間はnumberである必要があります");
     return false;
   }
-  
-  if (
-    !CATEGORY_LIST.includes(item.category as CategoryRecord)
-  ) {
+
+  if (!CATEGORY_LIST.includes(item.category as CategoryRecord)) {
     console.error("カテゴリの型が不正です");
     return false;
   }

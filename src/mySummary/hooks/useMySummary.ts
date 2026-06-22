@@ -1,4 +1,4 @@
-import { useRecord } from "../../context/StudyRecordContext";
+import { useStudyRecords } from "../../context/useRecords";
 import type { StudyRecord } from "../../types/appTypes";
 
 
@@ -8,7 +8,7 @@ interface MySummaryType {
 }
 
 export const useMySummary = (): MySummaryType[] | null => {
-  const { studyRecords } = useRecord();
+  const { studyRecords } = useStudyRecords();
 
   if (studyRecords.length === 0) {
     return null;

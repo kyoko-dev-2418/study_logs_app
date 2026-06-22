@@ -1,11 +1,11 @@
-import { useRecord } from "../../context/StudyRecordContext";
+import { useStudyRecords } from "../../context/useRecords";
 import type {
   DailyDataType,
   NewDailyDataType,
 } from "../types/LearningAnalysisType";
 
 export const useDailyAnalysis = () => {
-  const { studyRecords } = useRecord();
+  const { studyRecords } = useStudyRecords();
 
   if (studyRecords.length === 0) {
     return null;

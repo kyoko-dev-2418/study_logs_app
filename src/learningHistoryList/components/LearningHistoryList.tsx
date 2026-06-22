@@ -3,8 +3,8 @@ import { SectionTitle } from "../../components/SectionTitle";
 import { EditForm } from "./EditForm";
 import type { LearningHistoryTabType } from "../types/learningHistoryListType";
 import { useLearningHistoryList } from "../hooks/useLearningHistoryList";
-import { useRecord } from "../../context/StudyRecordContext";
 import { CATEGORY_MAP } from "../../constants/category";
+import { useRecordsState } from "../../context/useRecords";
 
 const learningHistoryTabList = [
     {
@@ -38,7 +38,7 @@ export const LearningHistoryList = () => {
   const { studyRecordsList, deleteRecordList, listLoading } =
     useLearningHistoryList();
   const [activeTab, setActiveTab] = useState<LearningHistoryTabType>("all");
-  const { editRecord, setEditRecord } = useRecord();
+  const { editRecord, setEditRecord } = useRecordsState();
   const tabClass = "p-2 border-[2px] border-solid shadow-md rounded-md w-[25%]";
   const buttonClass =
     "p-[6px] border-solid border-[1px] border-customBlue rounded-md duration-300  hover:bg-[#D0D1FE]";

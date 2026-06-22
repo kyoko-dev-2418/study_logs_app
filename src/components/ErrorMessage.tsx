@@ -1,7 +1,7 @@
-import { useRecord } from "../context/StudyRecordContext";
+import { useRecordsState } from "../context/useRecords";
 
 export const ErrorMessage = () => {
-  const { error } = useRecord();
+  const { error } = useRecordsState();
   console.log(error);
   return (
     <div className="p-4 bg-customWhite mb-2">

@@ -1,10 +1,10 @@
 import { CATEGORY_LIST, CATEGORY_MAP } from "../../constants/category";
-import { useRecord } from "../../context/StudyRecordContext";
+import { useStudyRecords } from "../../context/useRecords";
 import type { CategoryDataType } from "../types/LearningAnalysisType";
 
 
 export const useCategoryAnalysis = () => {
-  const { studyRecords } = useRecord();
+  const { studyRecords } = useStudyRecords();
   if (studyRecords.length === 0) {
     return null;
   }
