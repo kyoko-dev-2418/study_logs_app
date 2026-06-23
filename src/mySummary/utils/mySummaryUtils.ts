@@ -4,3 +4,10 @@ export const getTotalStudyTime=(records: StudyRecord[])=>{
 const total=records.reduce((sum, record) => sum + record.studyTime, 0);
 return total;
 }
+
+export const getStudyDaysCount=(records:StudyRecord[])=>{
+const uniqueMap = new Map(
+    records.map((record) => [record.date, record]),
+  );
+  return uniqueMap.size;
+}
