@@ -1,6 +1,6 @@
 import { useStudyRecords } from "../../context/useRecords";
 import type { StudyRecord } from "../../types/appTypes";
-import { getStudyDaysCount, getTotalStudyTime } from "../utils/mySummaryUtils";
+import { getStudyDaysCount, getTotalStudyTime, groupRecordsByMonth } from "../utils/mySummaryUtils";
 
 
 interface MySummaryType {
@@ -26,9 +26,7 @@ export const useMySummary = (): MySummaryType[] | null => {
   const averageFormat = average.toFixed(1); ;
 
   // 月ごとにまとめる
-  const groupedByMonth = Object.groupBy(studyRecords, (record: StudyRecord) => {
-    return record.date.slice(0, 7);
-  });
+  const groupedByMonth = groupRecordsByMonth(studyRecords);
 
   // 月の計算
   const nowDate = new Date();

@@ -11,3 +11,9 @@ const uniqueMap = new Map(
   );
   return uniqueMap.size;
 }
+
+export const groupRecordsByMonth=(records:StudyRecord[])=>{
+  return Object.groupBy(records, (record: StudyRecord) => {
+    return record.date.slice(0, 7);
+  });
+}
