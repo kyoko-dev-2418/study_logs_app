@@ -1,5 +1,6 @@
 import { useStudyRecords } from "../../context/useRecords";
 import type { StudyRecord } from "../../types/appTypes";
+import { getTotalStudyTime } from "../utils/mySummaryUtils";
 
 
 interface MySummaryType {
@@ -15,7 +16,7 @@ export const useMySummary = (): MySummaryType[] | null => {
   }
 
   // 総学習時間計算式
-  const total = studyRecords.reduce((sum, record) => sum + record.studyTime, 0);
+  const total = getTotalStudyTime(studyRecords);
 
   // 同じ日をまとめる
   const uniqueMap = new Map(
