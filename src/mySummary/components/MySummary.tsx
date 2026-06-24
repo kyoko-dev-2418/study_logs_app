@@ -13,11 +13,11 @@ export const MySummary = () => {
         <p>保存されたレコードが存在しません。早速学習を始めよう!</p>
       )}
       {mySummaryData !== null && (
-        <ul className="flex gap-2 flex-wrap">
+        <ul className="grid gap-2 grid-cols-2">
           {mySummaryData.map((item) => {
             return (
               <li
-                className="py-3 px-5 border-[1px] border-solid border-lineGray shadow-md rounded-xs w-[200px] text-center"
+                className="py-3 px-5 border-[1px] border-solid border-lineGray shadow-md rounded-xs text-center"
                 key={item.type}
               >
                 <p>{item.type}</p>
