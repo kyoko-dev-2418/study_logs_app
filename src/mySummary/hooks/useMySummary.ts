@@ -1,5 +1,5 @@
 import { useStudyRecords } from "../../context/useRecords";
-import { getCurrentMonthKey, getPreviousYearMonth } from "../../utils/date";
+import { getCurrentMonthKey, getPreviousMonth } from "../../utils/date";
 import {
   getMonthlyStudyTime,
   getStudyDaysCount,
@@ -36,11 +36,9 @@ export const useMySummary = (): MySummaryType[] | null => {
   const thisMonthRecords = groupedByMonth[getCurrentMonthKey()];
   const thisMonthTotal = getMonthlyStudyTime(thisMonthRecords);
 
-
   // 先月の合計
-  const lastMonthRecords = groupedByMonth[getPreviousYearMonth()];
-  const lastMonthTotal = getMonthlyStudyTime(lastMonthRecords)
-
+  const lastMonthRecords = groupedByMonth[getPreviousMonth()];
+  const lastMonthTotal = getMonthlyStudyTime(lastMonthRecords);
 
   // 前月比
   const prevMonthDiff = thisMonthTotal - lastMonthTotal;

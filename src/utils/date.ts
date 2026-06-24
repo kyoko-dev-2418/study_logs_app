@@ -10,7 +10,7 @@ export const getCurrentMonthKey = () => {
 };
 
 // 先月
-export const getPreviousYearMonth = () => {
+export const getPreviousMonth = () => {
   const nowDate = getNowDate();
   const lastMonthDate = new Date(
     nowDate.getFullYear(),
