@@ -2,7 +2,7 @@
   "studyRecords": [
     {
       "date": "2026-06-01",
-      "studyTime": 2,
+      "studyTime": 2.5,
       "category": "frontEnd",
       "memo": "progete",
       "id": "H7SXg7wN_Yg"
@@ -76,6 +76,13 @@
       "category": "frontEnd",
       "memo": "1",
       "id": "MY348fiseWg"
+    },
+    {
+      "date": "2026-06-04",
+      "studyTime": 11,
+      "category": "frontEnd",
+      "memo": "aaa",
+      "id": "ZmSwPEE6JPg"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -5,18 +5,17 @@ import { CATEGORY_LIST, type CategoryRecord } from "../../constants/category";
 import { useRecordsState, useStudyRecords } from "../../context/useRecords";
 
 export const useRecordForm = () => {
-  const { studyRecords, setStudyRecords,} =useStudyRecords();
-  const { editRecord, setEditRecord } =useRecordsState();
+  const { studyRecords, setStudyRecords } = useStudyRecords();
+  const { editRecord, setEditRecord } = useRecordsState();
   const [formErrors, setFormErrors] = useState<string[]>([]);
-
+  const defaultRecord = {
+    date: "",
+    studyTime: "",
+    category: "frontEnd",
+    memo: "",
+  };
   const getInitialFormData = () => {
-    const defaultRecord = {
-      date: "",
-      studyTime: "",
-      category: "frontEnd",
-      memo: "",
-    };
-    if (editRecord === null) return defaultRecord;
+        if (editRecord === null) return defaultRecord;
 
     const targetRecord = studyRecords.find(
       (record) => record.id === editRecord,
@@ -54,19 +53,14 @@ export const useRecordForm = () => {
         return;
       }
 
-      const postReq = { ...base};
+      const postReq = { ...base };
       const postResult = await postStudyRecords(postReq);
       setStudyRecords((prev) =>
         prev.length === 0 ? [postResult] : [...prev, postResult],
       );
 
       setFormErrors([]);
-      setLearningRecord({
-        date: "",
-        studyTime: "",
-        category: "frontEnd",
-        memo: "",
-      });
+      setLearningRecord(defaultRecord);
       setEditRecord(null);
     } catch (err: unknown) {
       const message = getErrorMessage(err);
@@ -81,7 +75,7 @@ export const useRecordForm = () => {
     formErrors,
     setLearningRecordValue,
     saveLearningRecordValue,
-    formLoading
+    formLoading,
   };
 };
 
@@ -100,11 +94,11 @@ const formatLearningRecordForSave = (record: RecordFormType) => {
   if (isNaN(num))
     throw new Error("時間：無効な数値です。入力し直してください。");
 
-  function assertCategory(category:string):asserts category is CategoryRecord{
-    if (
-      !CATEGORY_LIST.includes(category as CategoryRecord)
-    ) 
-    throw new Error("カテゴリ：無効な値です。入力し直してください。");
+  function assertCategory(
+    category: string,
+  ): asserts category is CategoryRecord {
+    if (!CATEGORY_LIST.includes(category as CategoryRecord))
+      throw new Error("カテゴリ：無効な値です。入力し直してください。");
   }
   assertCategory(record.category);
   return {
