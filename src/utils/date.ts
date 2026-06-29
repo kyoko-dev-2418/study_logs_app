@@ -23,7 +23,7 @@ export const getPreviousMonth = () => {
   return `${lastYear}-${lastMonth}`;
 };
 
-export const dateEditFormat = (date: string) => {
+export const dateFormatForEdit = (date: string) => {
   const newDate = new Date(date);
   if (isNaN(newDate.getTime()))
     throw new Error("日付が不正な値です。入力し直してください。");

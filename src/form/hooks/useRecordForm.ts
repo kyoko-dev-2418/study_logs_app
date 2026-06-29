@@ -3,7 +3,7 @@ import type { RecordFormType, StudyRecord } from "../../types/appTypes";
 import { postStudyRecords, putStudyRecord } from "../../api/FetchApi";
 import { CATEGORY_LIST, type CategoryRecord } from "../../constants/category";
 import { useRecordsState, useStudyRecords } from "../../context/useRecords";
-import { dateEditFormat } from "../../utils/date";
+import { dateFormatFroEdit } from "../../utils/date";
 
 export const useRecordForm = () => {
   const { studyRecords, setStudyRecords } = useStudyRecords();
@@ -116,7 +116,7 @@ const getErrorMessage = (error: unknown) => {
 
 const createInitialFormData = (targetRecord: StudyRecord) => {
   try {
-    const date = dateEditFormat(targetRecord.date);
+    const date = dateFormatFroEdit(targetRecord.date);
     return {
       date: date,
       studyTime: String(targetRecord.studyTime),
