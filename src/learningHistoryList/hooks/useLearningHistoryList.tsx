@@ -4,6 +4,7 @@ import type { StudyRecord } from "../../types/appTypes";
 import type { LearningHistoryDataType } from "../types/learningHistoryListType";
 import { CATEGORY_MAP } from "../../constants/category";
 import { useStudyRecords } from "../../context/useRecords";
+import { dateFormat } from "../../utils/date";
 
 export const useLearningHistoryList = () => {
   const { studyRecords, setStudyRecords } = useStudyRecords();
@@ -42,10 +43,3 @@ export const useLearningHistoryList = () => {
   return { studyRecordsList, deleteRecordList, listLoading };
 };
 
-const dateFormat = (date: string) => {
-  const newDate = new Date(date);
-  const year = newDate.getFullYear();
-  const month = String(newDate.getMonth() + 1).padStart(2, "0");
-  const day = String(newDate.getDate()).padStart(2, "0");
-  return `${year}/${month}/${day}`;
-};
