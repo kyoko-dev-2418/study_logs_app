@@ -1,4 +1,5 @@
 import { useStudyRecords } from "../../context/useRecords";
+import { dateFormatForDay } from "../../utils/date";
 import type {
   DailyDataType,
   NewDailyDataType,
@@ -22,15 +23,9 @@ export const useDailyAnalysis = () => {
   });
 
   const newDailyData: NewDailyDataType[] = resultArray.map((data) => {
-    return { ...data, label: dateFormat(data.date) };
+    return { ...data, label: dateFormatForDay(data.date) };
   });
 
   return newDailyData;
 };
 
-const dateFormat = (date: string) => {
-  const parts = date.split("-");
-  const month = Number(parts[1]);
-  const day = Number(parts[2]);
-  return `${month}/${day}`;
-};

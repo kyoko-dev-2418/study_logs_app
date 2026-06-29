@@ -3,20 +3,20 @@ import type { RecordFormType, StudyRecord } from "../../types/appTypes";
 import { postStudyRecords, putStudyRecord } from "../../api/FetchApi";
 import { CATEGORY_LIST, type CategoryRecord } from "../../constants/category";
 import { useRecordsState, useStudyRecords } from "../../context/useRecords";
+import { dateFormatFroEdit } from "../../utils/date";
 
 export const useRecordForm = () => {
-  const { studyRecords, setStudyRecords,} =useStudyRecords();
-  const { editRecord, setEditRecord } =useRecordsState();
+  const { studyRecords, setStudyRecords } = useStudyRecords();
+  const { editRecord, setEditRecord } = useRecordsState();
   const [formErrors, setFormErrors] = useState<string[]>([]);
-
+  const defaultRecord = {
+    date: "",
+    studyTime: "",
+    category: "frontEnd",
+    memo: "",
+  };
   const getInitialFormData = () => {
-    const defaultRecord = {
-      date: "",
-      studyTime: "",
-      category: "frontEnd",
-      memo: "",
-    };
-    if (editRecord === null) return defaultRecord;
+        if (editRecord === null) return defaultRecord;
 
     const targetRecord = studyRecords.find(
       (record) => record.id === editRecord,
@@ -54,19 +54,14 @@ export const useRecordForm = () => {
         return;
       }
 
-      const postReq = { ...base};
+      const postReq = { ...base };
       const postResult = await postStudyRecords(postReq);
       setStudyRecords((prev) =>
         prev.length === 0 ? [postResult] : [...prev, postResult],
       );
 
       setFormErrors([]);
-      setLearningRecord({
-        date: "",
-        studyTime: "",
-        category: "frontEnd",
-        memo: "",
-      });
+      setLearningRecord(defaultRecord);
       setEditRecord(null);
     } catch (err: unknown) {
       const message = getErrorMessage(err);
@@ -81,7 +76,7 @@ export const useRecordForm = () => {
     formErrors,
     setLearningRecordValue,
     saveLearningRecordValue,
-    formLoading
+    formLoading,
   };
 };
 
@@ -100,11 +95,11 @@ const formatLearningRecordForSave = (record: RecordFormType) => {
   if (isNaN(num))
     throw new Error("時間：無効な数値です。入力し直してください。");
 
-  function assertCategory(category:string):asserts category is CategoryRecord{
-    if (
-      !CATEGORY_LIST.includes(category as CategoryRecord)
-    ) 
-    throw new Error("カテゴリ：無効な値です。入力し直してください。");
+  function assertCategory(
+    category: string,
+  ): asserts category is CategoryRecord {
+    if (!CATEGORY_LIST.includes(category as CategoryRecord))
+      throw new Error("カテゴリ：無効な値です。入力し直してください。");
   }
   assertCategory(record.category);
   return {
@@ -119,19 +114,9 @@ const getErrorMessage = (error: unknown) => {
   return String(error);
 };
 
-const dateEditFormat = (date: string) => {
-  const newDate = new Date(date);
-  if (isNaN(newDate.getTime()))
-    throw new Error("日付が不正な値です。入力し直してください。");
-  const year = newDate.getFullYear();
-  const month = String(newDate.getMonth() + 1).padStart(2, "0");
-  const day = String(newDate.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-};
-
 const createInitialFormData = (targetRecord: StudyRecord) => {
   try {
-    const date = dateEditFormat(targetRecord.date);
+    const date = dateFormatFroEdit(targetRecord.date);
     return {
       date: date,
       studyTime: String(targetRecord.studyTime),
