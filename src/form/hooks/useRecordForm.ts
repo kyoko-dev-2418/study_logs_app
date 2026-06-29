@@ -3,6 +3,7 @@ import type { RecordFormType, StudyRecord } from "../../types/appTypes";
 import { postStudyRecords, putStudyRecord } from "../../api/FetchApi";
 import { CATEGORY_LIST, type CategoryRecord } from "../../constants/category";
 import { useRecordsState, useStudyRecords } from "../../context/useRecords";
+import { dateEditFormat } from "../../utils/date";
 
 export const useRecordForm = () => {
   const { studyRecords, setStudyRecords } = useStudyRecords();
@@ -111,16 +112,6 @@ const formatLearningRecordForSave = (record: RecordFormType) => {
 const getErrorMessage = (error: unknown) => {
   if (error instanceof Error) return error.message;
   return String(error);
-};
-
-const dateEditFormat = (date: string) => {
-  const newDate = new Date(date);
-  if (isNaN(newDate.getTime()))
-    throw new Error("日付が不正な値です。入力し直してください。");
-  const year = newDate.getFullYear();
-  const month = String(newDate.getMonth() + 1).padStart(2, "0");
-  const day = String(newDate.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
 };
 
 const createInitialFormData = (targetRecord: StudyRecord) => {
