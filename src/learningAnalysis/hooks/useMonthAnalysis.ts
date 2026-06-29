@@ -1,5 +1,6 @@
 import { useStudyRecords } from "../../context/useRecords";
 import type { StudyRecord } from "../../types/appTypes";
+import { dateFormatForMonth } from "../../utils/date";
 import type {
   MonthlyDataType,
   NewMonthlyDataType,
@@ -39,15 +40,9 @@ export const useMonthAnalysis = () => {
     }
   });
   const newMonthlyData: NewMonthlyDataType[] = resultArray.map((data) => {
-    return { ...data, label: dateFormat(data.date) };
+    return { ...data, label: dateFormatForMonth(data.date) };
   });
 
   return newMonthlyData;
 };
 
-const dateFormat = (date: string) => {
-  const parts = date.split("-");
-  const year = Number(parts[0]);
-  const month = Number(parts[1]);
-  return `${year}/${month}`;
-};

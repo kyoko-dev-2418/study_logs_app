@@ -35,10 +35,25 @@ export const dateEditFormat = (date: string) => {
 };
 
 
-export const dateFormat = (date: string) => {
+export const dateFormatForList = (date: string) => {
   const newDate = new Date(date);
   const year = newDate.getFullYear();
   const month = String(newDate.getMonth() + 1).padStart(2, "0");
   const day = String(newDate.getDate()).padStart(2, "0");
   return `${year}/${month}/${day}`;
+};
+
+
+export const dateFormatForMonth = (date: string) => {
+  const parts = date.split("-");
+  const year = Number(parts[0]);
+  const month = Number(parts[1]);
+  return `${year}/${month}`;
+};
+
+export const dateFormatForDay = (date: string) => {
+  const parts = date.split("-");
+  const month = Number(parts[1]);
+  const day = Number(parts[2]);
+  return `${month}/${day}`;
 };

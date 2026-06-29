@@ -4,7 +4,7 @@ import type { StudyRecord } from "../../types/appTypes";
 import type { LearningHistoryDataType } from "../types/learningHistoryListType";
 import { CATEGORY_MAP } from "../../constants/category";
 import { useStudyRecords } from "../../context/useRecords";
-import { dateFormat } from "../../utils/date";
+import { dateFormatForList } from "../../utils/date";
 
 export const useLearningHistoryList = () => {
   const { studyRecords, setStudyRecords } = useStudyRecords();
@@ -13,7 +13,7 @@ export const useLearningHistoryList = () => {
   const studyRecordsList:LearningHistoryDataType[] =useMemo(()=>{
     return studyRecords.map((record) => {
           const time = String(record.studyTime);
-          const date = dateFormat(record.date);
+          const date = dateFormatForList(record.date);
           const categoryType = CATEGORY_MAP[record.category];
           return {
             ...record,
