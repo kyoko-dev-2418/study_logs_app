@@ -7,10 +7,10 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { useMonthAnalysis } from "../hooks/useMonthAnalysis";
+import { useMonthlyChartData } from "../hooks/useMonthlyChartData";
 
 export const MonthlyAnalysis = () => {
-  const newMonthlyData = useMonthAnalysis();
+  const newMonthlyData = useMonthlyChartData();
   if (newMonthlyData === null) {
     return <p>過去１年の学習データがありません。早速記録を残しましょう。</p>;
   }

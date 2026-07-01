@@ -3,7 +3,7 @@ import { useStudyRecords } from "../../context/useRecords";
 import type { CategoryDataType } from "../types/LearningAnalysisType";
 
 
-export const useCategoryAnalysis = () => {
+export const useCategoryChartData = () => {
   const { studyRecords } = useStudyRecords();
   if (studyRecords.length === 0) {
     return null;
@@ -12,7 +12,7 @@ export const useCategoryAnalysis = () => {
     const recordsInCategory = studyRecords.filter(
       (record) => record.category === category,
     );
-    if (recordsInCategory && recordsInCategory.length > 0) {
+    if (recordsInCategory) {
       const totalTime = recordsInCategory.reduce(
         (sum, record) => sum + record.studyTime,
         0,
@@ -31,6 +31,5 @@ export const useCategoryAnalysis = () => {
     }
   });
 
-  console.log(categoryData);
   return categoryData;
 };

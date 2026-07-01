@@ -9,7 +9,7 @@ import {
   Rectangle,
   type RectangleProps,
 } from "recharts";
-import { useCategoryAnalysis } from "../hooks/useCategoryAnalysis";
+import { useCategoryChartData } from "../hooks/useCategoryChartData";
 
 interface CustomBarProps extends RectangleProps{
   index:number;
@@ -23,7 +23,7 @@ const RenderCustomBar = (props: CustomBarProps) => {
 };
 
 export const CategoryAnalysis = () => {
-  const categoryData = useCategoryAnalysis();
+  const categoryData = useCategoryChartData();
   if (categoryData === null) {
     return <p>学習データがありません。早速記録を残しましょう。</p>;
   }

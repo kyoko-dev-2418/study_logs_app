@@ -6,7 +6,7 @@ import type {
   NewMonthlyDataType,
 } from "../types/LearningAnalysisType";
 
-export const useMonthAnalysis = () => {
+export const useMonthlyChartData = () => {
   const { studyRecords } = useStudyRecords();
   if (studyRecords.length === 0) {
     return null;

@@ -7,12 +7,12 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { useDailyAnalysis } from "../hooks/useDailyAnalysis";
+import { useDailyChartData } from "../hooks/useDailyChartData";
 
 
 
 export const DailyAnalysis = () => {
-  const newDailyData = useDailyAnalysis();
+  const newDailyData = useDailyChartData();
   if (newDailyData === null) {
     return <p>今月の学習データがありません。早速記録を残しましょう。</p>;
   }
