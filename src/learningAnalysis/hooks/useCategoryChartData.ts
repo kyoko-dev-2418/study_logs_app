@@ -3,7 +3,7 @@ import { useStudyRecords } from "../../context/useRecords";
 import type { CategoryDataType } from "../types/LearningAnalysisType";
 
 
-export const useCategoryAnalysis = () => {
+export const useCategoryChartData = () => {
   const { studyRecords } = useStudyRecords();
   if (studyRecords.length === 0) {
     return null;

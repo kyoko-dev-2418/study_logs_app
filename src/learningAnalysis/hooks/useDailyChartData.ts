@@ -5,7 +5,7 @@ import type {
   NewDailyDataType,
 } from "../types/LearningAnalysisType";
 
-export const useDailyAnalysis = () => {
+export const useDailyChartData = () => {
   const { studyRecords } = useStudyRecords();
 
   if (studyRecords.length === 0) {
