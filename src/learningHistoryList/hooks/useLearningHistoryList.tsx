@@ -11,7 +11,8 @@ export const useLearningHistoryList = () => {
   const [listLoading, setListLoading] = useState(false);
  
   const studyRecordsList:LearningHistoryDataType[] =useMemo(()=>{
-    return studyRecords.map((record) => {
+    const sortedRecords=[...studyRecords].sort((a, b)=>new Date(b.date).getTime()-new Date(a.date).getTime())
+    return sortedRecords.map((record) => {
           const time = String(record.studyTime);
           const date = dateFormatForList(record.date);
           const categoryType = CATEGORY_MAP[record.category];
@@ -23,7 +24,7 @@ export const useLearningHistoryList = () => {
           };
         });
   },[studyRecords])
-    
+
 
   const deleteRecordList = async (id: string) => {
     setListLoading(true);
