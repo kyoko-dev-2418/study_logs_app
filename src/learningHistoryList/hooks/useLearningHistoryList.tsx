@@ -25,9 +25,6 @@ export const useLearningHistoryList = () => {
         });
   },[studyRecords])
 
-  // const sortStudyRecordsList:LearningHistoryDataType[] =studyRecordsList.sort((a, b)=>new Date(b.date).getTime()-new Date(a.date).getTime());
- 
-    
 
   const deleteRecordList = async (id: string) => {
     setListLoading(true);
