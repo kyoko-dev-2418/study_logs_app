@@ -17,9 +17,9 @@ function App() {
       <Header />
       <ErrorMessage/>
       <main>
-        <div className="container flex items-start gap-3 w-[100%]">
+        <div className="container flex items-start gap-3 w-[100%] max-lg:flex-col">
           <LearningRecordForm/>
-          <div className="inner grow">
+          <div className="inner grow max-lg:w-[100%]">
             <MySummary />
             <LearningAnalysis />
             <LearningHistoryList/>
