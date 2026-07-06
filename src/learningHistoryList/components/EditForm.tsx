@@ -19,7 +19,7 @@ export const EditForm = ({ handleCloseModal,editRecord }: editFormProps) => {
 
   return (
     <div className="fixed bg-black/80 inset-0">
-      <div className="absolute bg-customLightGray p-5 h-[70%] w-[70%] inset-0 m-auto rounded-sm">
+      <div className="absolute bg-customLightGray p-5 h-[70%] w-[70%] inset-0 m-auto rounded-sm max-sm:w-[90%]">
         <SectionTitle img={"/edit-b.png"} text={"編集"} />
         {formLoading && (
         <div className="section-loading-overlay">

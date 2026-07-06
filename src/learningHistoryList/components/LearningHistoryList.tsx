@@ -102,7 +102,7 @@ export const LearningHistoryList = () => {
                   <td>{item.type}</td>
                   <td className="text-right ">{item.studyTime}</td>
                   <td>
-                    <div className="h-full flex gap-1 justify-between ">
+                    <div className="h-full flex gap-1 justify-between items-center">
                       {item.memo}
                       <div className="flex gap-1 max-sm:flex-col">
                         <button
