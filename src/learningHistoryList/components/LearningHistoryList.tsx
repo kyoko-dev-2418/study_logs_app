@@ -84,7 +84,7 @@ export const LearningHistoryList = () => {
         <p className="text-center">保存された項目はありません。</p>
       )}
       {filterLearningHistoryList.length > 0 && (
-        <table>
+        <table className="max-lg:text-sm max-sm:text-xs">
           <thead>
             <tr className="bg-lineGray">
               <th className="w-[15%]">日付</th>
@@ -102,9 +102,9 @@ export const LearningHistoryList = () => {
                   <td>{item.type}</td>
                   <td className="text-right ">{item.studyTime}</td>
                   <td>
-                    <div className="h-full flex gap-1 justify-between">
+                    <div className="h-full flex gap-1 justify-between items-center">
                       {item.memo}
-                      <div className="flex gap-1">
+                      <div className="flex gap-1 max-sm:flex-col">
                         <button
                           type="button"
                           className={`${buttonClass} bg-customBlue`}

@@ -12,7 +12,7 @@ export const LearningRecordForm = () => {
   } = useRecordForm();
 
   return (
-    <div className="inner min-w-sm relative">
+    <div className="inner min-w-sm relative max-lg:min-w-auto max-lg:w-[100%]">
       <SectionTitle img={"/form.png"} text={"学習の記録をつける"} />
       {formLoading && (
         <div className="section-loading-overlay">
