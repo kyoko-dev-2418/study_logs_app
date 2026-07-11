@@ -1,11 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { useCategoryChartData } from "./useCategoryChartData";
 import { renderHook } from "@testing-library/react";
-// import { useStudyRecords } from "../../context/useRecords";
 import { CATEGORY_MAP } from "../../constants/category";
-
-
-
 
 
 vi.mock("../../context/useRecords", () => ({
