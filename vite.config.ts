@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vitest/config'
 import react, { reactCompilerPreset } from '@vitejs/plugin-react'
 import babel from '@rolldown/plugin-babel'
 import tailwindcss from "@tailwindcss/vite"
@@ -14,5 +14,8 @@ export default defineConfig({
       //  db.json の変更を Vite に無視させます
       ignored: ['**/db.json'] 
     }
+  },
+  test:{
+    environment: "jsdom",
   }
 })
