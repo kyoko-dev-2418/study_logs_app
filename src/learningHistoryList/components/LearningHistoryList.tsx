@@ -2,9 +2,9 @@ import { useState } from "react";
 import { SectionTitle } from "../../components/SectionTitle";
 import { EditForm } from "./EditForm";
 import type { LearningHistoryTabType } from "../types/learningHistoryListType";
-import { useLearningHistoryList } from "../hooks/useLearningHistoryList";
 import { CATEGORY_MAP } from "../../constants/category";
 import { useRecordsState } from "../../context/useRecords";
+import { useLearningHistoryList } from "../hooks/useLearningHistoryList";
 
 const learningHistoryTabList = [
     {
