@@ -1,6 +1,19 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderHook } from "@testing-library/react";
 import { useDailyChartData } from "./useDailyChartData";
+
+beforeEach(() => {
+  // 日時のモックを有効化
+  vi.useFakeTimers();
+  vi.setSystemTime(new Date("2026/07/13 12:00:00"));
+});
+
+afterEach(() => {
+  // 実際の日時に戻す
+  vi.useRealTimers();
+});
+
+
 
 vi.mock("../../context/useRecords", () => ({
   useStudyRecords: () => ({
@@ -35,9 +48,8 @@ describe("useDailyChartData", () => {
     const { result } = renderHook(() => useDailyChartData());
     expect(result.current).not.toBeNull();
 
-  
     expect(result.current).toEqual([
-            {
+      {
         date: "2026-07-06",
         label: "7/6",
         value: 0,
