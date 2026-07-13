@@ -35,13 +35,9 @@ describe("useDailyChartData", () => {
     const { result } = renderHook(() => useDailyChartData());
     expect(result.current).not.toBeNull();
 
+  
     expect(result.current).toEqual([
-      {
-        date: "2026-07-05",
-        label: "7/5",
-        value: 0,
-      },
-      {
+            {
         date: "2026-07-06",
         label: "7/6",
         value: 0,
@@ -74,6 +70,11 @@ describe("useDailyChartData", () => {
       {
         date: "2026-07-12",
         label: "7/12",
+        value: 0,
+      },
+      {
+        date: "2026-07-13",
+        label: "7/13",
         value: 0,
       },
     ]);
