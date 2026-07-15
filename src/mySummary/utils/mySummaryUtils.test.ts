@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
 import {
+  getMonthlyStudyTime,
   getStudyDaysCount,
   getTotalStudyTime,
   groupRecordsByMonth,
@@ -302,12 +303,60 @@ test("年が違う場合は別々にまとめる", () => {
         studyTime: 1,
         category: "frontEnd",
         memo: "",
-      }
+      },
     ],
   });
 });
 test("空配列の場合は空配列で返ってくる", () => {
+  expect(groupRecordsByMonth([])).toEqual({});
+});
+
+//getMonthlyStudyTime
+test("合計学習時間を返すこと", () => {
   expect(
-    groupRecordsByMonth([]),
-  ).toEqual({});
+    getMonthlyStudyTime([
+      {
+        id: "1",
+        date: "2026-06-12",
+        studyTime: 1,
+        category: "frontEnd",
+        memo: "",
+      },
+      {
+        id: "2",
+        date: "2026-06-10",
+        studyTime: 0.5,
+        category: "backEnd",
+        memo: "",
+      },
+      {
+        id: "3",
+        date: "2026-06-11",
+        studyTime: 1.5,
+        category: "frontEnd",
+        memo: "",
+      },
+    ]),
+  ).toBe(3);
+});
+test("合計学習時間が0であれば0を返すこと", () => {
+  expect(
+    getMonthlyStudyTime([
+      {
+        id: "1",
+        date: "2026-06-12",
+        studyTime: 0,
+        category: "frontEnd",
+        memo: "",
+      },
+    ]),
+  ).toBe(0);
+});
+test("空配列であれば0を返すこと", () => {
+  expect(
+    getMonthlyStudyTime([]),
+  ).toBe(0);
+});
+test("undefinedであれば0を返すこと", () => {
+  expect(getMonthlyStudyTime(undefined)).toBe(0);
 });
