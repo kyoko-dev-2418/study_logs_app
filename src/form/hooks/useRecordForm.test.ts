@@ -2,7 +2,6 @@ import { renderHook } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { useRecordForm } from "./useRecordForm";
 
-
 const defaultStudyRecords = [
   {
     id: "1",
@@ -30,7 +29,7 @@ const defaultEditRecord = null;
 
 let mockStudyRecords = [...defaultStudyRecords];
 const mockStudyRecord = vi.fn();
-let mockEditRecord = defaultEditRecord;
+let mockEditRecord: string | null  = defaultEditRecord;
 const mockSetEditRecord = vi.fn();
 
 vi.mock("../../context/useRecords", () => ({
@@ -45,70 +44,45 @@ vi.mock("../../context/useRecords", () => ({
 }));
 
 describe("useRecordForm", () => {
-  it("データがある場合", () => {
+  it("editRecordがnullの場合のlearningRecordがデフォルトの初期値になる", () => {
     mockStudyRecords = [...defaultStudyRecords];
     mockEditRecord = defaultEditRecord;
     const { result } = renderHook(() => useRecordForm());
     expect(result.current).not.toBeNull();
 
-    expect(result.current.learningRecord).toEqual(
-      {
-        category: "frontEnd",
-        date: "",
-        memo: "",
-        studyTime: "",
-      },
-    );
+    expect(result.current.learningRecord).toEqual({
+      category: "frontEnd",
+      date: "",
+      memo: "",
+      studyTime: "",
+    });
   });
 
-  //   it("データがない場合はnullがかえる", () => {
-  //     mockStudyRecords = [];
-  //     const { result } = renderHook(() => useMySummary());
-  //     expect(result.current).toBeNull();
-  //   });
-  //   it("今月のデータがない場合は今月学習時間が0になる", () => {
-  //     mockStudyRecords = [
-  //       {
-  //         id: "3",
-  //         date: "2026-06-11",
-  //         studyTime: 1,
-  //         category: "frontEnd",
-  //         memo: "",
-  //       },
-  //       {
-  //         id: "4",
-  //         date: "2026-06-01",
-  //         studyTime: 1,
-  //         category: "frontEnd",
-  //         memo: "",
-  //       },
-  //       {
-  //         id: "5",
-  //         date: "2026-05-01",
-  //         studyTime: 2.5,
-  //         category: "frontEnd",
-  //         memo: "",
-  //       },
-  //     ];
-  //     const { result } = renderHook(() => useMySummary());
-  //     expect(result.current).not.toBeNull();
-  //     expect(result.current).toEqual([
-  //       {
-  //         type: "総学習時間",
-  //         value: "4.5",
-  //       },
-  //       {
-  //         type: "1日の平均学習時間",
-  //         value: "1.5",
-  //       },
-  //       {
-  //         type: "今月学習時間",
-  //         value: "0",
-  //       },
-  //       {
-  //         type: "前月比",
-  //         value: "-2",
-  //       },
-  //     ]);
-  //   });
+  it("editRecordがあり、対象のレコードが存在する場合のlearningRecordにおなじIDのレコードがセットされる", () => {
+    mockStudyRecords = [...defaultStudyRecords];
+    mockEditRecord = "3";
+    const { result } = renderHook(() => useRecordForm());
+    expect(result.current).not.toBeNull();
+
+    expect(result.current.learningRecord).toEqual({
+      date: "2026-06-11",
+      studyTime: "1",
+      category: "frontEnd",
+      memo: "",
+    });
+  });
+
+  it("editRecordがあり、対象のレコードが存在しない場合learningRecordがデフォルトの初期値になる", () => {
+    mockStudyRecords = [...defaultStudyRecords];
+    mockEditRecord = "999";
+    const { result } = renderHook(() => useRecordForm());
+    expect(result.current).not.toBeNull();
+
+    expect(result.current.learningRecord).toEqual({
+        category: "frontEnd",
+      date: "",
+      memo: "",
+      studyTime: "",
+    });
+  });
 });
