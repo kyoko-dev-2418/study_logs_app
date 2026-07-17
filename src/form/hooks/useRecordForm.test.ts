@@ -45,6 +45,7 @@ vi.mock("../../context/useRecords", () => ({
 }));
 
 describe("useRecordForm", () => {
+  // learningRecordのテスト
   it("editRecordがnullの場合のlearningRecordがデフォルトの初期値になる", () => {
     mockStudyRecords = [...defaultStudyRecords];
     mockEditRecord = defaultEditRecord;
@@ -87,6 +88,7 @@ describe("useRecordForm", () => {
     });
   });
 
+  // setLearningRecordValue
   it("setLearningRecordValueにセットしたらlearningRecordが更新される", async () => {
     const { result } = renderHook(() => useRecordForm());
     expect(result.current).not.toBeNull();
@@ -105,5 +107,26 @@ describe("useRecordForm", () => {
       memo: "",
       studyTime: "1.5",
     });
+  });
+
+  // saveLearningRecordValue
+  it("setLearningRecordValueにセットしたらlearningRecordが更新される", async () => {
+    const { result } = renderHook(() => useRecordForm());
+    expect(result.current).not.toBeNull();
+    await act(async () => {
+      result.current.setLearningRecordValue({
+        category: "frontEnd",
+        date: "2026-7-17",
+        memo: "",
+        studyTime: "",
+      });
+    });
+    await act(async () => {
+      await result.current.saveLearningRecordValue();
+    });
+    expect(result.current.formErrors).toEqual([
+      "学習時間を入力してください。",
+      "メモを入力してください。",
+    ]);
   });
 });
