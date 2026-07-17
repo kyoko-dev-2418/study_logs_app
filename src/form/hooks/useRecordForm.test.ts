@@ -1,6 +1,7 @@
 import { renderHook } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { useRecordForm } from "./useRecordForm";
+import { act } from "react";
 
 const defaultStudyRecords = [
   {
@@ -29,7 +30,7 @@ const defaultEditRecord = null;
 
 let mockStudyRecords = [...defaultStudyRecords];
 const mockStudyRecord = vi.fn();
-let mockEditRecord: string | null  = defaultEditRecord;
+let mockEditRecord: string | null = defaultEditRecord;
 const mockSetEditRecord = vi.fn();
 
 vi.mock("../../context/useRecords", () => ({
@@ -79,10 +80,30 @@ describe("useRecordForm", () => {
     expect(result.current).not.toBeNull();
 
     expect(result.current.learningRecord).toEqual({
-        category: "frontEnd",
+      category: "frontEnd",
       date: "",
       memo: "",
       studyTime: "",
+    });
+  });
+
+  it("setLearningRecordValueにセットしたらlearningRecordが更新される", async () => {
+    const { result } = renderHook(() => useRecordForm());
+    expect(result.current).not.toBeNull();
+
+    act(() => {
+      result.current.setLearningRecordValue({
+        category: "frontEnd",
+        date: "2026-7-17",
+        memo: "",
+        studyTime: "1.5",
+      });
+    });
+    expect(result.current.learningRecord).toEqual({
+      category: "frontEnd",
+      date: "2026-7-17",
+      memo: "",
+      studyTime: "1.5",
     });
   });
 });
