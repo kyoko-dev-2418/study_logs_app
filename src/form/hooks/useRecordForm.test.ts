@@ -1,7 +1,37 @@
 import { renderHook } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useRecordForm } from "./useRecordForm";
 import { act } from "react";
+
+// vi.hoisted を使うことで、vi.mock と同じタイミングで最上部に引き上げられます
+const { mockPostStudyRecords } = vi.hoisted(() => {
+  return {
+    mockPostStudyRecords: vi.fn().mockResolvedValue({
+      id: "4",
+      category: "frontEnd",
+      date: "2026-7-17",
+      memo: "復習した",
+      studyTime: 1.5,
+    }),
+  };
+});
+
+const { mockPutStudyRecord } = vi.hoisted(() => {
+  return {
+    mockPutStudyRecord: vi.fn().mockResolvedValue({
+      id: "2",
+      category: "frontEnd",
+      date: "2026-7-17",
+      memo: "復習した",
+      studyTime: 1.5,
+    }),
+  };
+});
+
+vi.mock("../../api/FetchApi", () => ({
+  postStudyRecords: mockPostStudyRecords,
+  putStudyRecord: mockPutStudyRecord,
+}));
 
 const defaultStudyRecords = [
   {
@@ -33,6 +63,16 @@ const mockStudyRecord = vi.fn();
 let mockEditRecord: string | null = defaultEditRecord;
 const mockSetEditRecord = vi.fn();
 
+beforeEach(() => {
+  vi.clearAllMocks();
+
+  mockStudyRecords = [...defaultStudyRecords];
+  mockEditRecord = defaultEditRecord;
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 vi.mock("../../context/useRecords", () => ({
   useStudyRecords: () => ({
     studyRecords: mockStudyRecords,
@@ -110,7 +150,7 @@ describe("useRecordForm", () => {
   });
 
   // saveLearningRecordValue
-  it("setLearningRecordValueにセットしたらlearningRecordが更新される", async () => {
+  it("setLearningRecordValueにメモと学習時間が空の状態でセットしたら、formErrorsにエラーが追加される", async () => {
     const { result } = renderHook(() => useRecordForm());
     expect(result.current).not.toBeNull();
     await act(async () => {
@@ -128,5 +168,172 @@ describe("useRecordForm", () => {
       "学習時間を入力してください。",
       "メモを入力してください。",
     ]);
+  });
+
+  it("editRecordがnull、質問項目をすべて埋めた状態で保存したら、POSTが成功する", async () => {
+    mockStudyRecords = [...defaultStudyRecords];
+    mockEditRecord = defaultEditRecord;
+    const { result } = renderHook(() => useRecordForm());
+    expect(result.current).not.toBeNull();
+
+    act(() => {
+      result.current.setLearningRecordValue({
+        category: "frontEnd",
+        date: "2026-7-17",
+        memo: "復習した",
+        studyTime: "1.5",
+      });
+    });
+
+    await act(async () => {
+      await result.current.saveLearningRecordValue();
+    });
+    const updater = mockStudyRecord.mock.calls[0][0];
+    const nextState = updater(defaultStudyRecords);
+    expect(nextState).toEqual([
+      {
+        id: "1",
+        date: "2026-07-09",
+        studyTime: 1,
+        category: "frontEnd",
+        memo: "",
+      },
+      {
+        id: "2",
+        date: "2026-07-10",
+        studyTime: 0.5,
+        category: "backEnd",
+        memo: "",
+      },
+      {
+        id: "3",
+        date: "2026-06-11",
+        studyTime: 1,
+        category: "frontEnd",
+        memo: "",
+      },
+      {
+        id: "4",
+        category: "frontEnd",
+        date: "2026-7-17",
+        memo: "復習した",
+        studyTime: 1.5,
+      },
+    ]);
+    expect(mockStudyRecord).toHaveBeenCalledWith = () => [
+      {
+        id: "1",
+        date: "2026-07-09",
+        studyTime: 1,
+        category: "frontEnd",
+        memo: "",
+      },
+      {
+        id: "2",
+        date: "2026-07-10",
+        studyTime: 0.5,
+        category: "backEnd",
+        memo: "",
+      },
+      {
+        id: "3",
+        date: "2026-06-11",
+        studyTime: 1,
+        category: "frontEnd",
+        memo: "",
+      },
+      {
+        id: "4",
+        category: "frontEnd",
+        date: "2026-7-17",
+        memo: "復習した",
+        studyTime: 1.5,
+      },
+    ];
+
+    expect(result.current.formErrors).toEqual([]);
+    expect(result.current.learningRecord).toEqual({
+      date: "",
+      studyTime: "",
+      category: "frontEnd",
+      memo: "",
+    });
+
+    expect(mockPostStudyRecords).toHaveBeenCalled();
+    expect(mockSetEditRecord).toHaveBeenCalledWith(null);
+  });
+
+  it("editRecordが!null、質問項目をすべて埋めた状態で保存したら、PUTが成功する", async () => {
+    mockStudyRecords = [...defaultStudyRecords];
+    mockEditRecord = "2";
+    const { result } = renderHook(() => useRecordForm());
+    expect(result.current).not.toBeNull();
+
+    act(() => {
+      result.current.setLearningRecordValue({
+        category: "frontEnd",
+        date: "2026-7-17",
+        memo: "復習した",
+        studyTime: "1.5",
+      });
+    });
+
+    await act(async () => {
+      await result.current.saveLearningRecordValue();
+    });
+    console.log(mockStudyRecord.mock.calls.length);
+console.log(mockStudyRecord.mock.calls);
+    const updater = mockStudyRecord.mock.calls[0][0];
+    const nextState = updater(defaultStudyRecords);
+    expect(nextState).toEqual([
+      {
+        id: "1",
+        date: "2026-07-09",
+        studyTime: 1,
+        category: "frontEnd",
+        memo: "",
+      },
+      {
+        id: "2",
+        date: "2026-7-17",
+        studyTime: 1.5,
+        category: "frontEnd",
+        memo: "復習した",
+      },
+      {
+        id: "3",
+        date: "2026-06-11",
+        studyTime: 1,
+        category: "frontEnd",
+        memo: "",
+      },
+    ]);
+    
+    expect(mockStudyRecord).toHaveBeenCalledWith = () => [
+      {
+        id: "1",
+        date: "2026-07-09",
+        studyTime: 1,
+        category: "frontEnd",
+        memo: "",
+      },
+      {
+        id: "2",
+        date: "2026-7-17",
+        studyTime: 1.5,
+        category: "frontEnd",
+        memo: "復習した",
+      },
+      {
+        id: "3",
+        date: "2026-06-11",
+        studyTime: 1,
+        category: "frontEnd",
+        memo: "",
+      },
+    ];
+
+    expect(mockPutStudyRecord).toHaveBeenCalled();
+    expect(mockSetEditRecord).toHaveBeenCalledWith(null);
   });
 });
