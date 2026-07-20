@@ -158,11 +158,10 @@ describe("useRecordForm", () => {
     expect(result.current).not.toBeNull();
 
     expect(result.current.learningRecord).toEqual({
-        date: "",
-        studyTime: "1.5",
-        category: "frontEnd",
-        memo: "復習した",
-      });
+      date: "",
+      studyTime: "1.5",
+      category: "frontEnd",
+      memo: "復習した",
     });
   });
 
@@ -205,6 +204,43 @@ describe("useRecordForm", () => {
     expect(result.current.formErrors).toEqual([
       "学習時間を入力してください。",
       "メモを入力してください。",
+    ]);
+  });
+
+  it("setLearningRecordValueのstudyTimeが数字ではない不正な値の状態でセットしたら、formErrorsにエラーが追加される", async () => {
+    const { result } = renderHook(() => useRecordForm());
+    expect(result.current).not.toBeNull();
+    await act(async () => {
+      result.current.setLearningRecordValue({
+        category: "frontEnd",
+        date: "2026-7-17",
+        memo: "aaa",
+        studyTime: "aaa",
+      });
+    });
+    await act(async () => {
+      await result.current.saveLearningRecordValue();
+    });
+    expect(result.current.formErrors).toEqual([
+      "時間：無効な数値です。入力し直してください。",
+    ]);
+  });
+  it("setLearningRecordValueのカテゴリではない不正な値の状態でセットしたら、formErrorsにエラーが追加される", async () => {
+    const { result } = renderHook(() => useRecordForm());
+    expect(result.current).not.toBeNull();
+    await act(async () => {
+      result.current.setLearningRecordValue({
+        category: "あああ",
+        date: "2026-7-17",
+        memo: "aaa",
+        studyTime: "1",
+      });
+    });
+    await act(async () => {
+      await result.current.saveLearningRecordValue();
+    });
+    expect(result.current.formErrors).toEqual([
+      "カテゴリ：無効な値です。入力し直してください。"
     ]);
   });
 
@@ -374,3 +410,6 @@ describe("useRecordForm", () => {
     expect(mockPutStudyRecord).toHaveBeenCalled();
     expect(mockSetEditRecord).toHaveBeenCalledWith(null);
   });
+
+  
+});
