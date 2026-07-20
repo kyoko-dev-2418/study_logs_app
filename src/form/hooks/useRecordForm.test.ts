@@ -128,6 +128,44 @@ describe("useRecordForm", () => {
     });
   });
 
+  // createInitialFormDataのテスト
+  it("編集対象の日付が不正な場合はlearningRecord.dateが空文字になる", async () => {
+    mockStudyRecords = [
+      {
+        id: "1",
+        date: "2026-07-09",
+        studyTime: 1,
+        category: "frontEnd",
+        memo: "",
+      },
+      {
+        id: "2",
+        date: "hello",
+        studyTime: 1.5,
+        category: "frontEnd",
+        memo: "復習した",
+      },
+      {
+        id: "3",
+        date: "2026-06-11",
+        studyTime: 1,
+        category: "frontEnd",
+        memo: "",
+      },
+    ];
+    mockEditRecord = "2";
+    const { result } = renderHook(() => useRecordForm());
+    expect(result.current).not.toBeNull();
+
+    expect(result.current.learningRecord).toEqual({
+        date: "",
+        studyTime: "1.5",
+        category: "frontEnd",
+        memo: "復習した",
+      });
+    });
+  });
+
   // setLearningRecordValue
   it("setLearningRecordValueにセットしたらlearningRecordが更新される", async () => {
     const { result } = renderHook(() => useRecordForm());
@@ -282,7 +320,7 @@ describe("useRecordForm", () => {
       await result.current.saveLearningRecordValue();
     });
     console.log(mockStudyRecord.mock.calls.length);
-console.log(mockStudyRecord.mock.calls);
+    console.log(mockStudyRecord.mock.calls);
     const updater = mockStudyRecord.mock.calls[0][0];
     const nextState = updater(defaultStudyRecords);
     expect(nextState).toEqual([
@@ -308,7 +346,7 @@ console.log(mockStudyRecord.mock.calls);
         memo: "",
       },
     ]);
-    
+
     expect(mockStudyRecord).toHaveBeenCalledWith = () => [
       {
         id: "1",
@@ -336,4 +374,3 @@ console.log(mockStudyRecord.mock.calls);
     expect(mockPutStudyRecord).toHaveBeenCalled();
     expect(mockSetEditRecord).toHaveBeenCalledWith(null);
   });
-});
