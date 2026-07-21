@@ -240,7 +240,7 @@ describe("useRecordForm", () => {
       await result.current.saveLearningRecordValue();
     });
     expect(result.current.formErrors).toEqual([
-      "カテゴリ：無効な値です。入力し直してください。"
+      "カテゴリ：無効な値です。入力し直してください。",
     ]);
   });
 
@@ -411,5 +411,28 @@ describe("useRecordForm", () => {
     expect(mockSetEditRecord).toHaveBeenCalledWith(null);
   });
 
-  
+  it("editRecordがnull、POSTした際に失敗したらcatchに入る", async () => {
+    mockStudyRecords = [...defaultStudyRecords];
+    mockEditRecord = defaultEditRecord;
+    const { result } = renderHook(() => useRecordForm());
+    expect(result.current).not.toBeNull();
+
+    act(() => {
+      result.current.setLearningRecordValue({
+        category: "frontEnd",
+        date: "2026-7-17",
+        memo: "復習した",
+        studyTime: "1.5",
+      });
+    });
+
+    mockPostStudyRecords.mockRejectedValueOnce(new Error("APIエラー発生"));
+    await act(async () => {
+      await result.current.saveLearningRecordValue();
+    });
+    expect(mockPostStudyRecords).toHaveBeenCalled();
+    expect(result.current.formErrors).toEqual([
+      "APIエラー発生",
+    ]);
+  });
 });
