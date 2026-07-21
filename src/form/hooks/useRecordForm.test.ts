@@ -205,6 +205,7 @@ describe("useRecordForm", () => {
       "学習時間を入力してください。",
       "メモを入力してください。",
     ]);
+    expect(result.current.formLoading).toBe(false);
   });
 
   it("setLearningRecordValueのstudyTimeが数字ではない不正な値の状態でセットしたら、formErrorsにエラーが追加される", async () => {
@@ -224,6 +225,7 @@ describe("useRecordForm", () => {
     expect(result.current.formErrors).toEqual([
       "時間：無効な数値です。入力し直してください。",
     ]);
+    expect(result.current.formLoading).toBe(false);
   });
   it("setLearningRecordValueのカテゴリではない不正な値の状態でセットしたら、formErrorsにエラーが追加される", async () => {
     const { result } = renderHook(() => useRecordForm());
@@ -242,6 +244,7 @@ describe("useRecordForm", () => {
     expect(result.current.formErrors).toEqual([
       "カテゴリ：無効な値です。入力し直してください。",
     ]);
+    expect(result.current.formLoading).toBe(false);
   });
 
   it("editRecordがnull、質問項目をすべて埋めた状態で保存したら、POSTが成功する", async () => {
@@ -335,6 +338,7 @@ describe("useRecordForm", () => {
 
     expect(mockPostStudyRecords).toHaveBeenCalled();
     expect(mockSetEditRecord).toHaveBeenCalledWith(null);
+    expect(result.current.formLoading).toBe(false);
   });
 
   it("editRecordが!null、質問項目をすべて埋めた状態で保存したら、PUTが成功する", async () => {
@@ -409,9 +413,10 @@ describe("useRecordForm", () => {
 
     expect(mockPutStudyRecord).toHaveBeenCalled();
     expect(mockSetEditRecord).toHaveBeenCalledWith(null);
+    expect(result.current.formLoading).toBe(false);
   });
 
-  it("editRecordがnull、POSTした際に失敗したらcatchに入る", async () => {
+  it("POSTした際に失敗したらcatchに入る", async () => {
     mockStudyRecords = [...defaultStudyRecords];
     mockEditRecord = defaultEditRecord;
     const { result } = renderHook(() => useRecordForm());
@@ -434,5 +439,33 @@ describe("useRecordForm", () => {
     expect(result.current.formErrors).toEqual([
       "APIエラー発生",
     ]);
+    expect(result.current.formLoading).toBe(false);
   });
+
+  it("PUTした際に失敗したらcatchに入る", async () => {
+    mockStudyRecords = [...defaultStudyRecords];
+    mockEditRecord = "2";
+    const { result } = renderHook(() => useRecordForm());
+    expect(result.current).not.toBeNull();
+
+    act(() => {
+      result.current.setLearningRecordValue({
+        category: "frontEnd",
+        date: "2026-7-17",
+        memo: "復習した",
+        studyTime: "1.5",
+      });
+    });
+
+    mockPutStudyRecord.mockRejectedValueOnce(new Error("APIエラー発生"));
+    await act(async () => {
+      await result.current.saveLearningRecordValue();
+    });
+    expect(mockPutStudyRecord).toHaveBeenCalled();
+    expect(result.current.formErrors).toEqual([
+      "APIエラー発生",
+    ]);
+    expect(result.current.formLoading).toBe(false);
+  });
+
 });
