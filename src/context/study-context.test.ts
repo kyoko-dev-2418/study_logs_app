@@ -36,26 +36,13 @@ vi.mock("../api/FetchApi", () => ({
 }));
 
 describe("RecordProvider", () => {
-    it("APIからのデータの取得に成功し、データが問題なければ、そのままstudyRecordsにセットされる", async() => {
-  const {result}=renderHook(()=>useStudyRecords(),{
-    wrapper:RecordProvider,
-  })
-  expect(mockGetStudyRecords).toHaveBeenCalled();
-  await waitFor(() => {
-    expect(result.current.studyRecords).toEqual([
+  it("APIからのデータの取得に成功し、データが問題があればそのデータ以外のデータでstudyRecordsがセットされる", async () => {
+    mockGetStudyRecords.mockResolvedValueOnce([
       {
         id: "1",
         date: "2026-07-09",
         studyTime: 1,
         category: "frontEnd",
-        memo: "aaa",
-      },
-      {
-        id: "2",
-        date: "2026-07-10",
-        studyTime: 0.5,
-        category: "backEnd",
-        memo: "aaa",
       },
       {
         id: "3",
@@ -65,7 +52,52 @@ describe("RecordProvider", () => {
         memo: "aaa",
       },
     ]);
-  })
-   
+    const { result } = renderHook(() => useStudyRecords(), {
+      wrapper: RecordProvider,
+    });
+    expect(mockGetStudyRecords).toHaveBeenCalled();
+    await waitFor(() => {
+      expect(result.current.studyRecords).toEqual([
+        {
+          id: "3",
+          date: "2026-06-11",
+          studyTime: 1,
+          category: "frontEnd",
+          memo: "aaa",
+        },
+      ]);
+    });
   });
-})
+
+  it("APIからのデータの取得に成功し、データが問題なければ、そのままstudyRecordsにセットされる", async () => {
+    const { result } = renderHook(() => useStudyRecords(), {
+      wrapper: RecordProvider,
+    });
+    expect(mockGetStudyRecords).toHaveBeenCalled();
+    await waitFor(() => {
+      expect(result.current.studyRecords).toEqual([
+        {
+          id: "1",
+          date: "2026-07-09",
+          studyTime: 1,
+          category: "frontEnd",
+          memo: "aaa",
+        },
+        {
+          id: "2",
+          date: "2026-07-10",
+          studyTime: 0.5,
+          category: "backEnd",
+          memo: "aaa",
+        },
+        {
+          id: "3",
+          date: "2026-06-11",
+          studyTime: 1,
+          category: "frontEnd",
+          memo: "aaa",
+        },
+      ]);
+    });
+  });
+});
