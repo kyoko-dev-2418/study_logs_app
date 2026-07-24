@@ -9,6 +9,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { RecordProvider } from "./RecordProvider";
 import { useStudyRecords } from "./useRecords";
 import { TestComponent } from "./TestComponent";
+import { StudyRecordsOnly } from "./StudyRecordsOnly";
+import { RecordsStateOnly } from "./RecordsStateOnly";
 afterEach(() => {
   cleanup();
 });
@@ -110,7 +112,7 @@ describe("RecordProvider", () => {
     });
   });
 
-  it("例外が発生してもProviderが期待どおりの状態に復帰できること", async () => {
+  it("例外が発生してもstudyRecordsが期待どおりの状態に復帰できること", async () => {
     mockGetStudyRecords.mockResolvedValueOnce({});
     const { result } = renderHook(() => useStudyRecords(), {
       wrapper: RecordProvider,
@@ -124,7 +126,7 @@ describe("RecordProvider", () => {
   });
 });
 
-describe("StudyProvider", () => {
+describe("useRecordsState", () => {
   it("API取得成功後、loadingがfalseになりerrorは空になる", async () => {
     mockGetStudyRecords.mockResolvedValueOnce([
       {
@@ -168,9 +170,42 @@ describe("StudyProvider", () => {
     });
   });
 
-  it("Provider外でuseRecordsStateを使用するとエラーを投げる", async () => {
+  it("Provider外でuseRecordsStateを使用するとエラーを投げる",  () => {
     expect(() => {
-      render(<TestComponent />);
+      render(<RecordsStateOnly />);
     }).toThrow("useRecordsUiState must be used within a StudyUiStateProvider");
+  });
+});
+
+
+describe("useStudyRecords", () => {
+  it("APIでstudyRecordsを1件取得したら、1件が伝わる", async () => {
+    mockGetStudyRecords.mockResolvedValueOnce([
+      {
+        id: "1",
+        date: "2026-07-09",
+        studyTime: 1,
+        category: "frontEnd",
+        memo: "aaa",
+      },
+    ]);
+
+    render(
+      <RecordProvider>
+        <TestComponent  />
+      </RecordProvider>,
+    );
+
+    await waitFor(() => {
+      expect(screen.getByTestId("studyRecords")).toHaveTextContent("1");
+    });
+  });
+
+
+
+  it("Provider外でuseStudyRecordsを使用するとエラーを投げる",  () => {
+    expect(() => {
+      render(<StudyRecordsOnly />);
+    }).toThrow("useStudyRecords must be used within a StudyRecordProvider");
   });
 });
