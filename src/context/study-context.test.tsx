@@ -40,20 +40,9 @@ const { mockGetStudyRecords } = vi.hoisted(() => {
   };
 });
 
-// const { mockStudyState } = vi.hoisted(() => ({
-//   mockStudyState: {
-//     editRecord: null,
-//     setEditRecord: vi.fn(),
-//     loading: false,
-//     error: null,
-//   },
-// }));
 vi.mock("../api/FetchApi", () => ({
   getStudyRecords: mockGetStudyRecords,
 }));
-// vi.mock("./useRecords", () => ({
-//   useRecordsState: () => mockStudyState,
-// }));
 
 describe("RecordProvider", () => {
   it("APIからのデータの取得に成功し、データが問題があればそのデータ以外のデータでstudyRecordsがセットされる", async () => {
@@ -132,11 +121,6 @@ describe("RecordProvider", () => {
       expect(result.current.studyRecords).toEqual([]);
     });
 
-    // expect(mockStudyState).toHaveBeenCalled();
-    // await waitFor(() => {
-    //   expect(result.current.error).toEqual("学習履歴の取得に失敗しました");
-    //   expect(stateResult.current.loading).toEqual(false);
-    // });
   });
 });
 
@@ -182,5 +166,11 @@ describe("StudyProvider", () => {
         "学習履歴の取得に失敗しました",
       );
     });
+  });
+
+  it("Provider外でuseRecordsStateを使用するとエラーを投げる", async () => {
+    expect(() => {
+      render(<TestComponent />);
+    }).toThrow("useRecordsUiState must be used within a StudyUiStateProvider");
   });
 });
