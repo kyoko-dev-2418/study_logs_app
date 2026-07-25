@@ -1,10 +1,12 @@
 import type { StudyRecord, StudyRecordRequest } from "../types/appTypes";
 
+const BASE_URL = import.meta.env.VITE_API_BASE_URL;
+
 // GET
 export const getStudyRecords = async (): Promise<StudyRecord[]> => {
   
   try {
-    const response = await fetch("http://localhost:5000/studyRecords");
+    const response = await fetch(`${BASE_URL}/studyRecords`);
     if (!response.ok) {
       throw new Error("データの取得に失敗しました。");
     }
@@ -20,7 +22,7 @@ export const getStudyRecords = async (): Promise<StudyRecord[]> => {
 // POST
 export const postStudyRecords=async(records:StudyRecordRequest):Promise<StudyRecord>=>{
 try{
-const Request = await fetch("http://localhost:5000/studyRecords",{
+const Request = await fetch(`${BASE_URL}/studyRecords`,{
   method: "POST",
   body:JSON.stringify(records)
 });
@@ -39,7 +41,7 @@ const Request = await fetch("http://localhost:5000/studyRecords",{
 // PUT
 export const putStudyRecord=async(record:StudyRecord,id:string):Promise<StudyRecord>=>{
 try{
-const Request = await fetch(`http://localhost:5000/studyRecords/${id}`,{
+const Request = await fetch(`${BASE_URL}/studyRecords/${id}`,{
   method: "PUT",
   body:JSON.stringify(record)
 });
@@ -58,7 +60,7 @@ const Request = await fetch(`http://localhost:5000/studyRecords/${id}`,{
 // DELETE
 export const deleteStudyRecord=async(id:string):Promise<StudyRecord>=>{
 try{
-const Request = await fetch(`http://localhost:5000/studyRecords/${id}`,{
+const Request = await fetch(`${BASE_URL}/studyRecords/${id}`,{
   method: "DELETE",
 });
     if (!Request.ok) {
