@@ -9,12 +9,6 @@ export default defineConfig({
     babel({ presets: [reactCompilerPreset()] }),
     tailwindcss()
   ],
-  server: {
-    watch: {
-      //  db.json の変更を Vite に無視させます
-      ignored: ['**/db.json'] 
-    }
-  },
   test:{
     environment: "jsdom",
     setupFiles: "./src/setupTests.ts",
