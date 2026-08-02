@@ -2,7 +2,7 @@ import type { CategoryRecord } from "../constants/category";
 import supabase from "../lib/supabase";
 import type { StudyRecord, StudyRecordRequest } from "../types/appTypes";
 
-// const BASE_URL = import.meta.env.VITE_API_BASE_URL;
+
 type StudyRecordResponse = {
   id: string;
   date: string;
@@ -54,13 +54,6 @@ const toStudyRecordRequestModel = (
 // GET
 export const getStudyRecords = async (): Promise<StudyRecord[]> => {
   try {
-    // const response = await fetch(`${BASE_URL}/studyRecords`);
-    // if (!response.ok) {
-    //   throw new Error("データの取得に失敗しました。");
-    // }
-    // const data = await response.json();
-    // console.log(data);
-    // return data;
     const { data, error } = await supabase.from("study_records").select("*");
     if (error||!data) throw error;
     console.log(data);
@@ -78,16 +71,6 @@ export const postStudyRecords = async (
   record: StudyRecordRequest,
 ): Promise<StudyRecord> => {
   try {
-    // const Request = await fetch(`${BASE_URL}/studyRecords`, {
-    //   method: "POST",
-    //   body: JSON.stringify(records),
-    // });
-    // if (!Request.ok) {
-    //   throw new Error("データの登録に失敗しました。");
-    // }
-    // const data = await Request.json();
-    // console.log(data);
-    // return data;
     const { data, error } = await supabase.from("study_records").insert(toStudyRecordEntity(record)).select().single();
     if (error||!data) throw error;
     console.log(data);
@@ -106,16 +89,6 @@ export const putStudyRecord = async (
   id: string,
 ): Promise<StudyRecord> => {
   try {
-    // const Request = await fetch(`${BASE_URL}/studyRecords/${id}`, {
-    //   method: "PUT",
-    //   body: JSON.stringify(record),
-    // });
-    // if (!Request.ok) {
-    //   throw new Error("データの更新に失敗しました。");
-    // }
-    // const data = await Request.json();
-    // console.log(data);
-    // return data;
     const { data, error } = await supabase.from("study_records").update(toStudyRecordEntity(record)).eq('id',id).select().single();
     if (error||!data) throw error;
     console.log(data);
@@ -131,15 +104,6 @@ export const putStudyRecord = async (
 // DELETE
 export const deleteStudyRecord = async (id: string): Promise<StudyRecord> => {
   try {
-    // const Request = await fetch(`${BASE_URL}/studyRecords/${id}`, {
-    //   method: "DELETE",
-    // });
-    // if (!Request.ok) {
-    //   throw new Error("データの削除に失敗しました。");
-    // }
-    // const data = await Request.json();
-    // console.log("delete");
-    // return data;
     const { data, error } = await supabase.from("study_records").delete().eq('id',id).select().single();
     if (error||!data) throw error;
     console.log(data);
