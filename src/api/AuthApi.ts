@@ -33,7 +33,7 @@ export const loginUser = async (newEmail:string,newPassword:string)=> {
     return data;
   } catch (error) {
     console.error(error);
-    throw new Error("新規登録処理でエラーが発生しました。", {
+    throw new Error("ログイン処理でエラーが発生しました。", {
       cause: error,
     });
   }

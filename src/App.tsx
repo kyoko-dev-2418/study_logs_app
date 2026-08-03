@@ -13,13 +13,20 @@ import AuthForm from "./pages/Auth";
 
 function App() {
   const [user, setUser] = useState<User | null>(null);
-  const handleAuthSuccess=(authenticatedUser:User)=>{
-    setUser(authenticatedUser)
-  }
+  const handleUserChange = (authenticatedUser: User) => {
+    setUser(authenticatedUser);
+  };
 
   return (
     <>
-      {user === null && <AuthForm handleAuthSuccess={handleAuthSuccess} />}
+      {user === null && (
+        <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800">
+          <Header />
+          <main className="flex-1 flex items-center justify-center p-4">
+            <AuthForm handleUserChange={handleUserChange} />
+          </main>
+        </div>
+      )}
       {user && (
         <RecordProvider>
           <LoadingOverlay />
