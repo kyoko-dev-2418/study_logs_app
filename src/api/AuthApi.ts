@@ -1,0 +1,42 @@
+import supabase from "../lib/supabase";
+
+
+// 新規ユーザー登録
+export const createUser = async (newEmail:string,newPassword:string)=> {
+  try {
+    
+    const { data, error } = await supabase.auth.signUp({
+  email:newEmail,
+  password: newPassword,
+})
+    if (error||!data.user) throw error;
+    console.log(data);
+    return data;
+  } catch (error) {
+    console.error(error);
+    throw new Error("新規登録処理でエラーが発生しました。", {
+      cause: error,
+    });
+  }
+};
+
+// ログイン
+export const loginUser = async (newEmail:string,newPassword:string)=> {
+  try {
+    
+    const { data, error } = await supabase.auth.signInWithPassword({
+  email:newEmail,
+  password: newPassword,
+})
+    if (error||!data) throw error;
+    console.log(data);
+    return data;
+  } catch (error) {
+    console.error(error);
+    throw new Error("新規登録処理でエラーが発生しました。", {
+      cause: error,
+    });
+  }
+};
+
+
