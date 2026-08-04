@@ -21,7 +21,7 @@ export const createUser = async (newEmail:string,newPassword:string)=> {
 };
 
 // ログイン
-export const loginUser = async (newEmail:string,newPassword:string)=> {
+export const doLogin = async (newEmail:string,newPassword:string)=> {
   try {
     
     const { data, error } = await supabase.auth.signInWithPassword({
@@ -39,7 +39,14 @@ export const loginUser = async (newEmail:string,newPassword:string)=> {
   }
 };
 
+// ログアウトの処理を追加
+  export const doLogout = async () => {
+    const { error } = await supabase.auth.signOut()
+    if (error) throw new Error(error.message)
+  }
 
+
+// セッション情報の確認
 export const fetchSession=async()=>{
   try{
     const { data, error } = await supabase.auth.getSession();

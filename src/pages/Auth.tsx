@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createUser, loginUser } from "../api/AuthApi";
+import { createUser, doLogin } from "../api/AuthApi";
 import type { User } from "@supabase/supabase-js";
 
 interface AuthFormProps {
@@ -29,7 +29,7 @@ export default function AuthForm({ handleUserChange }: AuthFormProps) {
   };
   const handleLogin = async () => {
     try {
-      const newUser = await loginUser(email, password);
+      const newUser = await doLogin(email, password);
       if (!newUser.user)
         throw new Error("認証に失敗しました。入力内容を確認してください。");
       handleUserChange(newUser.user);
