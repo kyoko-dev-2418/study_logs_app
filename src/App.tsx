@@ -7,15 +7,29 @@ import { LearningRecordForm } from "./form/components/LearningRecordForm";
 import { LearningHistoryList } from "./learningHistoryList/components/LearningHistoryList";
 import { LoadingOverlay } from "./components/LoadingOverlay";
 import { ErrorMessage } from "./components/ErrorMessage";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import AuthForm from "./pages/Auth";
+import { fetchSession } from "./api/AuthApi";
 
 function App() {
   const [user, setUser] = useState<User | null>(null);
   const handleUserChange = (authenticatedUser: User) => {
     setUser(authenticatedUser);
   };
+
+  useEffect(() => {
+    const fetchStatus = async () => {
+      try {
+        const dataSession = await fetchSession();
+        if (!dataSession.session) return;
+        setUser(dataSession.session.user);
+      } catch (error) {
+        console.error("エラーが発生しました:", error);
+      }
+    };
+    fetchStatus();
+  }, []);
 
   return (
     <>

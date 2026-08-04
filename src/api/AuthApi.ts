@@ -40,3 +40,17 @@ export const loginUser = async (newEmail:string,newPassword:string)=> {
 };
 
 
+export const fetchSession=async()=>{
+  try{
+    const { data, error } = await supabase.auth.getSession();
+      if (error) throw error;
+      return data;
+  }catch(error){
+       throw new Error("セッション取得でエラーが発生しました。", {
+      cause: error,
+    });
+  }
+}
+
+
+
