@@ -21,6 +21,7 @@ export type Database = {
           id: string
           memo: string
           study_time: number
+          user_id: string
         }
         Insert: {
           category: Database["public"]["Enums"]["category_record"]
@@ -28,6 +29,7 @@ export type Database = {
           id?: string
           memo: string
           study_time: number
+          user_id: string
         }
         Update: {
           category?: Database["public"]["Enums"]["category_record"]
@@ -35,6 +37,7 @@ export type Database = {
           id?: string
           memo?: string
           study_time?: number
+          user_id?: string
         }
         Relationships: []
       }

@@ -14,7 +14,7 @@ import { fetchSession } from "./api/AuthApi";
 
 function App() {
   const [user, setUser] = useState<User | null>(null);
-  const handleUserChange = (authenticatedUser: User|null) => {
+  const handleUserChange = (authenticatedUser: User | null) => {
     setUser(authenticatedUser);
   };
 
@@ -35,7 +35,7 @@ function App() {
     <>
       {user === null && (
         <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800">
-          <Header  handleUserChange={handleUserChange} user={user} />
+          <Header handleUserChange={handleUserChange} user={user} />
           <main className="flex-1 flex items-center justify-center p-4">
             <AuthForm handleUserChange={handleUserChange} />
           </main>
@@ -48,7 +48,7 @@ function App() {
           <ErrorMessage />
           <main>
             <div className="container flex items-start gap-3 w-[100%] max-lg:flex-col">
-              <LearningRecordForm />
+              <LearningRecordForm userId={user.id} />
               <div className="inner grow max-lg:w-[100%]">
                 <MySummary />
                 <LearningAnalysis />

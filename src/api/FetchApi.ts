@@ -9,12 +9,14 @@ type StudyRecordResponse = {
   study_time: number;
   category: CategoryRecord;
   memo: string;
+  user_id:string
 };
 type StudyRecordEntity = {
   date: string;
   study_time: number;
   category: CategoryRecord;
   memo: string;
+  user_id:string
 };
 const convertStudyRecords = (
   records: StudyRecordResponse[],
@@ -26,6 +28,7 @@ const convertStudyRecords = (
       studyTime: record.study_time,
       category: record.category,
       memo: record.memo,
+      userId:record.user_id
     }
   });
 };
@@ -37,6 +40,7 @@ const toStudyRecordEntity = (
       study_time: record.studyTime,
       category: record.category,
       memo: record.memo,
+      user_id:record.userId
     }
 };
 const toStudyRecordRequestModel = (
@@ -48,6 +52,7 @@ const toStudyRecordRequestModel = (
       studyTime: record.study_time,
       category: record.category,
       memo: record.memo,
+      userId:record.user_id
     }
 };
 

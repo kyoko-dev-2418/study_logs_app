@@ -35,7 +35,7 @@ export const useRecordForm = () => {
     setLearningRecord(item);
   };
 
-  const saveLearningRecordValue = async () => {
+  const saveLearningRecordValue = async (userId:string) => {
     setFormLoading(true);
     try {
       const validateRecord = validateLearningRecord(learningRecord);
@@ -45,7 +45,7 @@ export const useRecordForm = () => {
       }
       const base = formatLearningRecordForSave(learningRecord);
       if (editRecord !== null) {
-        const putReq = { ...base, id: editRecord };
+        const putReq = { ...base, id: editRecord,userId:userId };
         const putResult = await putStudyRecord(putReq, editRecord);
         setStudyRecords((prev) =>
           prev.map((item) => (putResult.id === item.id ? putResult : item)),
@@ -54,7 +54,7 @@ export const useRecordForm = () => {
         return;
       }
 
-      const postReq = { ...base };
+      const postReq = { ...base,userId:userId };
       const postResult = await postStudyRecords(postReq);
       setStudyRecords((prev) =>
         prev.length === 0 ? [postResult] : [...prev, postResult],
