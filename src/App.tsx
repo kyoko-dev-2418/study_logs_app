@@ -1,5 +1,5 @@
 import "./App.css";
-import { Header } from "./components/HeaderStudy";
+import { Header } from "./components/Header";
 import { LearningAnalysis } from "./learningAnalysis/components/LearningAnalysis";
 import { MySummary } from "./mySummary/components/MySummary";
 import { RecordProvider } from "./context/RecordProvider";
