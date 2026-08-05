@@ -2,7 +2,12 @@ import { SectionTitle } from "../../components/SectionTitle";
 import { FormView } from "../../components/FormView";
 import { useRecordForm } from "../hooks/useRecordForm";
 
-export const LearningRecordForm = () => {
+interface LearningRecordFormProps{
+  userId:string;
+}
+
+
+export const LearningRecordForm = ({userId}:LearningRecordFormProps) => {
   const {
     formErrors,
     learningRecord,
@@ -24,6 +29,7 @@ export const LearningRecordForm = () => {
             learningRecord={learningRecord}
             setLearningRecordValue={setLearningRecordValue}
             saveLearningRecordValue={saveLearningRecordValue}
+            userId={userId}
           />
           {formErrors.length > 0 &&
             formErrors.map((error) => {

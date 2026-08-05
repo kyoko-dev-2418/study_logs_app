@@ -6,6 +6,7 @@ export type StudyRecord = {
   studyTime: number;
   category: CategoryRecord;
   memo: string;
+  userId:string
 };
 
 export type StudyRecordRequest = {
@@ -13,6 +14,7 @@ export type StudyRecordRequest = {
   studyTime: number;
   category: CategoryRecord;
   memo: string;
+  userId:string
 };
 
 

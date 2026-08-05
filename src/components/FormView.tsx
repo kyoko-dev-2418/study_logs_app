@@ -8,8 +8,9 @@ import type { RecordFormType } from "../types/appTypes";
 interface FormViewProps {
   learningRecord: RecordFormType;
   setLearningRecordValue: (item: RecordFormType) => void;
-  saveLearningRecordValue: () => void;
+  saveLearningRecordValue: (userId:string) => void;
   editRecord?: string | null;
+  userId:string;
 }
 type Radio = {
   label: string;
@@ -30,6 +31,7 @@ export const FormView = ({
   setLearningRecordValue,
   saveLearningRecordValue,
   editRecord,
+  userId
 }: FormViewProps) => {
   const indexClass =
     "shrink-0 py-[3px] px-[5px]  border-[1px] border-solid border-lineGray shadow-md rounded-xs grow";
@@ -38,7 +40,7 @@ export const FormView = ({
     <form
       onSubmit={(e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
-        saveLearningRecordValue();
+        saveLearningRecordValue(userId);
       }}
       className="flex flex-col gap-6 mb-4"
       id={editRecord == null ? "learningForm" : "editForm"}
