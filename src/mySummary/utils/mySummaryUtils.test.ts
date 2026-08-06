@@ -16,6 +16,7 @@ test("studyRecordsのstudyTimeの合計を返すこと", () => {
         studyTime: 1,
         category: "frontEnd",
         memo: "",
+        userId:"1"
       },
       {
         id: "2",
@@ -23,6 +24,7 @@ test("studyRecordsのstudyTimeの合計を返すこと", () => {
         studyTime: 0.5,
         category: "backEnd",
         memo: "",
+        userId:"1"
       },
       {
         id: "3",
@@ -30,6 +32,7 @@ test("studyRecordsのstudyTimeの合計を返すこと", () => {
         studyTime: 1.5,
         category: "frontEnd",
         memo: "",
+        userId:"1"
       },
     ]),
   ).toBe(3);
@@ -43,6 +46,7 @@ test("studyRecordが1件の場合はそのstudyTimeを返すこと", () => {
         studyTime: 1,
         category: "frontEnd",
         memo: "",
+        userId:"1"
       },
     ]),
   ).toBe(1);
@@ -56,6 +60,7 @@ test("studyTimeが0の場合は0を返すこと", () => {
         studyTime: 0,
         category: "frontEnd",
         memo: "",
+        userId:"1"
       },
     ]),
   ).toBe(0);
@@ -74,6 +79,7 @@ test("重複する日付を1日として学習日数を返すこと", () => {
         studyTime: 1,
         category: "frontEnd",
         memo: "",
+        userId:"1"
       },
       {
         id: "2",
@@ -81,6 +87,7 @@ test("重複する日付を1日として学習日数を返すこと", () => {
         studyTime: 0.5,
         category: "backEnd",
         memo: "",
+        userId:"1"
       },
       {
         id: "3",
@@ -88,6 +95,7 @@ test("重複する日付を1日として学習日数を返すこと", () => {
         studyTime: 1.5,
         category: "frontEnd",
         memo: "",
+        userId:"1"
       },
     ]),
   ).toBe(2);
@@ -101,6 +109,7 @@ test("すべて異なるは日付件数を返すこと", () => {
         studyTime: 1,
         category: "frontEnd",
         memo: "",
+        userId:"1"
       },
       {
         id: "2",
@@ -108,6 +117,7 @@ test("すべて異なるは日付件数を返すこと", () => {
         studyTime: 0.5,
         category: "backEnd",
         memo: "",
+        userId:"1"
       },
       {
         id: "3",
@@ -115,6 +125,7 @@ test("すべて異なるは日付件数を返すこと", () => {
         studyTime: 1.5,
         category: "frontEnd",
         memo: "",
+        userId:"1"
       },
     ]),
   ).toBe(3);
@@ -128,6 +139,7 @@ test("studyRecordsが1件の場合はその1を返すこと", () => {
         studyTime: 1,
         category: "frontEnd",
         memo: "",
+        userId:"1"
       },
     ]),
   ).toBe(1);
@@ -146,6 +158,7 @@ test("同じ月があれば月ごとにまとめる", () => {
         studyTime: 1,
         category: "frontEnd",
         memo: "",
+        userId:"1"
       },
       {
         id: "2",
@@ -153,6 +166,7 @@ test("同じ月があれば月ごとにまとめる", () => {
         studyTime: 0.5,
         category: "backEnd",
         memo: "",
+        userId:"1"
       },
       {
         id: "3",
@@ -160,6 +174,7 @@ test("同じ月があれば月ごとにまとめる", () => {
         studyTime: 1.5,
         category: "frontEnd",
         memo: "",
+        userId:"1"
       },
     ]),
   ).toEqual({
@@ -199,6 +214,7 @@ test("異なる月なら別々にまとめる", () => {
         studyTime: 1,
         category: "frontEnd",
         memo: "",
+        userId:"1"
       },
       {
         id: "2",
@@ -206,6 +222,7 @@ test("異なる月なら別々にまとめる", () => {
         studyTime: 0.5,
         category: "backEnd",
         memo: "",
+        userId:"1"
       },
       {
         id: "3",
@@ -213,6 +230,7 @@ test("異なる月なら別々にまとめる", () => {
         studyTime: 1.5,
         category: "frontEnd",
         memo: "",
+        userId:"1"
       },
     ]),
   ).toEqual({
@@ -223,6 +241,7 @@ test("異なる月なら別々にまとめる", () => {
         studyTime: 0.5,
         category: "backEnd",
         memo: "",
+        userId:"1"
       },
     ],
     "2026-05": [
@@ -232,6 +251,7 @@ test("異なる月なら別々にまとめる", () => {
         studyTime: 1.5,
         category: "frontEnd",
         memo: "",
+        userId:"1"
       },
     ],
     "2026-07": [
@@ -241,6 +261,7 @@ test("異なる月なら別々にまとめる", () => {
         studyTime: 1,
         category: "frontEnd",
         memo: "",
+        userId:"1"
       },
     ],
   });
@@ -254,6 +275,7 @@ test("1件の場合は1つにまとめる", () => {
         studyTime: 1,
         category: "frontEnd",
         memo: "",
+        userId:"1"
       },
     ]),
   ).toEqual({
@@ -264,6 +286,7 @@ test("1件の場合は1つにまとめる", () => {
         studyTime: 1,
         category: "frontEnd",
         memo: "",
+        userId:"1"
       },
     ],
   });
@@ -277,6 +300,7 @@ test("年が違う場合は別々にまとめる", () => {
         studyTime: 1,
         category: "frontEnd",
         memo: "",
+        userId:"1"
       },
       {
         id: "2",
@@ -284,6 +308,7 @@ test("年が違う場合は別々にまとめる", () => {
         studyTime: 1,
         category: "frontEnd",
         memo: "",
+        userId:"1"
       },
     ]),
   ).toEqual({
@@ -294,6 +319,7 @@ test("年が違う場合は別々にまとめる", () => {
         studyTime: 1,
         category: "frontEnd",
         memo: "",
+        userId:"1"
       },
     ],
     "2025-12": [
@@ -303,6 +329,7 @@ test("年が違う場合は別々にまとめる", () => {
         studyTime: 1,
         category: "frontEnd",
         memo: "",
+        userId:"1"
       },
     ],
   });
@@ -321,6 +348,7 @@ test("合計学習時間を返すこと", () => {
         studyTime: 1,
         category: "frontEnd",
         memo: "",
+        userId:"1"
       },
       {
         id: "2",
@@ -328,6 +356,7 @@ test("合計学習時間を返すこと", () => {
         studyTime: 0.5,
         category: "backEnd",
         memo: "",
+        userId:"1"
       },
       {
         id: "3",
@@ -335,6 +364,7 @@ test("合計学習時間を返すこと", () => {
         studyTime: 1.5,
         category: "frontEnd",
         memo: "",
+        userId:"1"
       },
     ]),
   ).toBe(3);
@@ -348,6 +378,7 @@ test("合計学習時間が0であれば0を返すこと", () => {
         studyTime: 0,
         category: "frontEnd",
         memo: "",
+        userId:"1"
       },
     ]),
   ).toBe(0);

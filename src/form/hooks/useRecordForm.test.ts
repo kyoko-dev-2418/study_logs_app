@@ -12,6 +12,7 @@ const { mockPostStudyRecords } = vi.hoisted(() => {
       date: "2026-7-17",
       memo: "復習した",
       studyTime: 1.5,
+      userId:"1"
     }),
   };
 });
@@ -24,6 +25,7 @@ const { mockPutStudyRecord } = vi.hoisted(() => {
       date: "2026-7-17",
       memo: "復習した",
       studyTime: 1.5,
+      userId:"1"
     }),
   };
 });
@@ -40,6 +42,7 @@ const defaultStudyRecords = [
     studyTime: 1,
     category: "frontEnd",
     memo: "",
+    userId:"1"
   },
   {
     id: "2",
@@ -47,6 +50,7 @@ const defaultStudyRecords = [
     studyTime: 0.5,
     category: "backEnd",
     memo: "",
+    userId:"1"
   },
   {
     id: "3",
@@ -54,6 +58,7 @@ const defaultStudyRecords = [
     studyTime: 1,
     category: "frontEnd",
     memo: "",
+    userId:"1"
   },
 ];
 const defaultEditRecord = null;
@@ -137,6 +142,7 @@ describe("useRecordForm", () => {
         studyTime: 1,
         category: "frontEnd",
         memo: "",
+        userId:"1"
       },
       {
         id: "2",
@@ -144,6 +150,7 @@ describe("useRecordForm", () => {
         studyTime: 1.5,
         category: "frontEnd",
         memo: "復習した",
+        userId:"1"
       },
       {
         id: "3",
@@ -151,6 +158,7 @@ describe("useRecordForm", () => {
         studyTime: 1,
         category: "frontEnd",
         memo: "",
+        userId:"1"
       },
     ];
     mockEditRecord = "2";
@@ -162,6 +170,7 @@ describe("useRecordForm", () => {
       studyTime: "1.5",
       category: "frontEnd",
       memo: "復習した",
+      userId:"1"
     });
   });
 
@@ -199,7 +208,7 @@ describe("useRecordForm", () => {
       });
     });
     await act(async () => {
-      await result.current.saveLearningRecordValue();
+      await result.current.saveLearningRecordValue("1");
     });
     expect(result.current.formErrors).toEqual([
       "学習時間を入力してください。",
@@ -220,7 +229,7 @@ describe("useRecordForm", () => {
       });
     });
     await act(async () => {
-      await result.current.saveLearningRecordValue();
+      await result.current.saveLearningRecordValue("1");
     });
     expect(result.current.formErrors).toEqual([
       "時間：無効な数値です。入力し直してください。",
@@ -239,7 +248,7 @@ describe("useRecordForm", () => {
       });
     });
     await act(async () => {
-      await result.current.saveLearningRecordValue();
+      await result.current.saveLearningRecordValue("1");
     });
     expect(result.current.formErrors).toEqual([
       "カテゴリ：無効な値です。入力し直してください。",
@@ -263,7 +272,7 @@ describe("useRecordForm", () => {
     });
 
     await act(async () => {
-      await result.current.saveLearningRecordValue();
+      await result.current.saveLearningRecordValue("1");
     });
     const updater = mockStudyRecord.mock.calls[0][0];
     const nextState = updater(defaultStudyRecords);
@@ -357,7 +366,7 @@ describe("useRecordForm", () => {
     });
 
     await act(async () => {
-      await result.current.saveLearningRecordValue();
+      await result.current.saveLearningRecordValue("1");
     });
     console.log(mockStudyRecord.mock.calls.length);
     console.log(mockStudyRecord.mock.calls);
@@ -370,6 +379,7 @@ describe("useRecordForm", () => {
         studyTime: 1,
         category: "frontEnd",
         memo: "",
+        userId:"1"
       },
       {
         id: "2",
@@ -377,6 +387,7 @@ describe("useRecordForm", () => {
         studyTime: 1.5,
         category: "frontEnd",
         memo: "復習した",
+        userId:"1"
       },
       {
         id: "3",
@@ -384,6 +395,7 @@ describe("useRecordForm", () => {
         studyTime: 1,
         category: "frontEnd",
         memo: "",
+        userId:"1"
       },
     ]);
 
@@ -394,6 +406,7 @@ describe("useRecordForm", () => {
         studyTime: 1,
         category: "frontEnd",
         memo: "",
+        userId:"1"
       },
       {
         id: "2",
@@ -401,6 +414,7 @@ describe("useRecordForm", () => {
         studyTime: 1.5,
         category: "frontEnd",
         memo: "復習した",
+        userId:"1"
       },
       {
         id: "3",
@@ -408,6 +422,7 @@ describe("useRecordForm", () => {
         studyTime: 1,
         category: "frontEnd",
         memo: "",
+        userId:"1"
       },
     ];
 
@@ -433,7 +448,7 @@ describe("useRecordForm", () => {
 
     mockPostStudyRecords.mockRejectedValueOnce(new Error("APIエラー発生"));
     await act(async () => {
-      await result.current.saveLearningRecordValue();
+      await result.current.saveLearningRecordValue("1");
     });
     expect(mockPostStudyRecords).toHaveBeenCalled();
     expect(result.current.formErrors).toEqual([
@@ -459,7 +474,7 @@ describe("useRecordForm", () => {
 
     mockPutStudyRecord.mockRejectedValueOnce(new Error("APIエラー発生"));
     await act(async () => {
-      await result.current.saveLearningRecordValue();
+      await result.current.saveLearningRecordValue("1");
     });
     expect(mockPutStudyRecord).toHaveBeenCalled();
     expect(result.current.formErrors).toEqual([
