@@ -52,7 +52,7 @@ function App() {
               <div className="inner grow max-lg:w-[100%]">
                 <MySummary />
                 <LearningAnalysis />
-                <LearningHistoryList />
+                <LearningHistoryList userId={user.id} />
               </div>
             </div>
           </main>
