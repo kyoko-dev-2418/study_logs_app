@@ -6,9 +6,10 @@ import { useRecordForm } from "../../form/hooks/useRecordForm";
 interface editFormProps {
   handleCloseModal: () => void;
   editRecord:string|null;
+  userId:string;
 }
 
-export const EditForm = ({ handleCloseModal,editRecord }: editFormProps) => {
+export const EditForm = ({ handleCloseModal,editRecord,userId }: editFormProps) => {
   const {
     formErrors,
     learningRecord,
@@ -32,6 +33,7 @@ export const EditForm = ({ handleCloseModal,editRecord }: editFormProps) => {
           setLearningRecordValue={setLearningRecordValue}
           saveLearningRecordValue={saveLearningRecordValue}
           editRecord={editRecord}
+          userId={userId}
         />
         <div className="flex gap-1">
         {formErrors.length > 0 &&

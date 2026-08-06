@@ -6,6 +6,10 @@ import { CATEGORY_MAP } from "../../constants/category";
 import { useRecordsState } from "../../context/useRecords";
 import { useLearningHistoryList } from "../hooks/useLearningHistoryList";
 
+interface LearningHistoryListProps{
+  userId:string;
+}
+
 const learningHistoryTabList = [
     {
       title: "全て",
@@ -34,7 +38,7 @@ const learningHistoryTabList = [
   ] as const;
 
 
-export const LearningHistoryList = () => {
+export const LearningHistoryList = ({userId}:LearningHistoryListProps) => {
   const { studyRecordsList, deleteRecordList, listLoading } =
     useLearningHistoryList();
   const [activeTab, setActiveTab] = useState<LearningHistoryTabType>("all");
@@ -141,7 +145,7 @@ export const LearningHistoryList = () => {
       )}
 
       {editRecord !== null && (
-        <EditForm handleCloseModal={handleCloseModal} editRecord={editRecord} />
+        <EditForm handleCloseModal={handleCloseModal} editRecord={editRecord} userId={userId} />
       )}
     </div>
   );
