@@ -18,7 +18,7 @@ type StudyRecordEntity = {
   memo: string;
   user_id:string
 };
-const convertStudyRecords = (
+export const convertStudyRecords = (
   records: StudyRecordResponse[],
 ): StudyRecord[] => {
   return records.map((record) => {
