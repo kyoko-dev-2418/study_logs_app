@@ -32,7 +32,7 @@ export const convertStudyRecords = (
     }
   });
 };
-const toStudyRecordEntity = (
+export const toStudyRecordEntity = (
   record: StudyRecordRequest,
 ): StudyRecordEntity => {
     return {
@@ -43,7 +43,7 @@ const toStudyRecordEntity = (
       user_id:record.userId
     }
 };
-const toStudyRecordRequestModel = (
+export const toStudyRecordRequestModel = (
   record: StudyRecordResponse,
 ): StudyRecord => {
     return {
