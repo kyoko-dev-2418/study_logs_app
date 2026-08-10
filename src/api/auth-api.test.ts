@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { vi } from "vitest";
-import { createUser, doLogin, fetchSession } from "./AuthApi";
+import { createUser, doLogin, doLogout, fetchSession } from "./AuthApi";
 import { AuthError } from "@supabase/supabase-js";
 
 vi.mock("../lib/supabase", () => ({
@@ -8,7 +8,8 @@ vi.mock("../lib/supabase", () => ({
     auth: {
       getSession: vi.fn(),
       signUp: vi.fn(),
-      signInWithPassword:vi.fn(),
+      signInWithPassword: vi.fn(),
+      signOut: vi.fn(),
     },
   },
 }));
@@ -143,8 +144,6 @@ describe("createUser", () => {
   });
 });
 
-
-
 // ログインのテスト
 describe("signInWithPassword", () => {
   const email = "test@example.com";
@@ -175,8 +174,7 @@ describe("signInWithPassword", () => {
 
     const { default: mockSupabase } = await import("../lib/supabase");
 
-    vi.mocked(mockSupabase.auth.signInWithPassword
-    ).mockResolvedValue({
+    vi.mocked(mockSupabase.auth.signInWithPassword).mockResolvedValue({
       data: {
         user: mockUser,
         session: mockSession,
@@ -191,7 +189,6 @@ describe("signInWithPassword", () => {
       session: mockSession,
     });
   });
-
 
   it("ユーザー、セッション情報がnull、エラーが発生した場合、エラーをthrowする", async () => {
     const mockError = new AuthError("Supabase error");
@@ -209,5 +206,27 @@ describe("signInWithPassword", () => {
     await expect(doLogin(email, password)).rejects.toThrow(
       "ログイン処理でエラーが発生しました。",
     );
+  });
+});
+
+// ログアウトのテスト
+describe("doLogout", () => {
+  it("エラーがnullの場合は何も返さない", async () => {
+    const { default: mockSupabase } = await import("../lib/supabase");
+
+    vi.mocked(mockSupabase.auth.signOut).mockResolvedValue({
+      error: null,
+    });
+
+    await expect(doLogout()).resolves.not.toThrow();
+  });
+  it("エラーが発生した場合、エラーをthrowする", async () => {
+    const { default: mockSupabase } = await import("../lib/supabase");
+    const mockError = new AuthError("Supabase error");
+    vi.mocked(mockSupabase.auth.signOut).mockResolvedValue({
+      error: mockError,
+    });
+
+    await expect(doLogout()).rejects.toThrow(mockError.message);
   });
 });
