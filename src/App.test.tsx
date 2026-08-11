@@ -45,3 +45,16 @@ describe("App", () => {
     expect(screen.queryByTestId("login-button")).not.toBeInTheDocument();
   });
 });
+
+
+
+
+describe("fetchSession", () => {
+
+it("APIからのsessionがnullならログイン画面を表示する", async () => {
+
+   render(<App />);
+
+  expect(screen.queryByText(/ログイン/i)).toBeInTheDocument();
+ });
+});
