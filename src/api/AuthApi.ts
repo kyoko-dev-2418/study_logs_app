@@ -9,7 +9,6 @@ export const createUser = async (newEmail: string, newPassword: string) => {
     });
     if (error) throw error;
     if (!data.user) throw new Error("ユーザーデータの取得に失敗しました");
-    console.log(data);
     return data;
   } catch (error) {
     console.error(error);
@@ -28,7 +27,6 @@ export const doLogin = async (newEmail: string, newPassword: string) => {
     });
     if (error) throw error;
     if (!data.user) throw new Error("ユーザーデータの取得に失敗しました");
-    console.log(data);
     return data;
   } catch (error) {
     console.error(error);

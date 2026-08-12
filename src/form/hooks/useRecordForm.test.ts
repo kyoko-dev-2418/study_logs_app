@@ -375,8 +375,6 @@ describe("useRecordForm", () => {
     await act(async () => {
       await result.current.saveLearningRecordValue("1");
     });
-    console.log(mockStudyRecord.mock.calls.length);
-    console.log(mockStudyRecord.mock.calls);
     const updater = mockStudyRecord.mock.calls[0][0];
     const nextState = updater(defaultStudyRecords);
     expect(nextState).toEqual([

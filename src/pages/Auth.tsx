@@ -66,7 +66,7 @@ export default function AuthForm({ handleUserChange }: AuthFormProps) {
             className="w-full border rounded px-3 py-2 focus:outline-none focus:ring focus:border-blue-400"
           />
         </div>
-        {error && <p className="text-red">{error}</p>}
+        {error && <p className="text-[#F16365] font-bold text-sm mb-2">{error}</p>}
         <div className="flex gap-3 pt-2">
           <button
             disabled={!isValid}

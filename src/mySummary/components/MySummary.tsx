@@ -8,7 +8,7 @@ export const MySummary = () => {
 
   return (
     <div>
-      <SectionTitle img={"/mySummary.png"} text={"マイサマリー"} />
+      <SectionTitle img={"/my-summary.png"} text={"マイサマリー"} />
       {!mySummaryData && (
         <p>保存されたレコードが存在しません。早速学習を始めよう!</p>
       )}
