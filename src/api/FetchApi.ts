@@ -61,7 +61,6 @@ export const getStudyRecords = async (): Promise<StudyRecord[]> => {
   try {
     const { data, error } = await supabase.from("study_records").select("*");
     if (error||!data) throw error;
-    console.log(data);
     return convertStudyRecords(data);
   } catch (error) {
     console.error(error);
@@ -78,7 +77,6 @@ export const postStudyRecords = async (
   try {
     const { data, error } = await supabase.from("study_records").insert(toStudyRecordEntity(record)).select().single();
     if (error||!data) throw error;
-    console.log(data);
     return toStudyRecordRequestModel(data);
   } catch (error) {
     console.error(error);
@@ -96,7 +94,6 @@ export const putStudyRecord = async (
   try {
     const { data, error } = await supabase.from("study_records").update(toStudyRecordEntity(record)).eq('id',id).select().single();
     if (error||!data) throw error;
-    console.log(data);
     return toStudyRecordRequestModel(data);
   } catch (error) {
     console.error(error);
@@ -111,7 +108,6 @@ export const deleteStudyRecord = async (id: string): Promise<StudyRecord> => {
   try {
     const { data, error } = await supabase.from("study_records").delete().eq('id',id).select().single();
     if (error||!data) throw error;
-    console.log(data);
     return toStudyRecordRequestModel(data);
   } catch (error) {
     console.error(error);

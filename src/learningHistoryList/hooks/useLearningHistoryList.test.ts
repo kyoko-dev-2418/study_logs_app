@@ -86,7 +86,6 @@ vi.mock("../../context/useRecords", () => ({
 describe("useLearningHistoryList", () => {
   it("一覧表示できる", () => {
     const { result } = renderHook(() => useLearningHistoryList());
-    console.log(result.current);
     expect(result.current).not.toBeNull();
 
     expect(result.current.studyRecordsList).toEqual([

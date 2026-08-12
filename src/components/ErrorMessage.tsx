@@ -2,7 +2,6 @@ import { useRecordsState } from "../context/useRecords";
 
 export const ErrorMessage = () => {
   const { error } = useRecordsState();
-  console.log(error);
   return (
     <>
       {Boolean(error) && (
