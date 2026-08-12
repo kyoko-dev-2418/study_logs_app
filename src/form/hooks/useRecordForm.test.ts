@@ -170,7 +170,6 @@ describe("useRecordForm", () => {
       studyTime: "1.5",
       category: "frontEnd",
       memo: "復習した",
-      userId:"1"
     });
   });
 
@@ -283,6 +282,7 @@ describe("useRecordForm", () => {
         studyTime: 1,
         category: "frontEnd",
         memo: "",
+        userId:"1"
       },
       {
         id: "2",
@@ -290,6 +290,7 @@ describe("useRecordForm", () => {
         studyTime: 0.5,
         category: "backEnd",
         memo: "",
+        userId:"1"
       },
       {
         id: "3",
@@ -297,6 +298,7 @@ describe("useRecordForm", () => {
         studyTime: 1,
         category: "frontEnd",
         memo: "",
+        userId:"1"
       },
       {
         id: "4",
@@ -304,6 +306,7 @@ describe("useRecordForm", () => {
         date: "2026-7-17",
         memo: "復習した",
         studyTime: 1.5,
+        userId:"1"
       },
     ]);
     expect(mockStudyRecord).toHaveBeenCalledWith = () => [
@@ -313,6 +316,7 @@ describe("useRecordForm", () => {
         studyTime: 1,
         category: "frontEnd",
         memo: "",
+        userId:"1"
       },
       {
         id: "2",
@@ -320,6 +324,7 @@ describe("useRecordForm", () => {
         studyTime: 0.5,
         category: "backEnd",
         memo: "",
+        userId:"1"
       },
       {
         id: "3",
@@ -327,6 +332,7 @@ describe("useRecordForm", () => {
         studyTime: 1,
         category: "frontEnd",
         memo: "",
+        userId:"1"
       },
       {
         id: "4",
@@ -334,6 +340,7 @@ describe("useRecordForm", () => {
         date: "2026-7-17",
         memo: "復習した",
         studyTime: 1.5,
+        userId:"1"
       },
     ];
 

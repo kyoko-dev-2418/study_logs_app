@@ -185,6 +185,7 @@ test("同じ月があれば月ごとにまとめる", () => {
         studyTime: 0.5,
         category: "backEnd",
         memo: "",
+        userId:"1"
       },
       {
         id: "3",
@@ -192,6 +193,7 @@ test("同じ月があれば月ごとにまとめる", () => {
         studyTime: 1.5,
         category: "frontEnd",
         memo: "",
+        userId:"1"
       },
     ],
     "2026-07": [
@@ -201,6 +203,7 @@ test("同じ月があれば月ごとにまとめる", () => {
         studyTime: 1,
         category: "frontEnd",
         memo: "",
+        userId:"1"
       },
     ],
   });
