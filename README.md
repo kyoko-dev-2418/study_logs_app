@@ -1,75 +1,508 @@
-# React + TypeScript + Vite
+# **MY STUDY LOGS**
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+学習時間を記録・可視化するWebアプリです。
 
-Currently, two official plugins are available:
+## 概要
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+学習した時間やカテゴリーを記録し、日々の学習状況を一覧・グラフ・サマリーで確認できます。
 
-## React Compiler
+## 開発背景・目的
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+React / TypeScriptの基礎を固めることに加え、**テストやCIの実装を実践的に学習すること**を目的として開発しました。
 
-Note: This will impact Vite dev & build performances.
+アプリのテーマには「学習記録アプリ」を採用しました。
 
-## Expanding the ESLint configuration
+チーム開発でも同じ学習アプリを開発しており、自分自身にとって身近で機能をイメージしやすいテーマだったことが理由です。
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+また、チーム開発ではすでに実装が進んでいたため、個人開発ではその経験を参考にしながら、
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- 学習記録の登録
+- 学習記録の一覧表示
+- 学習データの集計
+- グラフによる可視化
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+などの機能を、自分自身で設計・実装することを目的としました。
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+単に機能を完成させるだけではなく、**「どのようにデータを管理するか」「どの層にどの処理を持たせるか」「どこをテストすべきか」など、アプリケーションの設計について考えながら開発すること**を意識しました。
+
+## 主な機能
+
+- ユーザー登録・ログイン
+- ログアウト
+- 学習記録の登録
+- 学習記録の編集
+- 学習記録の一覧表示
+- 学習時間の集計
+- 学習状況のグラフ表示
+- カテゴリー別の学習時間確認
+- 日別・月別の学習状況確認
+- ユーザーごとの学習記録管理
+
+## 使用技術
+
+### Frontend
+
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Recharts
+
+### Backend / Database
+
+- Supabase
+    - PostgreSQL
+    - Supabase Auth
+    - Row Level Security（RLS）
+
+### Testing
+
+- Vitest
+- React Testing Library
+- jsdom
+
+### Infrastructure / CI
+
+- GitHub Actions
+- Vercel
+
+## Architecture
+
+```
+Browser
+   │
+   ▼
+Vercel
+   │
+   ▼
+React / TypeScript
+   │
+   ├── Supabase Auth
+   │
+   └── Supabase
+        └── PostgreSQL
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## **認証 / セキュリティ**
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Supabase Authを利用してユーザー認証を実装しています。
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+学習記録にはユーザーIDを紐付け、SupabaseのRow Level Security（RLS）を利用して、ユーザー自身のデータのみ操作できる構成としています。
+
+## テスト
+
+VitestとReact Testing Libraryを使用してテストを実装しています。
+
+主に以下の処理をテストしています。
+
+- API処理
+- 認証処理
+- カスタムフック
+- データ集計処理
+- 日付処理
+- コンポーネントの動作
+
+## CI
+
+GitHub Actionsを利用してCI/CDを構築しています。
+
+Pull Request / pushを契機に以下を実行します。
+
 ```
+npm ci
+  ↓
+Lint
+  ↓
+Type Check
+  ↓
+Test
+  ↓
+Build
+```
+
+## 開発
+
+### 1. JSON ServerからSupabaseへの移行
+
+開発初期はJSON Serverを利用していましたが、より実際の開発環境に近い構成にするため、Supabaseへ移行しました。
+
+### 2. 認証機能の追加
+
+Supabase Authを利用してユーザー認証を実装しました。
+
+認証状態をReact側で管理し、ログイン状態に応じて表示する画面を切り替えています。
+
+### 3. データベースとフロントエンドの型の整理
+
+Supabaseのデータベースではsnake_case、React側ではcamelCaseを使用し、それぞれの責務に合わせてデータ変換を行っています。
+
+### 4. テストの実装
+
+APIやカスタムフックだけでなく、日付や集計処理などのロジックについてもテストを作成しました。
+
+## Getting Started
+
+### Requirements
+
+- Node.js
+- npm
+
+### Installation
+
+```
+git clone <repository-url>
+
+cd <project-directory>
+
+npm install
+```
+
+### 環境変数
+
+`.env`を作成
+
+```
+VITE_SUPABASE_URL=
+VITE_SUPABASE_PUBLISHABLE_KEY=
+```
+
+### Run
+
+```
+npm run dev
+```
+
+ブラウザで以下にアクセスします。
+
+```
+http://localhost:5173
+```
+
+## Author
+
+- GitHub: <GitHub URL>
+
+## License
+
+This project is for learning and portfolio purposes.
+
+## 開発中に直面した課題と解決方法
+
+### 1. Tailwind CSSのバージョンによる記述方法の違い
+
+Tailwind CSSを導入する際、参考資料の多くがv3を前提としていたため、資料に記載されている方法では正常に動作しない問題がありました。
+
+バージョンによる仕様の違いを確認し、現在使用しているバージョンの公式情報やAIを活用して調査しながら導入方法を修正しました。
+
+**学んだこと**
+
+ライブラリを導入する際は、参考記事の内容だけをそのまま使用するのではなく、**使用しているバージョンを確認し、そのバージョンに対応した情報を調べることが重要**だと学びました。
+
+### 2. Stateをどこで管理するか
+
+編集機能の実装時、`editRecord`のStateをフック層で管理し、常時表示されるフォームと編集フォームのそれぞれから同じフックを呼び出していました。
+
+しかし、同じフックを呼び出していても、それぞれでStateが別々に生成されるため、Stateを共有できませんでした。
+
+そこで、編集状態をContextで管理する構成に変更しました。
+
+**学んだこと**
+
+Stateをどこに置くかは、単純に「そのStateを使うコンポーネント」に置くのではなく、**どのコンポーネント間で共有する必要があるのかを考えて決める必要がある**と学びました。
+
+### 3. Contextの責務分離
+
+当初は学習記録データと、編集状態・loading・errorなどのUI状態を1つのContextで管理していた。
+
+機能追加に伴ってContextの責務が増えてきたため、
+
+```
+StudyRecordContext
+・studyRecords
+・setStudyRecords
+
+StudyStateContext
+・editRecord
+・loading
+・error
+```
+
+に分離した。
+
+目的は単純なパフォーマンス改善ではなく、**Contextごとの責務を明確にし、依存関係を追いやすくすること**。
+
+また、Contextを利用するコンポーネントはContext更新の影響を受けることを確認し、将来的にレンダリング最適化を行いやすい構造にした。
+
+### 4. 編集フォームのエラーが別のフォームに表示される問題
+
+編集フォームと常時表示されるフォームで同じUIコンポーネントを利用していた際、編集フォームで発生したエラーが、編集フォームではなく常時表示されるフォームに表示される問題が発生しました。
+
+原因を調査したところ、両方のフォームに同じIDを設定していたことが原因でした。
+
+フォームごとに異なるIDを設定できるように修正し、エラー表示がそれぞれのフォームに紐付くようにしました。
+
+**学んだこと**
+
+UIコンポーネントを再利用する場合でも、HTMLの`id`など、**画面上で一意である必要がある値をどのように管理するかを考える必要がある**と学びました。
+
+### 5. 編集フォームの状態管理とコンポーネントライフサイクル
+
+編集フォームでは、編集対象が存在するときだけ `<EditForm>` を表示する設計にした。
+
+```
+editRecord !== null
+        ↓
+EditFormをマウント
+        ↓
+編集
+        ↓
+保存・キャンセル
+        ↓
+editRecord = null
+        ↓
+EditFormをアンマウント
+```
+
+そのため、編集終了時にフォームのstateを手動で初期化するのではなく、**コンポーネントのアンマウントによってstateが破棄されるReactのライフサイクルを利用する設計**とした。
+
+また、将来的に常時マウントする設計へ変更した場合はこの前提が崩れるため、コンポーネントのライフサイクルとstate管理の関係も意識するようになった。
+
+### 6. バリデーション後に後続処理を止める設計
+
+APIから取得したデータや入力値のバリデーションを行い、不正なデータを検出した場合は`return`で後続処理を実行しないようにしました。
+
+### 7. API接続時にページがリロードされる問題
+
+JSON ServerとのAPI接続を実装した際、APIへのリクエスト後にページがリロードされる問題が発生しました。
+
+原因を調査するためにNetworkタブやConsoleを確認しましたが、リロードによってログが消えてしまい、原因を追跡することが困難でした。
+
+そこで、Consoleのログを保持する設定を利用してリロード前後の情報を確認しました。
+
+調査の結果、プロジェクトのルート直下に配置していた`db.json`がViteの監視対象となっており、JSON Serverによるデータ更新を検知してViteがページを再読み込みしていることが分かりました。
+
+`vite.config.ts`で`db.json`を監視対象から除外することで解決しました。
+
+```
+ignored: ["**/db.json"]
+```
+
+**学んだこと**
+
+不具合が発生した際に、感覚的にコードを修正するのではなく、**NetworkタブやConsoleなどの開発者ツールを利用して、どこで問題が発生しているのかを切り分けることの重要性**を学びました。
+
+### 8. 実データと型定義の不整合への対応
+
+バリデーションを追加した際、それまで正常に動作していたデータがIDの型チェックで弾かれる問題が発生した。
+
+原因を推測だけで修正せず、
+
+- Request Payload
+- API Response
+- 保存データ
+- APIサーバーの仕様
+
+を順番に確認し、実際にどの段階でデータの型が変化しているかを調査した。
+
+結果、クライアント側で `Date.now()` によって生成したIDを前提にする設計と、サーバー側のID管理が一致していないことが分かった。
+
+そこで、**IDはクライアントで独自生成せず、サーバー側で管理された値を信頼する設計へ変更した。**
+
+### 9. 定数と型の一元管理
+
+カテゴリが複数のコンポーネントやバリデーションに分散していたため、カテゴリ変更時に修正漏れが発生する可能性があった。
+
+そこで、
+
+```
+export const CATEGORY_LIST = [
+  "frontEnd",
+  "infrastructure",
+  "backEnd",
+] as const;
+
+export type CategoryRecord =
+  (typeof CATEGORY_LIST)[number];
+```
+
+として、**カテゴリの値とTypeScriptの型を同じ定義から生成する構成**に変更した。
+
+さらに表示用の日本語ラベルも `CATEGORY_MAP` に集約し、カテゴリに関する情報を一箇所で管理できるようにした。
+
+### 10. テストで何を検証するべきか分からない問題
+
+テストを実装する際、単に「コードが動くこと」を確認するだけではなく、**どの処理をテスト対象にするべきか、どのケースを用意するべきか**を判断することに苦労しました。
+
+そこで、テストを実装する前に、
+
+- どこにテストが必要なのか
+- その関数は何を担当しているのか
+- その関数が守るべきことは何か
+- どのような入力に対して、どのような結果を期待するのか
+
+を整理してからテストを実装するようにしました。
+
+これにより、実装されたコードを何となくテストするのではなく、**その処理が保証すべき振る舞いを考えてテストを書く**ことを意識するようになりました。
+
+### 11. 非同期テストで「何を待つべきか」を考えた経験
+
+Contextのテストを実装した際、APIからデータを取得しているにもかかわらず、`studyRecords`が空配列のままになる問題が発生しました。
+
+最初は「APIが呼ばれたこと」を`waitFor`で確認していましたが、APIが呼ばれたことと、ReactのStateが更新されることは同じではないことに気づきました。
+
+実際には、
+
+```
+API呼び出し
+↓
+レスポンス取得
+↓
+setStudyRecords
+↓
+Reactの再レンダリング
+↓
+Stateの更新
+```
+
+という処理が行われています。
+
+そこで、APIが呼ばれたことではなく、**テストで最終的に確認したい`studyRecords`が期待した値になったこと**を`waitFor`で待つように変更しました。
+
+この経験から、非同期処理のテストでは、単に「処理が実行されたこと」を待つのではなく、**最終的にどの状態になったことを保証したいのかを考えて、待つ対象を決めることが重要**だと学びました。
+
+### 12. ライブラリの型定義を調べてTypeScriptの型を付けた経験
+
+Rechartsの`props`がエラーになっていた
+ライブラリが提供している型を調べて、それを継承して独自に必要な型を追加した
+
+### 13. Vercelへのデプロイ後にログインできない問題
+
+Vercelへデプロイした後、本番環境でログインできない問題が発生しました。
+
+調査したところ、Supabase側の認証設定に本番環境のURLが登録されていませんでした。
+
+Supabaseのリダイレクト設定にVercelでデプロイしたアプリケーションのURLを追加することで解決しました。
+
+**学んだこと**
+
+ローカル環境と本番環境ではURLや設定値が異なるため、**本番環境にデプロイした際には環境ごとの設定を確認する必要がある**と学びました。
+
+### 14. 本番環境で画像が404になる問題
+
+ローカル環境では正常に表示されていた画像が、本番環境では`404 Not Found`になる問題が発生しました。
+
+調査したところ、画像ファイル名に大文字が含まれていましたが、Git上ではファイル名の大文字・小文字の変更が正しく認識されていない状態になっていました。
+
+ファイル名を小文字に統一し、Git上でも正しく変更を認識させることで解決しました。
+
+**学んだこと**
+
+開発環境と本番環境では、ファイルシステムなどの環境差によって動作が異なる場合があるため、**ローカルで動作していることだけで本番環境でも問題ないとは判断できない**ことを学びました。
+
+### 15.フォーム送信時の成功・失敗による状態制御
+
+フォーム送信処理では、保存処理の成否によってフォームの状態を変える必要がありました。
+
+当初、`finally`で編集状態を解除していたため、バリデーションエラーが発生した場合でも編集モーダルが閉じてしまう問題がありました。
+
+そこで、
+バリデーションエラー → フォームを維持してエラーを表示
+保存成功 → 編集状態を解除してフォームを閉じる
+
+というように、成功時と失敗時で状態遷移を分けました。
+
+この経験から、`try / catch / finally`を単なる例外処理として使うのではなく、**UIの状態遷移と処理の成否を対応させて設計すること**を意識するようになりました。
+
+### 16. 表示用データの並び替えをどの層で行うか
+
+学習記録一覧を「新しい日付順」に表示する際、ソート処理をどの層に置くかを検討しました。
+
+学習記録そのものの取得処理で並び替える方法も考えましたが、グラフや集計処理では並び順を必要としていません。
+
+そのため、一覧表示に関する処理を担当しているカスタムフックでソートする設計としました。
+
+また、`sort()`は元の配列を変更するため、Contextで管理している元データを直接変更しないよう、コピーした配列に対してソートするようにしました。
+
+### 17. 日付処理における月末の境界値への対応
+
+「先月」を取得する処理を実装する際、単純に現在の日付から月を1つ減らす方法では、3月31日のような月末の日付で正しく計算できないケースがあることに気づきました。
+
+例えば、3月31日から「2月31日」を作ろうとすると、JavaScriptのDateが存在しない日付を自動的に繰り上げるため、意図した「2月」にならない場合があります。
+
+そこで、先月を計算する際は日付を1日に固定してDateを生成する方法に変更しました。
+
+この経験から、日付処理では通常のケースだけでなく、**月末・年末などの境界値を考慮して実装すること**を意識するようになりました。
+
+### 18. useMemo`の利用を必要性から判断
+
+データ加工処理に対して`useMemo`を利用することで、再レンダリング時の再計算を防げることを確認しました。
+
+一方で、すべての`map`や`filter`に`useMemo`を使用すればよいわけではなく、計算コストや依存関係、メモ化自体の管理コストも考慮する必要があります。
+
+実際に一覧のフィルタリング処理について検討した際、処理量が小さく`useMemo`によるメリットが小さいと判断し、使用しないことにしました。
+
+この経験から、**「パフォーマンス改善のためにとりあえず最適化する」のではなく、処理コストと必要性を考えて最適化すること**を意識するようになりました。
+
+---
+
+## 工夫したポイント
+
+### 1. 開発初期にファイル構成を検討
+
+実装を始める前に、機能や責務を整理し、フォルダ構成を検討しました。
+
+後から機能を追加した際にも責務が混ざりにくくなるよう、コンポーネント、フック、API、型などの役割を意識して構成しました。
+
+### 2. APIとのデータのやり取りにバリデーションを実装
+
+APIから取得したデータやAPIへ送信するデータに対してバリデーションを行い、想定していないデータがアプリケーション内部に入ることを防ぐようにしました。
+
+### 3. 層ごとの責務を意識したデータ変換
+
+データベースから取得したデータをアプリケーションで利用する型へ変換する処理はAPI層で行い、アプリケーション側のデータをUIで利用する形へ変換する処理はフック層で行うなど、**どの層にどこまでの処理を持たせるべきか**を意識して実装しました。
+
+### 4. 表示用データへの変換をカスタムフックに集約
+
+APIから取得したデータとUIで必要な表示形式が異なるため、UIコンポーネント内で直接データ変換を行うのではなく、リスト表示用のカスタムフックでViewModelを作成する構成とした。
+
+```
+StudyRecord
+    ↓
+useLearningHistoryList
+    ↓
+表示用データ
+    ↓
+LearningHistoryList
+```
+
+例えば、
+
+- 日付 → 表示用フォーマット
+- 学習時間 → 表示用文字列
+- category → 日本語ラベル
+
+などの変換をUIから切り離した。
+
+UIコンポーネントは**「どのように表示するか」**に集中できるようにした。
+
+### 5. 開発環境と本番環境で異なるデータソースを利用
+
+開発時にはJSON Server、本番環境ではSupabaseを利用する構成としました。
+
+データアクセス部分を分離することで、環境に応じてデータソースを切り替えられるようにしました。
+
+### 6. テストとCIの導入
+
+ローカル環境でユニットテストを実施できる環境を構築しました。
+
+また、GitHub Actionsを利用し、PushやPull Requestを契機として自動的にテストや型チェック、Lint、Buildを実行するCI環境を構築しました。
+
+### 7. レスポンシブ対応
+
+PCだけでなくスマートフォンからも利用できるようにレスポンシブ対応を行いました。
+
+### 8. 少ない操作で学習状況を確認できるUI
+
+学習時間を入力するだけで、一覧表示やグラフ、集計結果から学習状況を確認できるようにしました。
+
+入力したデータを複数の画面やグラフで再利用することで、**記録するだけで自分の学習状況を把握できること**を意識して設計しました。
