@@ -18,8 +18,14 @@ export const useDailyChartData = () => {
     return d.toISOString().split("T")[0];
   });
   const resultArray: DailyDataType[] = weekArray.map((dateStr) => {
-    const foundObj = studyRecords.find((record) => dateStr === record.date);
-    return { date: dateStr, value: foundObj ? foundObj.studyTime : 0 };
+    //   const foundObj = studyRecords.find((record) => dateStr === record.date);
+    //   return { date: dateStr, value: foundObj ? foundObj.studyTime : 0 };
+    // });
+    const filterObj = studyRecords.filter((record) => dateStr === record.date);
+    return {
+      date: dateStr,
+      value: filterObj.reduce((sum, record) => sum + record.studyTime, 0)
+    };
   });
 
   const newDailyData: NewDailyDataType[] = resultArray.map((data) => {
@@ -28,4 +34,3 @@ export const useDailyChartData = () => {
 
   return newDailyData;
 };
-
