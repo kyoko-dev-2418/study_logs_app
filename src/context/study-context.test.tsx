@@ -114,15 +114,20 @@ describe("RecordProvider", () => {
 
   it("例外が発生してもstudyRecordsが期待どおりの状態に復帰できること", async () => {
     mockGetStudyRecords.mockResolvedValueOnce({});
-    const { result } = renderHook(() => useStudyRecords(), {
-      wrapper: RecordProvider,
-    });
 
-    expect(mockGetStudyRecords).toHaveBeenCalled();
+    render(
+      <RecordProvider>
+        <TestComponent />
+      </RecordProvider>,
+    );
+
     await waitFor(() => {
-      expect(result.current.studyRecords).toEqual([]);
+      expect(screen.getByTestId("loading")).toHaveTextContent("false");
+      expect(screen.getByTestId("error")).toHaveTextContent(
+        "学習履歴の取得に失敗しました",
+      );
+      expect(screen.getByTestId("studyRecords")).toHaveTextContent("0");
     });
-
   });
 });
 
@@ -170,13 +175,12 @@ describe("useRecordsState", () => {
     });
   });
 
-  it("Provider外でuseRecordsStateを使用するとエラーを投げる",  () => {
+  it("Provider外でuseRecordsStateを使用するとエラーを投げる", () => {
     expect(() => {
       render(<RecordsStateOnly />);
     }).toThrow("useRecordsUiState must be used within a StudyUiStateProvider");
   });
 });
-
 
 describe("useStudyRecords", () => {
   it("APIでstudyRecordsを1件取得したら、1件が伝わる", async () => {
@@ -192,7 +196,7 @@ describe("useStudyRecords", () => {
 
     render(
       <RecordProvider>
-        <TestComponent  />
+        <TestComponent />
       </RecordProvider>,
     );
 
@@ -201,9 +205,7 @@ describe("useStudyRecords", () => {
     });
   });
 
-
-
-  it("Provider外でuseStudyRecordsを使用するとエラーを投げる",  () => {
+  it("Provider外でuseStudyRecordsを使用するとエラーを投げる", () => {
     expect(() => {
       render(<StudyRecordsOnly />);
     }).toThrow("useStudyRecords must be used within a StudyRecordProvider");
